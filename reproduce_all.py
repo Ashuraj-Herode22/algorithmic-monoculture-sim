@@ -642,7 +642,8 @@ def run_all_simulations():
                 errs_fresh.append(float(e_f[0]))
             m_f = float(np.mean(errs_fresh))
             s_f = float(np.std(errs_fresh, ddof=1) / np.sqrt(K_FRESH))
-            fixed_ref = exp1_data["0.9"][f"{alpha_test:.1f}"]["topologies"][top]["mean_error"]
+            ref_rho = "0.0" if alpha_test == 0.0 else "0.9"
+            fixed_ref = exp1_data[ref_rho][f"{alpha_test:.1f}"]["topologies"][top]["mean_error"]
             sens_data["fresh_graphs"].append({
                 "topology": top, "alpha": alpha_test, "K": K_FRESH,
                 "fresh_mean": m_f, "fresh_sem": s_f, "fixed_seed_mean": fixed_ref,
@@ -697,19 +698,25 @@ def run_all_simulations():
         })
         print(f"  AR(1) [phi={phi_val:.2f}, alpha=0.10]: MC={np.mean(errs_ar):.3f}+-{np.std(errs_ar, ddof=1)/np.sqrt(500):.3f} | th={th_ar:.3f}")
 
+    K_HT = 2000
     seed_idx += 1
     rng_ht = np.random.default_rng(seed_idx * 10007)
-    init_ht = draw_human_priors(rng_ht, W_ws.shape[0], 500, rho_h=0.0)
+    init_ht = draw_human_priors(rng_ht, W_ws.shape[0], K_HT, rho_h=0.0)
     e_t_mean, _, _, e_t_med = run_batched_degroot(W_ws, init_ht, 1.0, 0.90, T_DEFAULT, rng_ht, student_t_df=4.0)
     seed_idx += 1
     rng_gm = np.random.default_rng(seed_idx * 10007)
-    init_gm = draw_human_priors(rng_gm, W_ws.shape[0], 500, rho_h=0.0)
+    init_gm = draw_human_priors(rng_gm, W_ws.shape[0], K_HT, rho_h=0.0)
     e_g_mean, _, _, e_g_med = run_batched_degroot(W_ws, init_gm, 1.0, 0.90, T_DEFAULT, rng_gm, student_t_df=None)
+    boot_g_med = [float(np.median(rng_gm.choice(e_g_med, size=K_HT, replace=True))) for _ in range(1000)]
+    boot_t_med = [float(np.median(rng_ht.choice(e_t_med, size=K_HT, replace=True))) for _ in range(1000)]
     sens_data["heavy_tail_median"] = {
-        "gaussian_mean": float(np.mean(e_g_mean)), "gaussian_mean_sem": float(np.std(e_g_mean, ddof=1)/np.sqrt(500)),
-        "gaussian_median": float(np.mean(e_g_med)), "gaussian_median_sem": float(np.std(e_g_med, ddof=1)/np.sqrt(500)),
-        "student_t4_mean": float(np.mean(e_t_mean)), "student_t4_mean_sem": float(np.std(e_t_mean, ddof=1)/np.sqrt(500)),
-        "student_t4_median": float(np.mean(e_t_med)), "student_t4_median_sem": float(np.std(e_t_med, ddof=1)/np.sqrt(500)),
+        "K": K_HT,
+        "gaussian_mean": float(np.mean(e_g_mean)), "gaussian_mean_sem": float(np.std(e_g_mean, ddof=1)/np.sqrt(K_HT)),
+        "gaussian_median": float(np.mean(e_g_med)), "gaussian_median_sem": float(np.std(e_g_med, ddof=1)/np.sqrt(K_HT)),
+        "gaussian_medse": float(np.median(e_g_med)), "gaussian_medse_sem": float(np.std(boot_g_med, ddof=1)),
+        "student_t4_mean": float(np.mean(e_t_mean)), "student_t4_mean_sem": float(np.std(e_t_mean, ddof=1)/np.sqrt(K_HT)),
+        "student_t4_median": float(np.mean(e_t_med)), "student_t4_median_sem": float(np.std(e_t_med, ddof=1)/np.sqrt(K_HT)),
+        "student_t4_medse": float(np.median(e_t_med)), "student_t4_medse_sem": float(np.std(boot_t_med, ddof=1)),
     }
     print("  Heavy-tail/Median checks (alpha=1.0, rho_AI=0.90):", sens_data["heavy_tail_median"])
 
@@ -728,7 +735,8 @@ def run_all_simulations():
             "total_runs": {
                 "exp1": 99000, "exp2": 140000, "exp3_iterations": 20000, "exp3_arms": 40000,
                 "exp4_horizon": 1500, "exp4_pop": 4000, "exp4_fresh": 2700, "exp4_hhi": 4000,
-                "exp4_ar1_ht": 3500, "grand_total_runs": 99000 + 140000 + 40000 + 1500 + 4000 + 2700 + 4000 + 3500,
+                "exp4_ar1_ht": 6500, "exp4_total": 18700,
+                "grand_total_runs": 99000 + 140000 + 40000 + 1500 + 4000 + 2700 + 4000 + 6500,
             }
         },
         "exp1_parameter_sweep": exp1_data,
@@ -843,7 +851,7 @@ print("[Figure 3] Rendering Inside-Network Individual vs. Collective Error...")
 fig, axes = plt.subplots(2, 1, figsize=(5.4, 5.1), dpi=300, sharex=True)
 ind_configs = [
     ("0.00", 0.00, r"(a) Uncorrelated Human Priors ($\rho_h = 0.00$, WS)", axes[0], 26.0),
-    ("0.20", 0.20, r"(b) Empirically Correlated Crowd ($\rho_h = 0.20$, WS)", axes[1], 56.0),
+    ("0.20", 0.20, r"(b) Positively Correlated Crowd ($\rho_h = 0.20$, WS)", axes[1], 56.0),
 ]
 for rh_key, rh_val, title, ax, ymax in ind_configs:
     x_pts = fine_alphas
@@ -953,7 +961,7 @@ for rh_key, rh_val, col, mrk, ls, lbl in high_configs:
     ax.scatter([alphas_dense[mi]], [th_c[mi]], color=col, edgecolor="black", s=55, zorder=6)
 
 ax.axhline(18.40, color="#333333", ls="--", lw=1.2, label=r"Monoculture Ceiling (18.40)")
-ax.set_title(r"(b) Correlated Empirical Crowds ($\rho_h \in [0.10, 0.50]$)", fontweight="bold")
+ax.set_title(r"(b) Positively Correlated Crowds ($\rho_h \in [0.10, 0.50]$)", fontweight="bold")
 ax.set_xlabel(r"Per-Step Algorithmic Reliance ($\alpha$)")
 ax.set_ylabel(r"Collective Squared Error $(c(T) - \theta)^2$")
 ax.set_xlim(-0.02, 1.02)

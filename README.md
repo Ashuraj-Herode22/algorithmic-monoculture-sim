@@ -13,15 +13,15 @@
 
 ## Overview
 
-Centralized foundation models sharply reduce isolated estimation errors, yet can degrade collective intelligence when users pool judgments across social networks. Using a stylized analytical and Monte Carlo model without live large language model queries or human-subject trials, we analyze this **Algorithmic Monoculture Paradox** by embedding correlated algorithmic advice into finite-time DeGroot consensus over 1,000-agent networks across **294,700 simulated trajectory runs**.
+Centralized foundation models sharply reduce isolated estimation errors, yet can degrade collective intelligence when users pool judgments across social networks. Using a stylized analytical and Monte Carlo model without live large language model queries or human-subject trials, we analyze this **Algorithmic Monoculture Paradox** by embedding correlated algorithmic advice into finite-time DeGroot consensus over 1,000-agent networks across **297,700 simulated trajectory runs**.
 
 Key findings in the revised *IEEE Access* manuscript ([`paper/main.tex`](paper/main.tex)):
 
-1. **Human-Correlation Sign Flip ($\rho_h^* \approx 8.1\%$):** Outcomes flip across a critical human-error correlation threshold ($\rho_h^* \approx 8.085\%$). Under uncorrelated human priors ($\rho_h = 0$), adopting a single strongly correlated model ($\rho_{\mathrm{AI}} = 0.90$) amplifies pooled collective squared error by **$54.5\times$** ($0.345 \to 18.816$, matching analytical $54.4\times$) and up to **$79.9\times$** on Watts-Strogatz small-world graphs ($0.236 \to 18.827$). Conversely, across empirically correlated human crowds ($\rho_h \in [0.10, 0.50]$), hybrid reliance beats unassisted consensus cleanly, achieving optimal MSE reductions of **$20.4\%\text{--}86.0\%$** under task-persistent noise and up to **$95.9\%$** under dynamic context updates (where isolated individual error drops $46\times$ to $4.89$).
-2. **Inside-the-Network Individual vs. Collective Accuracy:** Evaluating AI only against an isolated human ($225.0$ MSE) overlooks peer aggregation. Inside an uncorrelated deliberating group ($\rho_h = 0$), peer pooling already cuts average individual MSE from $225.0$ to **$1.69 \pm 0.01$** ($1.70$ analytical) on Watts-Strogatz, so pure AI reliance raises both individual ($19.37 \pm 0.80$, $20.00$ analytical) and collective ($17.77 \pm 0.80$, $18.40$ analytical) error by more than $10\times$; under empirical correlation ($\rho_h = 0.20$), near-optimal reliance ($\alpha = 0.07$) improves both individual ($4.43 \pm 0.13$, $4.27$ analytical) and collective ($4.40 \pm 0.13$, $4.24$ analytical) error before over-reliance inflates both back toward $18.4$.
+1. **Human-Correlation Sign Flip ($\rho_h^* \approx 8.1\%$):** Outcomes flip across a critical human-error correlation threshold ($\rho_h^* \approx 8.085\%$). Under uncorrelated human priors ($\rho_h = 0$), adopting a single strongly correlated model ($\rho_{\mathrm{AI}} = 0.90$) at full reliance amplifies pooled collective squared error by **$54.5\times$** ($0.345 \to 18.816$, matching analytical $54.4\times$) and up to **$79.9\times$** on Watts-Strogatz small-world graphs ($0.236 \to 18.827$). Conversely, across an illustrative positively correlated band ($\rho_h \in [0.10, 0.50]$), optimal reliance pairs a small per-step weight ($\alpha^* = 0.03\text{--}0.09$) with a large cumulative weight (**$55.2\%\text{--}86.0\%$** static; **$82.3\%\text{--}94.6\%$** dynamic), cutting MSE by **$55.2\%\text{--}86.0\%$** under static persistence and **$83.2\%\text{--}95.9\%$** under dynamic updates (where isolated individual error drops $46\times$ to $4.89$). Notably, once $\rho_h \ge 0.20$, pure static AI sits within $1.2\times\text{--}1.4\times$ of the static optimum.
+2. **Inside-the-Network Individual vs. Collective Accuracy:** Evaluating AI only against an isolated human ($225.0$ MSE) overlooks peer aggregation. Inside an uncorrelated deliberating group ($\rho_h = 0$), peer pooling already cuts average individual MSE from $225.0$ to **$1.69 \pm 0.01$** ($1.70$ analytical) on Watts-Strogatz, so pure AI reliance raises both individual ($19.37 \pm 0.80$, $20.00$ analytical) and collective ($17.77 \pm 0.80$ in Exp. 2's independent draw, $18.40$ analytical) error by more than $10\times$; under positive correlation ($\rho_h = 0.20$), pairing $\alpha = 0.07$ ($w_{\mathrm{cum}} \approx 89\%$) improves both individual ($4.43 \pm 0.13$, $4.27$ analytical) and collective ($4.40 \pm 0.13$, $4.24$ analytical) error before over-reliance inflates both back toward $18.4$.
 3. **Finite-Time Topology Invariance:** Because row-stochastic trust matrices satisfy $\mathbf{W}\mathbf{1} = \mathbf{1}$, homogeneous reliance decouples uniform common-mode advice and systematic bias ($\mu_{\mathrm{AI}}$) identically from topology at every finite round $T$ (30-cell Experiment 1 omnibus goodness-of-fit $\chi^2 = 29.94, \mathrm{df} = 30, p = 0.47$).
 4. **Asymptotic Horizon Invariance:** Under task-persistent errors, socially optimal cumulative reliance $w_{\mathrm{cum}}^*$ is asymptotically invariant to deliberation horizon $T$ (varying by $<0.02\%$ across $T \in \{10, 30, 60\}$ at $\rho_h = 0.05$, while per-step $\alpha^*$ scales inversely as $4.73\% \to 1.60\% \to 0.80\%$).
-5. **Private-Benchmark Adoption & Epistemic Overshoot ($\mathcal{R}_{\mathrm{overshoot}}$):** Agents importing privately optimal single-user weights overshoot the collective optimum, inflating crowd error by **$1.2\times\text{--}4.1\times$** at low-to-moderate human correlation ($\rho_h \in [0.02, 0.20]$).
+5. **Private-Benchmark Adoption & Epistemic Overshoot ($\mathcal{R}_{\mathrm{overshoot}}$):** Agents importing privately optimal single-user weights overshoot the collective optimum, inflating crowd error by up to **$4.1\times$** at $\rho_h = 0.02$, falling to $1.54\times$ at $\rho_h = 0.10$ and **$1.21\times$** by $\rho_h = 0.20$.
 6. **Conditional Oligopoly Trap ($\mathrm{HHI}$ Bound):** When competing AI vendors retain correlated pre-training errors ($\rho_{\mathrm{within}} = 0.90, \rho_{\mathrm{between}} = 0.50$), effective correlation follows $\rho_{\mathrm{eff}} = \rho_{\mathrm{between}} + (\rho_{\mathrm{within}} - \rho_{\mathrm{between}}) p_{\mathrm{same}}$ where $p_{\mathrm{same}} = \frac{N^2 \mathrm{HHI} - N}{N(N-1)} \approx \mathrm{HHI} \equiv \sum_m s_m^2$, yielding bounded error reductions ($15.20$ for $M=2$, $14.14$ for $M=3$, $13.29$ for $M=5$, bounded below by $12.01$).
 
 ---
@@ -55,17 +55,17 @@ Key findings in the revised *IEEE Access* manuscript ([`paper/main.tex`](paper/m
 | **0.50** | 112.61 | `0.093` / `94.6%` / `95.9%` / `1.01x` (`4.00x`) | `0.063` / `86.0%` / `86.0%` / `1.03x` (`1.16x`) |
 
 ### 3. Robustness & Structural Extensions
-- **Fresh Random Graph Resampling ($K=300$ distinct graphs per cell):** WS (`0.254 ± 0.020` at $\alpha=0.0$; `7.584 ± 0.569` at $\alpha=0.4$), ER (`0.265 ± 0.022`; `7.786 ± 0.577`), BA (`0.585 ± 0.056`; `7.350 ± 0.509`) closely track fixed-seed analytical predictions.
+- **Fresh Random Graph Resampling ($K=300$ distinct graphs per cell):** WS (`0.254 ± 0.020` at $\alpha=0.0$; `7.584 ± 0.569` at $\alpha=0.4$), ER (`0.265 ± 0.022`; `7.786 ± 0.577`), BA (`0.585 ± 0.056` vs. `0.561` Exp. 1 control; `7.350 ± 0.509`) closely track fixed-seed analytical predictions.
 - **Multinomial Vendor Assignment MC ($K=1,000$):** Equal Duopoly (`15.44 ± 0.66` vs. `15.20`), Equal Triopoly (`14.21 ± 0.60` vs. `14.14`), Asymmetric Triopoly 60/25/15 (`14.64 ± 0.65` vs. `14.85`), Equal 5-Vendor (`12.98 ± 0.57` vs. `13.29`).
 - **AR(1) Temporal Persistence ($\alpha=0.10, \rho_h=0, K=500$):** Bridges cleanly between dynamic ($\phi=0$: `4.39 ± 0.17`) and static ($\phi=1$: `16.85 ± 1.00`), passing `5.80 ± 0.30` ($\phi=0.50$), `7.94 ± 0.49` ($\phi=0.80$), and `12.56 ± 0.71` ($\phi=0.95$).
-- **Heavy-Tailed Noise & Median Aggregation ($K=500$):** Under variance-matched Student-$t$ ($\nu=4$) shared shocks at $\alpha=1.0$, sample-median aggregation exhibits extreme tail risk (`32.76 ± 14.56` vs. Gaussian median `18.54 ± 1.15`).
+- **Heavy-Tailed Noise & Median Aggregation ($K=2,000$):** Evaluating finite-variance Median Squared Error ($\alpha=1.0, \rho_{\mathrm{AI}}=0.90$) confirms common-mode shocks transmit straight through sample medians (`8.02 ± 0.45` Gaussian MedSE vs. `6.28 ± 0.28` variance-matched Student-$t_4$ MedSE; mean MSE `17.16 ± 0.53` vs. `17.29 ± 0.95`).
 
 ---
 
 ## Repository Structure
 
 ```text
-├── reproduce_all.py                  # Full 294,700-run simulation & 6-figure generator (--figs-only supported)
+├── reproduce_all.py                  # Full 297,700-run simulation & 6-figure generator (--figs-only supported)
 ├── IEEE_Access_Submission_Package.zip# Clean 55-file upload bundle for Overleaf / IEEE PDF eXpress
 ├── data/
 │   └── master_simulation_summary.json# Complete Monte Carlo + closed-form numerical summary
@@ -95,7 +95,7 @@ Key findings in the revised *IEEE Access* manuscript ([`paper/main.tex`](paper/m
    ```bash
    python tests/test_math.py
    ```
-3. **Run full 294,700-run Monte Carlo suite and regenerate Figures 1–6:**
+3. **Run full 297,700-run Monte Carlo suite and regenerate Figures 1–6:**
    ```bash
    python reproduce_all.py
    ```

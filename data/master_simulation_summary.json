@@ -42,8 +42,9 @@
       "exp4_pop": 4000,
       "exp4_fresh": 2700,
       "exp4_hhi": 4000,
-      "exp4_ar1_ht": 3500,
-      "grand_total_runs": 294700
+      "exp4_ar1_ht": 6500,
+      "exp4_total": 18700,
+      "grand_total_runs": 297700
     }
   },
   "exp1_parameter_sweep": {
@@ -3685,7 +3686,7 @@
         "K": 300,
         "fresh_mean": 0.2544142585626885,
         "fresh_sem": 0.01974048391771133,
-        "fixed_seed_mean": 0.22512758084842335
+        "fixed_seed_mean": 0.23557417822011464
       },
       {
         "topology": "watts_strogatz",
@@ -3709,7 +3710,7 @@
         "K": 300,
         "fresh_mean": 0.2647542804503987,
         "fresh_sem": 0.02206797249706647,
-        "fixed_seed_mean": 0.21948759758801312
+        "fixed_seed_mean": 0.23930797976811727
       },
       {
         "topology": "erdos_renyi",
@@ -3733,7 +3734,7 @@
         "K": 300,
         "fresh_mean": 0.5854248861351046,
         "fresh_sem": 0.05582615911951551,
-        "fixed_seed_mean": 0.5886285802803481
+        "fixed_seed_mean": 0.5609562877512849
       },
       {
         "topology": "barabasi_albert",
@@ -3819,14 +3820,19 @@
       }
     ],
     "heavy_tail_median": {
-      "gaussian_mean": 18.549869156259263,
-      "gaussian_mean_sem": 1.148403352704365,
-      "gaussian_median": 18.541638101217924,
-      "gaussian_median_sem": 1.1466302614120716,
-      "student_t4_mean": 32.770985086487286,
-      "student_t4_mean_sem": 14.5567016350237,
-      "student_t4_median": 32.75670898840049,
-      "student_t4_median_sem": 14.561523507354764
+      "K": 2000,
+      "gaussian_mean": 17.18409141149344,
+      "gaussian_mean_sem": 0.5309237465425497,
+      "gaussian_median": 17.16210471299887,
+      "gaussian_median_sem": 0.5302429610296895,
+      "gaussian_medse": 8.024265596792095,
+      "gaussian_medse_sem": 0.44773061983459816,
+      "student_t4_mean": 17.293654305885575,
+      "student_t4_mean_sem": 0.9549950026771472,
+      "student_t4_median": 17.2925838088393,
+      "student_t4_median_sem": 0.9537208601276822,
+      "student_t4_medse": 6.282204742586973,
+      "student_t4_medse_sem": 0.2776594204075583
     }
   }
 }
