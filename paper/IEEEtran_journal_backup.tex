@@ -15,7 +15,17 @@
 \usepackage{array}
 \usepackage{url}
 \usepackage{stfloats}
+\usepackage{etoolbox}
 \AtBeginDocument{\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do-\do\_\do\/}}
+
+%% ---- Tighten IEEE biography spacing ---------------------
+\makeatletter
+\patchcmd{\IEEEbiographynophoto}{\vskip 4\baselineskip plus 1fil}{\vskip 1.5\baselineskip plus 0pt}{}{}
+\patchcmd{\@IEEEBIOskipN}{4\baselineskip}{1.5\baselineskip}{}{}
+\ifcsname \string\IEEEbiography\endcsname
+  \expandafter\patchcmd\csname \string\IEEEbiography\endcsname{\vskip \@IEEEBIOskipN plus 1fil}{\vskip 1.5\baselineskip plus 0pt}{}{}
+\fi
+\makeatother
 
 %% ---- Whitespace / float tuning ----------------------------
 \raggedbottom
@@ -696,5 +706,6 @@ received the B.E., M.E., and Ph.D.\ degrees in Computer Engineering. He is a fac
 \end{IEEEbiographynophoto}
 
 % \EOD
+\vfill
 
 \end{document}
