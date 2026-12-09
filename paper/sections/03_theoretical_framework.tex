@@ -1,0 +1,136 @@
+\section{Theoretical Framework}
+\label{sec:theoretical_framework}
+
+\subsection{Consensus Dynamics and Ambiguity Decomposition}
+\label{sec:consensus_dynamics}
+Consider a scalar ground-truth parameter $\theta \in \mathbb{R}$ estimated by $N$ agents over discrete rounds $t \in \{0, 1, \dots, T-1\}$. Let $\mathbf{x}(t) = [x_1(t), \dots, x_N(t)]^\top \in \mathbb{R}^N$ denote the belief vector at round $t$. Beliefs update via a convex combination of local DeGroot peer averaging and external foundation-model advice $\hat{\boldsymbol{\theta}}_M(t) \in \mathbb{R}^N$:
+\begin{equation}
+\mathbf{x}(t+1) = (1 - \alpha) \mathbf{W} \mathbf{x}(t) + \alpha \hat{\boldsymbol{\theta}}_M(t)
+\label{eq:hybrid_degroot}
+\end{equation}
+where $\mathbf{W} \in \mathbb{R}^{N \times N}$ is an aperiodic, irreducible row-stochastic trust matrix ($\mathbf{W}\mathbf{1} = \mathbf{1}$) and $\alpha \in [0, 1]$ is the homogeneous per-step algorithmic reliance weight.
+
+Following standard wisdom-of-crowds aggregation \cite{surowiecki2004wisdom, page2007difference, davisstober2014when}, we evaluate collective accuracy using the unweighted arithmetic crowd mean $c(t) = \frac{1}{N}\sum_{i=1}^N x_i(t) = \frac{1}{N}\mathbf{1}^\top \mathbf{x}(t)$ rather than the degree-weighted asymptotic consensus limit $\boldsymbol{\pi}^\top \mathbf{x}(0)$, because social aggregators typically weigh community members equally. Notice this unweighted metric exposes hub amplification in degree-heterogeneous graphs \cite{golub2010naive}. By the Krogh-Vedelsby and Page ambiguity identity \cite{krogh1995neural, ueda1996generalization, page2007difference}, collective squared error decomposes pointwise at every realization:
+\begin{equation}
+(c(t) - \theta)^2 = \frac{1}{N}\sum_{i=1}^N (x_i(t) - \theta)^2 - \mathrm{Diversity}(t)
+\label{eq:page_decomposition}
+\end{equation}
+where $\mathrm{MSE}_{\mathrm{indiv}}(t) = \frac{1}{N}\sum_{i=1}^N \mathbb{E}[(x_i(t) - \theta)^2]$ denotes average individual MSE \emph{inside} the deliberating network and $\mathrm{Diversity}(t) = \frac{1}{N}\sum_{i=1}^N (x_i(t) - c(t))^2$ measures cross-sectional belief disagreement (distinct from $\operatorname{Var}(c(t))$ across trials). Taking expectations yields $E_{\mathrm{coll}}(t) = \mathrm{MSE}_{\mathrm{indiv}}(t) - \mathbb{E}[\mathrm{Diversity}(t)]$.
+
+External advice to agent $i$ at round $t$ follows a parameterized correlated noise model \cite{kleinberg2021algorithmic}:
+\begin{equation}
+\hat{\theta}_{M, i}(t) = \theta + \mu_{\mathrm{AI}} + \sqrt{\rho_{\mathrm{AI}}} \, \eta_{\mathrm{shared}}(t) + \sqrt{1 - \rho_{\mathrm{AI}}} \, \eta_{\mathrm{indiv}, i}(t)
+\label{eq:ai_advice}
+\end{equation}
+where $\mu_{\mathrm{AI}}$ is systematic directional bias, $\eta_{\mathrm{shared}}(t) \sim \mathcal{N}(0, \sigma_{\mathrm{AI}}^2)$ is a synchronized common error shock, $\eta_{\mathrm{indiv}, i}(t) \sim \mathcal{N}(0, \sigma_{\mathrm{AI}}^2)$ is an idiosyncratic residual, and $\rho_{\mathrm{AI}} \in [0, 1]$ governs cross-agent AI error correlation. Let $\boldsymbol{\eta}_{\mathrm{indiv}}(t) = \allowbreak [\eta_{\mathrm{indiv},1}(t), \dots, \eta_{\mathrm{indiv},N}(t)]^\top$ and $\boldsymbol{\eta}_{\mathrm{AI}}(t) = \allowbreak \hat{\boldsymbol{\theta}}_M(t) - (\theta + \mu_{\mathrm{AI}})\mathbf{1}$ denote the idiosyncratic and total zero-mean AI noise vectors, and let $\boldsymbol{\eta}_h = \allowbreak [\eta_{h,1}, \dots, \eta_{h,N}]^\top$ alongside common shock $\eta_{h,\mathrm{shared}}$ (detailed in Section~\ref{sec:human_correlation_crossover}) denote initial human prior disturbances. Baseline independence conditions are: (i)~$\eta_{h, \mathrm{shared}} \perp \eta_{h, i}$ and $\eta_{h, i} \perp \eta_{h, j}$ ($i \neq j$); (ii)~in dynamic noise, $\eta_{\mathrm{shared}}(t) \perp \boldsymbol{\eta}_{\mathrm{indiv}}(t)$ with independent draws across rounds and agents; (iii)~in static noise, draws are fixed across rounds; and (iv)~human and AI errors are independent ($\boldsymbol{\eta}_h, \eta_{h,\mathrm{shared}} \perp \boldsymbol{\eta}_{\mathrm{AI}}(t)$). Illustrative baseline numbers in Section~\ref{sec:theoretical_framework} evaluate $\sigma_{\mathrm{human}} = 15.0$, $\mu_{\mathrm{AI}} = 2.0$, $\sigma_{\mathrm{AI}} = 4.0$, $\rho_{\mathrm{AI}} = 0.90$, $N = 1,000$, and $T = 30$ (Section~\ref{sec:methodology}).
+
+\subsection{Finite-Time Consensus Dynamics and Topology Invariance}
+\label{sec:mean_field_decomposition}
+Define the finite-time averaging projection vector $\mathbf{q}_k^\top \equiv \frac{1}{N} \mathbf{1}^\top \mathbf{W}^k$ ($k \ge 0$), with $\mathbf{q}_0^\top = \frac{1}{N}\mathbf{1}^\top$. Because $\mathbf{W}\mathbf{1} = \mathbf{1}$, every matrix power satisfies $\mathbf{W}^k \mathbf{1} = \mathbf{1}$, preserving unit mass at every round:
+\begin{equation}
+\mathbf{q}_k^\top \mathbf{1} = \frac{1}{N}\mathbf{1}^\top \mathbf{W}^k \mathbf{1} = 1 \quad \forall k \ge 0.
+\label{eq:qk_identity}
+\end{equation}
+Unrolling \eqref{eq:hybrid_degroot} and left-multiplying by $\frac{1}{N}\mathbf{1}^\top$ produces the exact finite-time arithmetic crowd mean:
+\begin{equation}
+c(T) = (1 - \alpha)^T \mathbf{q}_T^\top \mathbf{x}(0) + \sum_{k=0}^{T-1} \alpha (1 - \alpha)^k \mathbf{q}_k^\top \hat{\boldsymbol{\theta}}_M(T-1-k).
+\label{eq:cT_exact}
+\end{equation}
+
+As a direct consequence of row-stochasticity ($\mathbf{W}\mathbf{1} = \mathbf{1}$), uniform external errors decouple identically from graph structure:
+\begin{proposition}[Finite-Time Topology Invariance]
+\label{prop:topology_invariance}
+Under homogeneous reliance ($\alpha_i \equiv \alpha$) and unbiased initial human priors ($\mathbb{E}[\mathbf{x}(0)] = \theta\mathbf{1}$), the uniform shared AI component $\theta_0(t) = \theta + \mu_{\mathrm{AI}} + \sqrt{\rho_{\mathrm{AI}}}\,\eta_{\mathrm{shared}}(t)$ propagates independently of any row-stochastic network topology $\mathbf{W}$ at every finite horizon $T$. Expected crowd bias equals $\mathbb{E}[c(T) - \theta] = \mu_{\mathrm{AI}} w_{\mathrm{cum}}$, where cumulative reliance is
+\begin{equation}
+w_{\mathrm{cum}} = 1 - (1 - \alpha)^T.
+\label{eq:w_cum}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Separating common-mode signal from idiosyncratic residuals gives $\hat{\boldsymbol{\theta}}_M(t) = \theta_0(t)\mathbf{1} + \sqrt{1 - \rho_{\mathrm{AI}}}\,\boldsymbol{\eta}_{\mathrm{indiv}}(t)$. By \eqref{eq:qk_identity}, $\mathbf{q}_k^\top (\theta_0(t)\mathbf{1}) = \theta_0(t)$ identically for all $k \ge 0$, so topology-dependent projection weights drop out of every common-mode term in \eqref{eq:cT_exact}. Taking expectations over zero-mean noise and unbiased initial priors gives $\mathbb{E}[c(T) - \theta] = \mu_{\mathrm{AI}} \sum_{k=0}^{T-1} \alpha (1 - \alpha)^k = \mu_{\mathrm{AI}} (1 - (1-\alpha)^T) = \mu_{\mathrm{AI}} w_{\mathrm{cum}}$.
+\end{proof}
+Scalar homogeneity ($\alpha_i \equiv \alpha$) is sufficient for Proposition~\ref{prop:topology_invariance}; heterogeneous reliance ($\mathbf{D}_\alpha \equiv \mathrm{diag}(\alpha_1, \dots, \alpha_N) \neq \alpha \mathbf{I}$) generally prevents $\mathbf{1}$ from remaining a right eigenvector of $(\mathbf{I} - \mathbf{D}_\alpha)\mathbf{W}$ unless specialized structural symmetries hold, re-coupling topology to shared error propagation.
+
+Let $\mathbf{P} = \mathbf{I} - \frac{1}{N}\mathbf{1}\mathbf{1}^\top$ denote the centering projector such that $\mathrm{Diversity}(t) = \frac{1}{N}\|\mathbf{P}\mathbf{x}(t)\|_2^2$. Because $\mathbf{P}\mathbf{W}^k\mathbf{1} = \mathbf{0}$, common-mode AI signals do not contribute to intra-crowd variance. Under dynamic updates, exact expected finite-time diversity evaluates to:
+\begin{align}
+\mathbb{E}[\mathrm{Diversity}(T)] ={}& \frac{(1-\alpha)^{2T}(1-\rho_h)\sigma_{\mathrm{human}}^2}{N} \nonumber \\
+&\times \operatorname{Tr}\!\left( \mathbf{P}\mathbf{W}^T(\mathbf{W}^T)^\top \mathbf{P} \right) \nonumber \\
+&{}+ \frac{\alpha^2 (1 - \rho_{\mathrm{AI}})\sigma_{\mathrm{AI}}^2}{N} \sum_{k=0}^{T-1} (1-\alpha)^{2k} \nonumber \\
+&\times \operatorname{Tr}\!\left( \mathbf{P}\mathbf{W}^k (\mathbf{W}^k)^\top \mathbf{P} \right).
+\label{eq:finite_diversity}
+\end{align}
+Because $\|\mathbf{P}\mathbf{W}^k\|_F^2 \le N - 1$, as $T \to \infty$ for $0 < \alpha \le 1$, $\mathbb{E}[\mathrm{Diversity}(\infty)] \le \frac{\alpha}{2-\alpha}(1 - \frac{1}{N})(1-\rho_{\mathrm{AI}})\sigma_{\mathrm{AI}}^2$.
+
+\subsection{Temporal Persistence: Dynamic vs.\ Static AI Noise}
+\label{sec:temporal_persistence}
+Collective error growth depends critically on whether common-mode shocks refresh across deliberation rounds or persist on a fixed task:
+\begin{enumerate}
+    \item \textbf{Dynamic AI Noise (Time-Varying External Signal):} Shared error $\eta_{\mathrm{shared}}(t)$ updates i.i.d.\ across rounds (representing streaming data, shifting retrieval contexts, or updated model checkpoints), while idiosyncratic residuals $\eta_{\mathrm{indiv},i}(t)$ refresh across both agents and rounds. Querying a static fixed model with temperature sampling refreshes only idiosyncratic variance $\eta_{\mathrm{indiv},i}(t)$, not synchronized shock $\eta_{\mathrm{shared}}(t)$. Taking $\mathbb{E}[(c(T) - \theta)^2]$ from \eqref{eq:cT_exact} gives exact finite-time collective MSE:
+    \begin{equation}
+    E_{\mathrm{dyn}} = (1 - \alpha)^{2T} \mathrm{MSE}_{\mathrm{human}}(\rho_h, T) + E_{\mathrm{AI}}^{\mathrm{dyn}}(\alpha, \rho_{\mathrm{AI}}, T)
+    \label{eq:dynamic_error}
+    \end{equation}
+    where:
+    \begin{align}
+    E_{\mathrm{AI}}^{\mathrm{dyn}} ={}& \mu_{\mathrm{AI}}^2 w_{\mathrm{cum}}^2 + \frac{\alpha(1 - (1 - \alpha)^{2T})}{2 - \alpha} \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2 \nonumber \\
+    &+ \alpha^2 (1 - \rho_{\mathrm{AI}}) \sigma_{\mathrm{AI}}^2 \sum_{k=0}^{T-1} (1 - \alpha)^{2k} \|\mathbf{q}_k\|_2^2
+    \label{eq:e_ai_dyn}
+    \end{align}
+    and $\mathrm{MSE}_{\mathrm{human}}(\rho_h, T) = \sigma_{\mathrm{human}}^2 [\rho_h + (1 - \rho_h)\|\mathbf{q}_T\|_2^2]$. Here $\alpha$ functions as an exponential moving average (EMA) filter. For $0 < \alpha \le 1$, as $T \to \infty$, \eqref{eq:dynamic_error} converges toward $E_{\pi,\mathrm{dyn}}^\infty = \allowbreak \mu_{\mathrm{AI}}^2 + \frac{\alpha \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2}{2 - \alpha} + \allowbreak \frac{\alpha(1-\rho_{\mathrm{AI}})\sigma_{\mathrm{AI}}^2}{2 - \alpha}\|\boldsymbol{\pi}\|_2^2$, where $\boldsymbol{\pi}$ is the stationary distribution of $\mathbf{W}$ ($\boldsymbol{\pi}^\top \mathbf{W} = \boldsymbol{\pi}^\top, \boldsymbol{\pi}^\top \mathbf{1} = 1$).
+    \item \textbf{Static AI Noise (Task-Persistent Error):} When task-specific AI errors remain frozen across rounds ($\hat{\boldsymbol{\theta}}_M(t) \equiv \hat{\boldsymbol{\theta}}_M$ for all $t$), temporal EMA smoothing disappears:
+    \begin{equation}
+    E_{\mathrm{stat}} = (1 - \alpha)^{2T} \mathrm{MSE}_{\mathrm{human}}(\rho_h, T) + E_{\mathrm{AI}}^{\mathrm{stat}}(\alpha, \rho_{\mathrm{AI}}, T)
+    \label{eq:static_error}
+    \end{equation}
+    where:
+    \begin{equation}
+    E_{\mathrm{AI}}^{\mathrm{stat}}(\alpha, \rho_{\mathrm{AI}}, T) = w_{\mathrm{cum}}^2 \left( \mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2 \right) + (1 - \rho_{\mathrm{AI}})\sigma_{\mathrm{AI}}^2 \|\mathbf{v}_T\|_2^2
+    \end{equation}
+    with $\mathbf{v}_T^\top \equiv \sum_{k=0}^{T-1} \alpha (1 - \alpha)^k \mathbf{q}_k^\top$.
+\end{enumerate}
+
+\begin{proposition}[Asymptotic Horizon Invariance]
+\label{prop:horizon_invariance}
+Neglecting the $\mathcal{O}(1/N)$ idiosyncratic residual $(1-\rho_{\mathrm{AI}})\sigma_{\mathrm{AI}}^2\allowbreak \|\mathbf{v}_T\|_2^2$ and evaluating stationary-mixing $\mathrm{MSE}_{\mathrm{human}}$, the socially optimal cumulative reliance under task-persistent static errors is asymptotically invariant to horizon $T$:
+\begin{equation}
+w_{\mathrm{cum}}^* = \frac{\mathrm{MSE}_{\mathrm{human}}}{\mathrm{MSE}_{\mathrm{human}} + \mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2}.
+\label{eq:w_cum_opt_closed}
+\end{equation}
+Corresponding per-step reliance scales inversely with $T$ as $\alpha^* = 1 - (1 - w_{\mathrm{cum}}^*)^{1/T} \approx w_{\mathrm{cum}}^*/T$ for large $T$, achieving optimal collective MSE $\tilde{E}_{\mathrm{stat}}^* = \frac{\mathrm{MSE}_{\mathrm{human}}(\mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2)}{\mathrm{MSE}_{\mathrm{human}} + \mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2}$.
+\end{proposition}
+\begin{proof}
+Express \eqref{eq:static_error} directly in cumulative weight $w \equiv w_{\mathrm{cum}} \in [0, 1]$ so $(1-\alpha)^T = 1 - w$. Neglecting the $\mathcal{O}(1/N)$ residual leaves the horizon-free quadratic $\tilde{E}_{\mathrm{stat}}(w) = (1 - w)^2 \mathrm{MSE}_{\mathrm{human}} + w^2(\mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2)$. Since $\mathrm{d}^2\tilde{E}_{\mathrm{stat}}/\mathrm{d}w^2 = 2(\mathrm{MSE}_{\mathrm{human}} + \mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2) > 0$, $\tilde{E}_{\mathrm{stat}}(w)$ is strictly convex and attains its unique global minimum where $\mathrm{d}\tilde{E}_{\mathrm{stat}}/\mathrm{d}w = 0$, giving \eqref{eq:w_cum_opt_closed} and $\tilde{E}_{\mathrm{stat}}^*$.
+\end{proof}
+Under baseline parameters, the omitted $\mathcal{O}(1/N)$ term is $\le 0.004$ across topologies ($\le 0.002$ on WS/ER), finite-$N$ exact \eqref{eq:static_error} optima vary by $<0.02\%$ across $T \in \{10, 30, 60\}$, and as $w \to 1$ static error approaches the common-mode monoculture ceiling $\mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2 = \allowbreak 18.400$ ($18.402$ with $1/N$ residual).
+
+\paragraph{Stationary Surrogation Bound}
+For dynamic noise, let $E_{\mathrm{dyn}}(T)$ be exact \eqref{eq:dynamic_error} and $E_{\pi,\mathrm{dyn}}(T)$ denote its stationary surrogate substituting $\|\mathbf{q}_k\|_2^2 \to \|\boldsymbol{\pi}\|_2^2$. Let $\lambda_2 \equiv \lambda_2(\mathbf{W})$ be the second-largest eigenvalue modulus governing relaxation time $\tau_{\mathrm{rel}} = 1/(1 - \lambda_2)$, and $\delta_k \equiv |\|\mathbf{q}_k\|_2^2 - \|\boldsymbol{\pi}\|_2^2|$. Then discrepancy $|\Delta E| = |E_{\mathrm{dyn}}(T) - E_{\pi,\mathrm{dyn}}(T)| \le \sigma_{\mathrm{human}}^2(1-\rho_h)(1-\alpha)^{2T}\delta_T + \alpha^2(1-\rho_{\mathrm{AI}})\sigma_{\mathrm{AI}}^2\sum_{k=0}^{T-1}(1-\alpha)^{2k}\delta_k$ stays below $0.00031$ on WS/ER ($\alpha \ge 0.01$) and below $0.0024$ on BA ($\rho_{\mathrm{AI}} = 0.90$) at $T = 30$.
+
+\subsection{Human Error Correlation and Crossover Boundaries}
+\label{sec:human_correlation_crossover}
+Empirical crowds exhibit correlated errors due to shared heuristics, public signals, and social influence \cite{ladha1992condorcet, davisstober2014when, lorenz2011social, becker2017network}. We parameterize equicorrelation $\rho_h \in [0, 1]$ across initial human priors:
+\begin{equation}
+x_i(0) = \theta + \sqrt{\rho_h} \, \eta_{h, \mathrm{shared}} + \sqrt{1 - \rho_h} \, \eta_{h, i}
+\end{equation}
+where $\eta_{h, \mathrm{shared}}, \eta_{h, i} \sim \mathcal{N}(0, \sigma_{\mathrm{human}}^2)$. Unassisted human crowd MSE ($\alpha = 0$) at horizon $T$ is linear in $\rho_h$:
+\begin{align}
+\mathrm{MSE}_{\mathrm{human}}(\rho_h, T) &= \sigma_{\mathrm{human}}^2 \left[\rho_h + (1 - \rho_h) \|\mathbf{q}_T\|_2^2\right] \nonumber \\
+&= A_T + B_T \rho_h
+\label{eq:human_correlated_mse}
+\end{align}
+where $A_T \equiv \sigma_{\mathrm{human}}^2 \|\mathbf{q}_T\|_2^2$ and $B_T \equiv \sigma_{\mathrm{human}}^2 (1 - \|\mathbf{q}_T\|_2^2)$. On WS-42 at $T = 30$ ($\|\mathbf{q}_{30}\|_2^2 \approx 0.0010154$), $A_{30} \approx 0.2285$ and $B_{30} \approx 224.7715$.
+
+Setting $E_{\mathrm{AI}}(\alpha, \rho_{\mathrm{AI}}, T) + (1-\alpha)^{2T}\mathrm{MSE}_{\mathrm{human}}(\rho_h, T) = \mathrm{MSE}_{\mathrm{human}}(\rho_h, T)$ gives the exact finite-time \emph{crossover correlation threshold} $\rho_h^*(\alpha)$ above which AI mediation reduces crowd error relative to unassisted deliberation:
+\begin{equation}
+\rho_h^*(\alpha) = \frac{E_{\mathrm{AI}}(\alpha, \rho_{\mathrm{AI}}, T) - A_T \left(1 - (1 - \alpha)^{2T}\right)}{B_T \left(1 - (1 - \alpha)^{2T}\right)}.
+\label{eq:crossover_threshold}
+\end{equation}
+Intuitively, for large $N$ and complete reliance ($\alpha = 1$), \eqref{eq:crossover_threshold} reduces to a simple noise-ratio rule of thumb:
+\begin{equation}
+\rho_h^* \approx \frac{\mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}}\sigma_{\mathrm{AI}}^2}{\sigma_{\mathrm{human}}^2} = \frac{18.4}{225} \approx 8.18\%
+\label{eq:crossover_thumb}
+\end{equation}
+closely matching the exact finite-time WS value $\rho_h^*(1) = (18.4016 - 0.2285)/224.7715 \approx 8.085\% \approx 8.1\%$ ($\rho_{\mathrm{AI}}=0.90, T=30$). Below $\alpha = 1$, under dynamic noise $\rho_h^*(0.10) \approx 1.87\%$ and $\rho_h^*(0.40) \approx 3.28\%$; under static persistence $\rho_h^*(0.10) \approx 7.42\%$. Differentiating \eqref{eq:dynamic_error} and \eqref{eq:static_error} at $\alpha = 0$ gives $\left.\frac{\partial E}{\partial \alpha}\right|_{\alpha=0} = -2T\,\mathrm{MSE}_{\mathrm{human}}(\rho_h, T) < 0$ for all $\rho_h \ge 0$, guaranteeing a U-shaped interior minimum even at $\rho_h = 0$ ($\alpha^* \approx 0.0017$, $w_{\mathrm{cum}}^* \approx 5.0\%$, MSE $0.217$ vs.\ $0.2285$).
+
+\subsection{Unassisted Analytical Baselines Across Topologies}
+At $\alpha = 0$, lazy random-walk matrices ($W_{ii} = 0.5, W_{ij} = 0.5/d_i$) converge toward $\boldsymbol{\pi}^\top \mathbf{x}(0)$ with stationary degree-proportional weights $\pi_i = d_i / \sum_k d_k$. At $T = 30, \rho_h = 0$: slow Watts-Strogatz mixing ($\lambda_2 \approx 0.984, \tau_{\mathrm{rel}} \approx 62$) preserves expected diversity $1.474$ and consensus MSE $0.2285$; fast Erd\H{o}s-R\'enyi expansion ($\lambda_2 \approx 0.636, \tau_{\mathrm{rel}} \approx 2.8$) drives diversity to $0.000$ with MSE $0.229$; and Barab\'asi-Albert degree hubs concentrate $\sum \pi_i^2 = 0.002475$, raising analytical unweighted crowd MSE to $0.557$ (pooled analytical baseline $0.338$) \cite{golub2010naive}.

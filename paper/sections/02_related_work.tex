@@ -1,0 +1,35 @@
+\section{Related Work}
+\label{sec:related_work}
+
+This paper connects three lines of research: classical crowd-wisdom and ensemble decompositions, networked opinion dynamics, and algorithmic monoculture. Table~\ref{tab:related_work_comparison} maps these related works.
+
+\subsection{Ensemble Variance Decompositions and Correlated Crowds}
+Classical research showed that crowd averaging cancels independent error \cite{galton1907vox, surowiecki2004wisdom}. Exact ensemble error decompositions originated in machine learning with Krogh and Vedelsby \cite{krogh1995neural}, Ueda and Nakano \cite{ueda1996generalization}, Brown \emph{et al.} \cite{brown2005diversity}, and Kuncheva and Whitaker \cite{kuncheva2003measures}, who decomposed squared generalization error into bias, individual variance, and pairwise covariance (ambiguity). Page \cite{page2007difference} and Hong and Page \cite{hong2004groups} popularized the discrete pointwise version as the Diversity Prediction Theorem. In judgment and jury theory, Ladha \cite{ladha1992condorcet} extended Condorcet's theorem to correlated votes, while Davis-Stober \emph{et al.} \cite{davisstober2014when} derived exact bias-covariance MSE conditions under which linear combinations of correlated judges outperform individuals. Other empirical studies analyzed peer weighting \cite{soll2009strategies} and small select expert panels \cite{mannes2014wisdom}. Our work builds directly on these classical covariance identities: whereas one-shot ensemble results fix individual estimators in advance, we embed correlated machine bias and covariance into multi-round linear social pooling ($\mathbf{W}^k$).
+
+\subsection{Networked Opinion Dynamics and Social Learning}
+Linear consensus over weighted graphs traces back to French \cite{french1956formal} and DeGroot \cite{degroot1974reaching}, with Friedkin and Johnsen \cite{friedkin1990social} incorporating anchoring to initial private beliefs. Golub and Jackson \cite{golub2010naive} identified spectral conditions guaranteeing that large na\"ive DeGroot crowds aggregate dispersed signals without hub dominance, and broader reviews detail social learning convergence \cite{acemoglu2011opinion, acemoglu2013opinion, proskurnikov2017tutorial}. Empirical work shows that peer influence can induce herding \cite{lorenz2011social, moussaid2013social}, whereas sparse structures often preserve accuracy \cite{becker2017network, zollman2007communication}. Non-linear models examine bounded confidence \cite{hegselmann2002opinion}, biased assimilation \cite{dandekar2013biased}, misinformation propagation \cite{lazer2018science}, persuasion bias \cite{demarzo2003persuasion}, and correlation neglect \cite{enke2019correlation}. We integrate exogenous correlated AI advice across small-world \cite{watts1998collective}, Erd\H{o}s-R\'enyi \cite{erdos1959random}, and scale-free \cite{barabasi1999emergence} graphs at finite horizons $T$.
+
+\subsection{Algorithmic Monoculture and Human-AI Collectives}
+Kleinberg and Raghavan \cite{kleinberg2021algorithmic} formalized algorithmic monoculture in hiring and selection, showing that shared high-accuracy rankers can lower social welfare relative to diverse assessments. Subsequent studies examined uniform exclusion \cite{creel2022algorithmic}, systemic errors in deployed models \cite{toups2023ecosystem}, and platform congestion in strategic hiring under monoculture (Baek, Bastani, and Chen \cite{baek2025strategic}). Kleinberg, Sinanaj, and Tardos \cite{kleinberg2026price} proved a tight strategic Price of Anarchy ($\mathrm{PoA}$) \cite{koutsoupias1999worst, roughgarden2002bad} bound of $2.0$ in capacity-constrained matching markets. Within generative AI, researchers have documented systemic risks \cite{bommasani2022opportunities}, cultural homogenization \cite{brinkmann2023machine, burton2024large, doshi2024generative, wu2025generative, padmakumar2024writing, anderson2024homogenization}, correlated LLM failures \cite{kim2025correlated}, and negative average human-AI synergy \cite{vaccaro2024combinations}. Distinct from game-theoretic selection equilibria \cite{baek2025strategic, kleinberg2026price}, our study evaluates linear DeGroot averaging over time, distinguishes dynamic from task-persistent horizons, derives finite-$N$ oligopoly scaling via $\mathrm{HHI}$, and measures non-strategic benchmark-transfer overshoot.
+
+\begin{table*}[!t]
+\centering
+\caption{Comparison of Modeling Scope Across Closely Related Literature.}
+\label{tab:related_work_comparison}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Study} & \textbf{Setting} & \textbf{Deliberation} & \textbf{Correlated} & \textbf{Temporal} & \textbf{Multi-Vendor} & \textbf{Overshoot /} \\
+ & \textbf{Type} & \textbf{Network ($\mathbf{W}$)} & \textbf{Humans ($\rho_h$)} & \textbf{Regime} & \textbf{Analysis} & \textbf{PoA Wedge} \\
+\midrule
+Ladha (1992) \cite{ladha1992condorcet}; Davis-Stober \emph{et al.} (2014) \cite{davisstober2014when} & Static Aggregation & None & Analytical ($\rho_h$) & One-Shot & None & No \\
+Ueda \& Nakano (1996) \cite{ueda1996generalization}; Brown \emph{et al.} (2005) \cite{brown2005diversity} & Ensemble Theory & None & Covariance & Static & Ensemble & No \\
+Golub \& Jackson (2010) \cite{golub2010naive} & Pure Human DeGroot & Asymptotic ($\boldsymbol{\pi}$) & No & Multi-Round & N/A & No \\
+Kleinberg \& Raghavan (2021) \cite{kleinberg2021algorithmic} & Matching Markets & None & No & Static Ranker & None & Qualitative \\
+Burton \emph{et al.} (2024) \cite{burton2024large}; Kim \emph{et al.} (2025) \cite{kim2025correlated} & Conceptual / Audits & Qualitative / None & Conceptual / N/A & Benchmarks & Pairwise & No \\
+Baek \emph{et al.} (2025) \cite{baek2025strategic}; Kleinberg \emph{et al.} (2026) \cite{kleinberg2026price} & Game-Theoretic Hiring & None & No & Static Model & Multi-Algo & $\mathrm{PoA} \le 2$ \\
+Present Work & Networked Crowd + AI & Iterated ($\mathbf{W}^k$) & Swept ($0\text{--}0.50$) & Dyn.\ \& Stat. & Mkt.-Share $\mathrm{HHI}$ & Non-Strategic $\mathcal{R}_{\mathrm{overshoot}}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,1226 +1,3832 @@
 {
-  "parameters": {
-    "n": 1000,
-    "truth": 100.0,
-    "sigma_h": 15.0,
-    "var_h": 225.0,
-    "mu_ai": 2.0,
-    "sigma_ai": 4.0,
-    "var_ai": 16.0,
+  "metadata": {
+    "N": 1000,
     "T": 30,
-    "K_TRIALS": 500,
-    "total_simulations": 77000
+    "K_trials": 1000,
+    "graph_seeds": {
+      "ws": 42,
+      "er": 43,
+      "ba": 42
+    },
+    "pi_sq_sums": {
+      "watts_strogatz": 0.0010156666666666669,
+      "erdos_renyi": 0.0010193544107092469,
+      "barabasi_albert": 0.0024745472347053412
+    },
+    "q30_norm_sq": {
+      "watts_strogatz": 0.0010153662760078934,
+      "erdos_renyi": 0.0010193544084053483,
+      "barabasi_albert": 0.0024741531357370806
+    },
+    "lambda2": {
+      "watts_strogatz": 0.9839099482825064,
+      "erdos_renyi": 0.6355612910729624,
+      "barabasi_albert": 0.8597246871693526
+    },
+    "chi2_30": {
+      "stat": 29.941089994672453,
+      "df": 30,
+      "p": 0.4686738948315291
+    },
+    "chi2_18": {
+      "stat": 14.140622726273238,
+      "df": 18,
+      "p": 0.7198792954106314
+    },
+    "total_runs": {
+      "exp1": 99000,
+      "exp2": 140000,
+      "exp3_iterations": 20000,
+      "exp3_arms": 40000,
+      "exp4_horizon": 1500,
+      "exp4_pop": 4000,
+      "exp4_fresh": 2700,
+      "exp4_hhi": 4000,
+      "exp4_ar1_ht": 3500,
+      "grand_total_runs": 294700
+    }
   },
   "exp1_parameter_sweep": {
     "0.0": {
       "0.0": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 0.21770606432943418,
-            "sem_error": 0.014601640660455767,
-            "mean_diversity": 1.473658651897456,
-            "sem_diversity": 0.015349309138567501
+            "mean_error": 0.23557417822011464,
+            "sem_error": 0.010274109772110183,
+            "mean_diversity": 1.468051926599886,
+            "sem_diversity": 0.011369011610298059,
+            "mean_indiv_error": 1.7036261048200008,
+            "sem_indiv_error": 0.01517976452136487,
+            "theory_error": 0.228457412101776,
+            "theory_diversity": 1.4742233145243429,
+            "theory_indiv_error": 1.7026807266261188
           },
           "erdos_renyi": {
-            "mean_error": 0.2056702013794082,
-            "sem_error": 0.012861429374880273,
-            "mean_diversity": 6.810200071586948e-12,
-            "sem_diversity": 6.813115313289989e-14
+            "mean_error": 0.23930797976811727,
+            "sem_error": 0.010100430348388359,
+            "mean_diversity": 6.671571358870048e-12,
+            "sem_diversity": 4.4464040874169654e-14,
+            "mean_indiv_error": 0.23930797977478996,
+            "sem_indiv_error": 0.010100430348387179,
+            "theory_error": 0.22935474189120336,
+            "theory_diversity": 6.6516292474005926e-12,
+            "theory_indiv_error": 0.22935474189785499
           },
           "barabasi_albert": {
-            "mean_error": 0.5589415094243791,
-            "sem_error": 0.03561498209957606,
-            "mean_diversity": 0.0003603822497389538,
-            "sem_diversity": 4.6698608753489865e-06
+            "mean_error": 0.5609562877512849,
+            "sem_error": 0.02482037884647072,
+            "mean_diversity": 0.00039191841360638736,
+            "sem_diversity": 3.609916614109088e-06,
+            "mean_indiv_error": 0.5613482061648851,
+            "sem_indiv_error": 0.024820627078515085,
+            "theory_error": 0.5566844555408431,
+            "theory_diversity": 0.00039465539269250004,
+            "theory_indiv_error": 0.5570791109335356
           }
         },
         "pooled": {
-          "mean_error": 0.3274392583777405,
-          "sem_error": 0.01417343353763248,
-          "mean_diversity": 0.49133967805133505,
-          "sem_diversity": 0.01865015085386878
-        }
+          "mean_error": 0.34527948191317226,
+          "sem_error": 0.009960382237356211,
+          "mean_diversity": 0.4894812816733879,
+          "sem_diversity": 0.01319110827232046,
+          "mean_indiv_error": 0.8347607635865585,
+          "sem_indiv_error": 0.01539305481614707
+        },
+        "theory": {},
+        "theory_pooled": 0.3381655365112741
       },
       "0.1": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 3.672251423686249,
-            "sem_error": 0.006322542819317587,
-            "mean_diversity": 0.2415156388665728,
-            "sem_diversity": 0.0005550574027329453
+            "mean_error": 3.6740316517375575,
+            "sem_error": 0.004310116822199796,
+            "mean_diversity": 0.24018274609715576,
+            "sem_diversity": 0.00039016738260662094,
+            "mean_indiv_error": 3.9142143978347224,
+            "sem_indiv_error": 0.004325176934052931,
+            "theory_error": 3.6693174291724966,
+            "theory_diversity": 0.241121359654405,
+            "theory_indiv_error": 3.9104387888269017
           },
           "erdos_renyi": {
-            "mean_error": 3.6596517921051337,
-            "sem_error": 0.0059714353558024905,
-            "mean_diversity": 0.2026295856433441,
-            "sem_diversity": 0.0004161206105165221
+            "mean_error": 3.669834281962604,
+            "sem_error": 0.004404227670997041,
+            "mean_diversity": 0.20252198262639684,
+            "sem_diversity": 0.0002893745951640145,
+            "mean_indiv_error": 3.872356264588997,
+            "sem_indiv_error": 0.004417092249963975,
+            "theory_error": 3.6693211994837536,
+            "theory_diversity": 0.20236299090629237,
+            "theory_indiv_error": 3.871684190390046
           },
           "barabasi_albert": {
-            "mean_error": 3.670161187519822,
-            "sem_error": 0.008361313621578633,
-            "mean_diversity": 0.22697515327900386,
-            "sem_diversity": 0.0004730861791341667
+            "mean_error": 3.6758536279546243,
+            "sem_error": 0.005923408158248874,
+            "mean_diversity": 0.22672891435811982,
+            "sem_diversity": 0.00034077661653427317,
+            "mean_indiv_error": 3.9025825423127336,
+            "sem_indiv_error": 0.00594274613689607,
+            "theory_error": 3.6706585293577874,
+            "theory_diversity": 0.2270748547369427,
+            "theory_indiv_error": 3.89773338409473
           }
         },
         "pooled": {
-          "mean_error": 3.6673548011037345,
-          "sem_error": 0.0040239081544515875,
-          "mean_diversity": 0.22370679259630688,
-          "sem_diversity": 0.0004999141365885215
-        }
+          "mean_error": 3.673239853884929,
+          "sem_error": 0.0028486143221085995,
+          "mean_diversity": 0.22314454769389075,
+          "sem_diversity": 0.0003464972516196361,
+          "mean_indiv_error": 3.8963844015788176,
+          "sem_indiv_error": 0.0028755490382244807
+        },
+        "theory": {},
+        "theory_pooled": 3.6697657193380127
       },
       "0.2": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 3.9923882940994058,
-            "sem_error": 0.00775927778170714,
-            "mean_diversity": 0.8312907527627106,
-            "sem_diversity": 0.0016855280848610977
+            "mean_error": 3.9945641097637234,
+            "sem_error": 0.005260365368858513,
+            "mean_diversity": 0.8319487378895087,
+            "sem_diversity": 0.0012337434702532,
+            "mean_indiv_error": 4.82651284765324,
+            "sem_indiv_error": 0.005345054048954167,
+            "theory_error": 3.9918909142374517,
+            "theory_diversity": 0.8310861483261281,
+            "theory_indiv_error": 4.82297706256358
           },
           "erdos_renyi": {
-            "mean_error": 3.964965889333382,
-            "sem_error": 0.0071104129918269894,
-            "mean_diversity": 0.7655792867092264,
-            "sem_diversity": 0.0015956391278066527
+            "mean_error": 3.9892053004739765,
+            "sem_error": 0.005362742779595979,
+            "mean_diversity": 0.7655416178539703,
+            "sem_diversity": 0.0011097848065923814,
+            "mean_indiv_error": 4.754746918327959,
+            "sem_indiv_error": 0.005465134986827593,
+            "theory_error": 3.991893379403379,
+            "theory_diversity": 0.7658908505806803,
+            "theory_indiv_error": 4.757784229984059
           },
           "barabasi_albert": {
-            "mean_error": 3.9452386739929834,
-            "sem_error": 0.00938882183975547,
-            "mean_diversity": 0.8228429723384125,
-            "sem_diversity": 0.0017391966676300267
+            "mean_error": 3.9944497497175195,
+            "sem_error": 0.006828432507482658,
+            "mean_diversity": 0.8217479778808835,
+            "sem_diversity": 0.0011723606710549277,
+            "mean_indiv_error": 4.816197727598403,
+            "sem_indiv_error": 0.0069423698012488514,
+            "theory_error": 3.992925957499645,
+            "theory_diversity": 0.8232193364866034,
+            "theory_indiv_error": 4.816145293986248
           }
         },
         "pooled": {
-          "mean_error": 3.967530952475257,
-          "sem_error": 0.004727662864809052,
-          "mean_diversity": 0.8065710039367832,
-          "sem_diversity": 0.0012258421974584363
-        }
+          "mean_error": 3.992739719985073,
+          "sem_error": 0.0033830946912372303,
+          "mean_diversity": 0.8064127778747876,
+          "sem_diversity": 0.0008617798096852603,
+          "mean_indiv_error": 4.7991524978598665,
+          "sem_indiv_error": 0.003489264119323978
+        },
+        "theory": {},
+        "theory_pooled": 3.9922367503801586
       },
       "0.3": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 3.9912026699724636,
-            "sem_error": 0.009441808250431567,
-            "mean_diversity": 1.7201445756066611,
-            "sem_diversity": 0.0035987369854510805
+            "mean_error": 3.9966545259353135,
+            "sem_error": 0.0068708556624268845,
+            "mean_diversity": 1.7214871608232616,
+            "sem_diversity": 0.002432537437498858,
+            "mean_indiv_error": 5.718141686758572,
+            "sem_indiv_error": 0.007278343794062044,
+            "theory_error": 4.002653720179326,
+            "theory_diversity": 1.7217180461458055,
+            "theory_indiv_error": 5.724371766325132
           },
           "erdos_renyi": {
-            "mean_error": 4.006118851528568,
-            "sem_error": 0.009732981286003917,
-            "mean_diversity": 1.6505624067739477,
-            "sem_diversity": 0.0032857071324182727
+            "mean_error": 4.002988795049263,
+            "sem_error": 0.0066620663632654155,
+            "mean_diversity": 1.6485145682025864,
+            "sem_diversity": 0.002357386263913226,
+            "mean_indiv_error": 5.651503363251837,
+            "sem_indiv_error": 0.007081096204587025,
+            "theory_error": 4.002655755116146,
+            "theory_diversity": 1.6459281239007235,
+            "theory_indiv_error": 5.64858387901687
           },
           "barabasi_albert": {
-            "mean_error": 3.9978074528411227,
-            "sem_error": 0.011166009824453111,
-            "mean_diversity": 1.7221742328391276,
-            "sem_diversity": 0.003531956037254389
+            "mean_error": 4.006724896174996,
+            "sem_error": 0.007967217159083067,
+            "mean_diversity": 1.7221140177651098,
+            "sem_diversity": 0.0024557123227326033,
+            "mean_indiv_error": 5.728838913940075,
+            "sem_indiv_error": 0.008307039618136851,
+            "theory_error": 4.003735348624568,
+            "theory_diversity": 1.723158201432479,
+            "theory_indiv_error": 5.7268935500570475
           }
         },
         "pooled": {
-          "mean_error": 3.9983763247807182,
-          "sem_error": 0.0058573970941733075,
-          "mean_diversity": 1.6976270717399122,
-          "sem_diversity": 0.002182528102737036
-        }
+          "mean_error": 4.002122739053191,
+          "sem_error": 0.004150191029097602,
+          "mean_diversity": 1.697371915596986,
+          "sem_diversity": 0.0015302617253278097,
+          "mean_indiv_error": 5.699494654650162,
+          "sem_indiv_error": 0.0044161504667659356
+        },
+        "theory": {},
+        "theory_pooled": 4.00301494130668
       },
       "0.4": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 3.9997165193961526,
-            "sem_error": 0.011354278233972417,
-            "mean_diversity": 2.896048555348456,
-            "sem_diversity": 0.005464287266573838
+            "mean_error": 4.000449432750076,
+            "sem_error": 0.0078117230079121575,
+            "mean_diversity": 2.8977530317244957,
+            "sem_diversity": 0.004084497272680101,
+            "mean_indiv_error": 6.8982024644745845,
+            "sem_indiv_error": 0.008769204293288643,
+            "theory_error": 4.004007812574805,
+            "theory_diversity": 2.8905415057989257,
+            "theory_indiv_error": 6.8945493183737305
           },
           "erdos_renyi": {
-            "mean_error": 3.9949315972351753,
-            "sem_error": 0.011730704127681088,
-            "mean_diversity": 2.8223665990867666,
-            "sem_diversity": 0.005760172223769479
+            "mean_error": 4.002317302924491,
+            "sem_error": 0.007726056368350217,
+            "mean_diversity": 2.8111192223656225,
+            "sem_diversity": 0.003891872501372187,
+            "mean_indiv_error": 6.8134365252901095,
+            "sem_indiv_error": 0.008534127861538532,
+            "theory_error": 4.004009255068461,
+            "theory_diversity": 2.8174109140240406,
+            "theory_indiv_error": 6.821420169092502
           },
           "barabasi_albert": {
-            "mean_error": 4.010778817105288,
-            "sem_error": 0.01188516423242674,
-            "mean_diversity": 2.8984486609046045,
-            "sem_diversity": 0.00567929445591294
+            "mean_error": 4.004752188119612,
+            "sem_error": 0.008865272835182493,
+            "mean_diversity": 2.894157777252463,
+            "sem_diversity": 0.00411497558876924,
+            "mean_indiv_error": 6.898909965372061,
+            "sem_indiv_error": 0.009693115310624233,
+            "theory_error": 4.005005215688875,
+            "theory_diversity": 2.9000820671927,
+            "theory_indiv_error": 6.905087282881576
           }
         },
         "pooled": {
-          "mean_error": 4.001808977912205,
-          "sem_error": 0.006733419569604088,
-          "mean_diversity": 2.8722879384466093,
-          "sem_diversity": 0.003379260040193087
-        }
+          "mean_error": 4.002506307931393,
+          "sem_error": 0.004704423722171735,
+          "mean_diversity": 2.867676677114194,
+          "sem_diversity": 0.002438954187793662,
+          "mean_indiv_error": 6.8701829850455844,
+          "sem_indiv_error": 0.005253108674617031
+        },
+        "theory": {},
+        "theory_pooled": 4.004340761110714
       },
       "0.5": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 4.008763297088063,
-            "sem_error": 0.013309634462844206,
-            "mean_diversity": 4.3449801533466825,
-            "sem_diversity": 0.00894032530384327
+            "mean_error": 4.008576550897354,
+            "sem_error": 0.009301960262843611,
+            "mean_diversity": 4.3264995664458255,
+            "sem_diversity": 0.006353631967895586,
+            "mean_indiv_error": 8.335076117343181,
+            "sem_indiv_error": 0.011452382574540504,
+            "theory_error": 4.005341303015682,
+            "theory_diversity": 4.331298185269203,
+            "theory_indiv_error": 8.336639488284884
           },
           "erdos_renyi": {
-            "mean_error": 4.025320571979932,
-            "sem_error": 0.012619704847524066,
-            "mean_diversity": 4.26918525448587,
-            "sem_diversity": 0.008727412178116
+            "mean_error": 4.0126274321722155,
+            "sem_error": 0.009148487970663977,
+            "mean_diversity": 4.27614598422263,
+            "sem_diversity": 0.0060184496350597985,
+            "mean_indiv_error": 8.28877341639485,
+            "sem_indiv_error": 0.010986905764581577,
+            "theory_error": 4.005342213101043,
+            "theory_diversity": 4.268866217254913,
+            "theory_indiv_error": 8.274208430355955
           },
           "barabasi_albert": {
-            "mean_error": 4.043631722929594,
-            "sem_error": 0.014542764096140394,
-            "mean_diversity": 4.350883959751156,
-            "sem_diversity": 0.008668647356367461
+            "mean_error": 4.010386435859368,
+            "sem_error": 0.009809552262553606,
+            "mean_diversity": 4.344949304526626,
+            "sem_diversity": 0.006304886629531473,
+            "mean_indiv_error": 8.355335740385993,
+            "sem_indiv_error": 0.011660145651488667,
+            "theory_error": 4.00617913750574,
+            "theory_diversity": 4.345248963316015,
+            "theory_indiv_error": 8.351428100821755
           }
         },
         "pooled": {
-          "mean_error": 4.02590519733253,
-          "sem_error": 0.007811047305012007,
-          "mean_diversity": 4.321683122527903,
-          "sem_diversity": 0.005159086054194546
-        }
+          "mean_error": 4.010530139642979,
+          "sem_error": 0.005439354121949412,
+          "mean_diversity": 4.315864951731694,
+          "sem_diversity": 0.0036332082582172668,
+          "mean_indiv_error": 8.326395091374675,
+          "sem_indiv_error": 0.006581950161658261
+        },
+        "theory": {},
+        "theory_pooled": 4.005620884540821
       },
       "0.6": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 4.02383857559592,
-            "sem_error": 0.01458741243817279,
-            "mean_diversity": 6.031578957320612,
-            "sem_diversity": 0.012071770226567491
+            "mean_error": 4.014994067941546,
+            "sem_error": 0.010421906831181159,
+            "mean_diversity": 6.042641084954052,
+            "sem_diversity": 0.008485980131416156,
+            "mean_indiv_error": 10.05763515289559,
+            "sem_indiv_error": 0.013706268006387697,
+            "theory_error": 4.006863177179233,
+            "theory_diversity": 6.046811774207606,
+            "theory_indiv_error": 10.053674951386839
           },
           "erdos_renyi": {
-            "mean_error": 4.022068573096336,
-            "sem_error": 0.013864839209940815,
-            "mean_diversity": 5.994945597702503,
-            "sem_diversity": 0.012039060489850685
+            "mean_error": 3.9835244585491543,
+            "sem_error": 0.010489786705393501,
+            "mean_diversity": 5.990063070699248,
+            "sem_diversity": 0.008395297565992227,
+            "mean_indiv_error": 9.973587529248405,
+            "sem_indiv_error": 0.013260446143227526,
+            "theory_error": 4.006863687159754,
+            "theory_diversity": 5.999190702518057,
+            "theory_indiv_error": 10.00605438967781
           },
           "barabasi_albert": {
-            "mean_error": 4.020079457515629,
-            "sem_error": 0.015755687946766114,
-            "mean_diversity": 6.040903834399458,
-            "sem_diversity": 0.011447323142640554
+            "mean_error": 4.000321350448135,
+            "sem_error": 0.01072031507175589,
+            "mean_diversity": 6.050706873450943,
+            "sem_diversity": 0.008542063885595634,
+            "mean_indiv_error": 10.051028223899088,
+            "sem_indiv_error": 0.014018126560269044,
+            "theory_error": 4.007501493911761,
+            "theory_diversity": 6.061159658017087,
+            "theory_indiv_error": 10.068661151928847
           }
         },
         "pooled": {
-          "mean_error": 4.021995535402628,
-          "sem_error": 0.008519795365350281,
-          "mean_diversity": 6.022476129807525,
-          "sem_diversity": 0.0068643083728633075
-        }
+          "mean_error": 3.9996132923129455,
+          "sem_error": 0.006090525877051845,
+          "mean_diversity": 6.027803676368082,
+          "sem_diversity": 0.004915800256151279,
+          "mean_indiv_error": 10.02741696868103,
+          "sem_indiv_error": 0.007917667899689642
+        },
+        "theory": {},
+        "theory_pooled": 4.007076119416916
       },
       "0.7": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 4.027780934278214,
-            "sem_error": 0.01729643771417068,
-            "mean_diversity": 8.054066602037517,
-            "sem_diversity": 0.016236943412769694
+            "mean_error": 4.0015729855831035,
+            "sem_error": 0.011820636477032088,
+            "mean_diversity": 8.037387499838289,
+            "sem_diversity": 0.011028315633171944,
+            "mean_indiv_error": 12.038960485421391,
+            "sem_indiv_error": 0.01591855310650538,
+            "theory_error": 4.008619384752073,
+            "theory_diversity": 8.047562330543514,
+            "theory_indiv_error": 12.056181715295587
           },
           "erdos_renyi": {
-            "mean_error": 4.025487733275941,
-            "sem_error": 0.01707189116292362,
-            "mean_diversity": 8.001107690593342,
-            "sem_diversity": 0.016505138327542104
+            "mean_error": 4.004342928855528,
+            "sem_error": 0.011200298668854377,
+            "mean_diversity": 8.00873628044529,
+            "sem_diversity": 0.011434115400646299,
+            "mean_indiv_error": 12.013079209300829,
+            "sem_indiv_error": 0.016079431014317615,
+            "theory_error": 4.008619631590398,
+            "theory_diversity": 8.016003229731295,
+            "theory_indiv_error": 12.024622861321692
           },
           "barabasi_albert": {
-            "mean_error": 3.9766426808761652,
-            "sem_error": 0.01730225729497086,
-            "mean_diversity": 8.105726139215278,
-            "sem_diversity": 0.015587177628030524
+            "mean_error": 3.9855846480600094,
+            "sem_error": 0.011742035105533505,
+            "mean_diversity": 8.069933755325453,
+            "sem_diversity": 0.011603894978868934,
+            "mean_indiv_error": 12.055518403385458,
+            "sem_indiv_error": 0.016445337979343,
+            "theory_error": 4.0090448452661,
+            "theory_diversity": 8.059057561790619,
+            "theory_indiv_error": 12.068102407056719
           }
         },
         "pooled": {
-          "mean_error": 4.009970449476773,
-          "sem_error": 0.009962829875931568,
-          "mean_diversity": 8.053633477282046,
-          "sem_diversity": 0.009368763772307907
-        }
+          "mean_error": 3.9971668541662138,
+          "sem_error": 0.0066915025886802445,
+          "mean_diversity": 8.03868584520301,
+          "sem_diversity": 0.006571239895345051,
+          "mean_indiv_error": 12.035852699369226,
+          "sem_indiv_error": 0.009326134955690556
+        },
+        "theory": {},
+        "theory_pooled": 4.008761287202858
       },
       "0.8": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 3.987482366603337,
-            "sem_error": 0.018519269155151376,
-            "mean_diversity": 10.34763004263588,
-            "sem_diversity": 0.020013026599226668
+            "mean_error": 3.999990923184518,
+            "sem_error": 0.012598729344726002,
+            "mean_diversity": 10.354949277912302,
+            "sem_diversity": 0.014437373434584606,
+            "mean_indiv_error": 14.354940201096822,
+            "sem_indiv_error": 0.019545795359680845,
+            "theory_error": 4.010668770747187,
+            "theory_diversity": 10.351542238313673,
+            "theory_indiv_error": 14.36221100906086
           },
           "erdos_renyi": {
-            "mean_error": 4.006469721081882,
-            "sem_error": 0.01896006125418843,
-            "mean_diversity": 10.335201600817472,
-            "sem_diversity": 0.02023360867525385
+            "mean_error": 4.004586887291572,
+            "sem_error": 0.01319773501242901,
+            "mean_diversity": 10.334800656516073,
+            "sem_diversity": 0.014145472935349977,
+            "mean_indiv_error": 14.339387543807641,
+            "sem_indiv_error": 0.019119190539815714,
+            "theory_error": 4.010668866526857,
+            "theory_diversity": 10.335002163137121,
+            "theory_indiv_error": 14.34567102966398
           },
           "barabasi_albert": {
-            "mean_error": 4.035871153985691,
-            "sem_error": 0.018004860920866436,
-            "mean_diversity": 10.355473736391342,
-            "sem_diversity": 0.020601040821639438
+            "mean_error": 4.020714660319415,
+            "sem_error": 0.012889276793522784,
+            "mean_diversity": 10.358068876811299,
+            "sem_diversity": 0.014566396748713604,
+            "mean_indiv_error": 14.378783537130712,
+            "sem_indiv_error": 0.018673585762207557,
+            "theory_error": 4.0108934338661895,
+            "theory_diversity": 10.358341784527891,
+            "theory_indiv_error": 14.369235218394081
           }
         },
         "pooled": {
-          "mean_error": 4.00994108055697,
-          "sem_error": 0.01069267607777197,
-          "mean_diversity": 10.346101793281564,
-          "sem_diversity": 0.011712960545853607
-        }
+          "mean_error": 4.008430823598501,
+          "sem_error": 0.007445698391664472,
+          "mean_diversity": 10.349272937079892,
+          "sem_diversity": 0.008304063711707749,
+          "mean_indiv_error": 14.35770376067839,
+          "sem_indiv_error": 0.011037013530393333
+        },
+        "theory": {},
+        "theory_pooled": 4.010743690380078
       },
       "0.9": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 3.9977937303510016,
-            "sem_error": 0.019707906871906638,
-            "mean_diversity": 12.988874972633559,
-            "sem_diversity": 0.025166133169450232
+            "mean_error": 4.026900939517525,
+            "sem_error": 0.014295521650304616,
+            "mean_diversity": 12.983434502176342,
+            "sem_diversity": 0.018649332181516376,
+            "mean_indiv_error": 17.01033544169387,
+            "sem_indiv_error": 0.02357969361601178,
+            "theory_error": 4.0130915375718885,
+            "theory_diversity": 12.98498822048663,
+            "theory_indiv_error": 16.998079758058516
           },
           "erdos_renyi": {
-            "mean_error": 3.9736489472792926,
-            "sem_error": 0.019566919151010467,
-            "mean_diversity": 12.98207957912317,
-            "sem_diversity": 0.024254184373943416
+            "mean_error": 4.027894055797892,
+            "sem_error": 0.014241870805521232,
+            "mean_diversity": 12.966030120877397,
+            "sem_diversity": 0.018763358142451447,
+            "mean_indiv_error": 16.99392417667529,
+            "sem_indiv_error": 0.023447706135475678,
+            "theory_error": 4.013091560101416,
+            "theory_diversity": 12.980065134344377,
+            "theory_indiv_error": 16.993156694445794
           },
           "barabasi_albert": {
-            "mean_error": 3.997378787339087,
-            "sem_error": 0.020563480849164095,
-            "mean_diversity": 13.012975703578084,
-            "sem_diversity": 0.025253426277192625
+            "mean_error": 4.005054785738902,
+            "sem_error": 0.015145616262630836,
+            "mean_diversity": 12.963242247841771,
+            "sem_diversity": 0.018383985587660138,
+            "mean_indiv_error": 16.968297033580686,
+            "sem_indiv_error": 0.024335723580301116,
+            "theory_error": 4.013158799332,
+            "theory_diversity": 12.987155098966346,
+            "theory_indiv_error": 17.000313898298344
           }
         },
         "pooled": {
-          "mean_error": 3.989607154989794,
-          "sem_error": 0.01152237836331044,
-          "mean_diversity": 12.994643418444939,
-          "sem_diversity": 0.014377411498183595
-        }
+          "mean_error": 4.019949927018106,
+          "sem_error": 0.008409593645497284,
+          "mean_diversity": 12.970902290298502,
+          "sem_diversity": 0.010736125710089991,
+          "mean_indiv_error": 16.99085221731661,
+          "sem_indiv_error": 0.013734749082277375
+        },
+        "theory": {},
+        "theory_pooled": 4.013113965668435
       },
       "1.0": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 3.992875127926509,
-            "sem_error": 0.021394133966601482,
-            "mean_diversity": 15.98049774634423,
-            "sem_diversity": 0.0317376880384615
+            "mean_error": 4.022237458200793,
+            "sem_error": 0.01610146374796289,
+            "mean_diversity": 15.99647802783163,
+            "sem_diversity": 0.022780391401621906,
+            "mean_indiv_error": 20.018715486032416,
+            "sem_indiv_error": 0.028042930028670025,
+            "theory_error": 4.016,
+            "theory_diversity": 15.984,
+            "theory_indiv_error": 20.0
           },
           "erdos_renyi": {
-            "mean_error": 3.99150333760811,
-            "sem_error": 0.022241565188247263,
-            "mean_diversity": 15.962004419955457,
-            "sem_diversity": 0.031386455522203136
+            "mean_error": 4.01225280386855,
+            "sem_error": 0.01660622252971039,
+            "mean_diversity": 15.982106713322723,
+            "sem_diversity": 0.023420072091462945,
+            "mean_indiv_error": 19.99435951719127,
+            "sem_indiv_error": 0.028156059093946032,
+            "theory_error": 4.016,
+            "theory_diversity": 15.984,
+            "theory_indiv_error": 20.0
           },
           "barabasi_albert": {
-            "mean_error": 3.9858727258913795,
-            "sem_error": 0.02225246745467449,
-            "mean_diversity": 16.01943358350663,
-            "sem_diversity": 0.032078129686328935
+            "mean_error": 4.029837909106875,
+            "sem_error": 0.015546572349892115,
+            "mean_diversity": 16.017080877053356,
+            "sem_diversity": 0.022572483019299736,
+            "mean_indiv_error": 20.04691878616023,
+            "sem_indiv_error": 0.027459284391565534,
+            "theory_error": 4.016,
+            "theory_diversity": 15.984,
+            "theory_indiv_error": 20.0
           }
         },
         "pooled": {
-          "mean_error": 3.990083730475333,
-          "sem_error": 0.012682549592573547,
-          "mean_diversity": 15.987311916602106,
-          "sem_diversity": 0.01833283103560984
-        }
+          "mean_error": 4.021442723725406,
+          "sem_error": 0.009287729688058664,
+          "mean_diversity": 15.998555206069238,
+          "sem_diversity": 0.013235178770474972,
+          "mean_indiv_error": 20.01999792979464,
+          "sem_indiv_error": 0.01610041435319553
+        },
+        "theory": {},
+        "theory_pooled": 4.016
       }
     },
     "0.5": {
       "0.0": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 0.23130247545997087,
-            "sem_error": 0.014664169568623913,
-            "mean_diversity": 1.4868549072797264,
-            "sem_diversity": 0.015392642795678164
+            "mean_error": 0.23294738794117195,
+            "sem_error": 0.010481434123572452,
+            "mean_diversity": 1.4716839555117596,
+            "sem_diversity": 0.011342706735370847,
+            "mean_indiv_error": 1.704631343452932,
+            "sem_indiv_error": 0.015583713324413708,
+            "theory_error": 0.228457412101776,
+            "theory_diversity": 1.4742233145243429,
+            "theory_indiv_error": 1.7026807266261188
           },
           "erdos_renyi": {
-            "mean_error": 0.23151938311488424,
-            "sem_error": 0.013728194610301496,
-            "mean_diversity": 6.721421735249106e-12,
-            "sem_diversity": 6.391502396337944e-14
+            "mean_error": 0.23625735458824815,
+            "sem_error": 0.010065356399760812,
+            "mean_diversity": 6.596484223281914e-12,
+            "sem_diversity": 4.442468810168073e-14,
+            "mean_indiv_error": 0.23625735459484332,
+            "sem_indiv_error": 0.010065356399760961,
+            "theory_error": 0.22935474189120336,
+            "theory_diversity": 6.6516292474005926e-12,
+            "theory_indiv_error": 0.22935474189785499
           },
           "barabasi_albert": {
-            "mean_error": 0.5532964268067571,
-            "sem_error": 0.03366755256190919,
-            "mean_diversity": 0.00036698390435241834,
-            "sem_diversity": 4.842161901634461e-06
+            "mean_error": 0.5212352811798521,
+            "sem_error": 0.022740416336173432,
+            "mean_diversity": 0.0003959755193835987,
+            "sem_diversity": 3.6951868450083007e-06,
+            "mean_indiv_error": 0.521631256699239,
+            "sem_indiv_error": 0.022740249950909782,
+            "theory_error": 0.5566844555408431,
+            "theory_diversity": 0.00039465539269250004,
+            "theory_indiv_error": 0.5570791109335356
           }
         },
         "pooled": {
-          "mean_error": 0.33870609512720407,
-          "sem_error": 0.013642875105524812,
-          "mean_diversity": 0.49574063039693345,
-          "sem_diversity": 0.01880855638586321
-        }
+          "mean_error": 0.33014667456975744,
+          "sem_error": 0.009325048277310961,
+          "mean_diversity": 0.4906933103459132,
+          "sem_diversity": 0.013218533238705674,
+          "mean_indiv_error": 0.8208399849156716,
+          "sem_indiv_error": 0.015178428552800246
+        },
+        "theory": {},
+        "theory_pooled": 0.3381655365112741
       },
       "0.1": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 4.490259589063427,
-            "sem_error": 0.11944355813121828,
-            "mean_diversity": 0.12204264396954438,
-            "sem_diversity": 0.0002858680637978975
+            "mean_error": 4.112426358325749,
+            "sem_error": 0.07911859286149811,
+            "mean_diversity": 0.12170647952235117,
+            "sem_diversity": 0.00019532926807997917,
+            "mean_indiv_error": 4.234132837848097,
+            "sem_indiv_error": 0.07910732429879512,
+            "theory_error": 4.089189367909725,
+            "theory_diversity": 0.12188527706748963,
+            "theory_indiv_error": 4.211074644977215
           },
           "erdos_renyi": {
-            "mean_error": 4.566046211912923,
-            "sem_error": 0.11679797556938612,
-            "mean_diversity": 0.10143431389438134,
-            "sem_diversity": 0.00020332168964153316
+            "mean_error": 4.139336080121219,
+            "sem_error": 0.08010371929931737,
+            "mean_diversity": 0.1012330934664675,
+            "sem_diversity": 0.0001425335774757754,
+            "mean_indiv_error": 4.240569173587675,
+            "sem_indiv_error": 0.08010163771409409,
+            "theory_error": 4.0891920593207916,
+            "theory_diversity": 0.10118149545315215,
+            "theory_indiv_error": 4.190373554773943
           },
           "barabasi_albert": {
-            "mean_error": 4.47213576835657,
-            "sem_error": 0.10946263507726813,
-            "mean_diversity": 0.11369380836745405,
-            "sem_diversity": 0.00023394323423168255
+            "mean_error": 4.066360056925559,
+            "sem_error": 0.0798899568092251,
+            "mean_diversity": 0.11354485010718034,
+            "sem_diversity": 0.0001633773479506332,
+            "mean_indiv_error": 4.179904907032722,
+            "sem_indiv_error": 0.0798878281381412,
+            "theory_error": 4.090154831691256,
+            "theory_diversity": 0.11353778196837415,
+            "theory_indiv_error": 4.203692613659631
           }
         },
         "pooled": {
-          "mean_error": 4.509480523110974,
-          "sem_error": 0.06658372061509207,
-          "mean_diversity": 0.11239025541045992,
-          "sem_diversity": 0.0002598270184485911
-        }
+          "mean_error": 4.106040831790843,
+          "sem_error": 0.04600576959358025,
+          "mean_diversity": 0.112161474365333,
+          "sem_diversity": 0.00018185033821996503,
+          "mean_indiv_error": 4.218202306156164,
+          "sem_indiv_error": 0.04600219711711145
+        },
+        "theory": {},
+        "theory_pooled": 4.089512086307257
       },
       "0.2": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 4.992706395876347,
-            "sem_error": 0.177916488878673,
-            "mean_diversity": 0.4167356717308335,
-            "sem_diversity": 0.0008874930335397466
+            "mean_error": 4.90076383932381,
+            "sem_error": 0.1252108935633785,
+            "mean_diversity": 0.416310664529264,
+            "sem_diversity": 0.0006065320115456681,
+            "mean_indiv_error": 5.317074503853073,
+            "sem_indiv_error": 0.12522513498859886,
+            "theory_error": 4.879884463678279,
+            "theory_diversity": 0.4155442037833919,
+            "theory_indiv_error": 5.295428667461671
           },
           "erdos_renyi": {
-            "mean_error": 4.4536069481086855,
-            "sem_error": 0.1768239291679072,
-            "mean_diversity": 0.38220585376876615,
-            "sem_diversity": 0.0007394455590580589
+            "mean_error": 5.04479907575014,
+            "sem_error": 0.13127626180472277,
+            "mean_diversity": 0.38318315852495854,
+            "sem_diversity": 0.0005536786688452103,
+            "mean_indiv_error": 5.427982234275117,
+            "sem_indiv_error": 0.13126052643857808,
+            "theory_error": 4.87988569694882,
+            "theory_diversity": 0.38294542529034015,
+            "theory_indiv_error": 5.26283112223916
           },
           "barabasi_albert": {
-            "mean_error": 4.841646441667268,
-            "sem_error": 0.17724371155631372,
-            "mean_diversity": 0.4105914506442633,
-            "sem_diversity": 0.0008719308561433505
+            "mean_error": 4.889159623206078,
+            "sem_error": 0.1304174247931685,
+            "mean_diversity": 0.41203625519028403,
+            "sem_diversity": 0.0005989536472034892,
+            "mean_indiv_error": 5.301195878396379,
+            "sem_indiv_error": 0.130408235530625,
+            "theory_error": 4.880402236812616,
+            "theory_diversity": 0.4116096685457055,
+            "theory_indiv_error": 5.292011905358321
           }
         },
         "pooled": {
-          "mean_error": 4.7626532618840995,
-          "sem_error": 0.10254844936770671,
-          "mean_diversity": 0.40317765871462097,
-          "sem_diversity": 0.0006193086017764522
-        }
+          "mean_error": 4.944907512760009,
+          "sem_error": 0.07446227848065376,
+          "mean_diversity": 0.4038433594148355,
+          "sem_diversity": 0.000432321289751004,
+          "mean_indiv_error": 5.348750872174857,
+          "sem_indiv_error": 0.07445597111590804
+        },
+        "theory": {},
+        "theory_pooled": 4.8800574658132385
       },
       "0.3": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 5.341231129528682,
-            "sem_error": 0.2186622270708429,
-            "mean_diversity": 0.8611659958580963,
-            "sem_diversity": 0.0016627496183479165
+            "mean_error": 5.285551929746422,
+            "sem_error": 0.15750966957469734,
+            "mean_diversity": 0.859476358602964,
+            "sem_diversity": 0.0011749418864303474,
+            "mean_indiv_error": 6.145028288349384,
+            "sem_indiv_error": 0.1575207572013828,
+            "theory_error": 5.4130014089677205,
+            "theory_diversity": 0.8608590234473716,
+            "theory_indiv_error": 6.273860432415092
           },
           "erdos_renyi": {
-            "mean_error": 5.155321102333431,
-            "sem_error": 0.21021871792775845,
-            "mean_diversity": 0.8229600895683891,
-            "sem_diversity": 0.0016684079366429147
+            "mean_error": 5.2164072311625205,
+            "sem_error": 0.1571285967136572,
+            "mean_diversity": 0.8241713057763719,
+            "sem_diversity": 0.001196345060023047,
+            "mean_indiv_error": 6.04057853693891,
+            "sem_indiv_error": 0.15710331214118456,
+            "theory_error": 5.413002426436358,
+            "theory_diversity": 0.8229640619503618,
+            "theory_indiv_error": 6.23596648838672
           },
           "barabasi_albert": {
-            "mean_error": 4.885188483816411,
-            "sem_error": 0.22075910870317086,
-            "mean_diversity": 0.8621001771091855,
-            "sem_diversity": 0.0016228989765119629
+            "mean_error": 5.319805321955248,
+            "sem_error": 0.1695185492199862,
+            "mean_diversity": 0.8622712267698243,
+            "sem_diversity": 0.0012340915773171924,
+            "mean_indiv_error": 6.182076548725098,
+            "sem_indiv_error": 0.16957613748265327,
+            "theory_error": 5.413542223273715,
+            "theory_diversity": 0.8615791007163398,
+            "theory_indiv_error": 6.275121323990055
           }
         },
         "pooled": {
-          "mean_error": 5.127246905226175,
-          "sem_error": 0.12514436213453098,
-          "mean_diversity": 0.8487420875118902,
-          "sem_diversity": 0.0010633871132073303
-        }
+          "mean_error": 5.2739214942880634,
+          "sem_error": 0.09320741897386497,
+          "mean_diversity": 0.8486396303830533,
+          "sem_diversity": 0.0007626034318175816,
+          "mean_indiv_error": 6.1225611246711305,
+          "sem_indiv_error": 0.09321950997957124
+        },
+        "theory": {},
+        "theory_pooled": 5.413182019559264
       },
       "0.4": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 7.002038904048845,
-            "sem_error": 0.3160443867186896,
-            "mean_diversity": 1.4454959834156653,
-            "sem_diversity": 0.002896614249540615
+            "mean_error": 5.8907084637510705,
+            "sem_error": 0.20332530043287492,
+            "mean_diversity": 1.4459093108160068,
+            "sem_diversity": 0.002128171775546214,
+            "mean_indiv_error": 7.336617774567114,
+            "sem_indiv_error": 0.20326410083243787,
+            "theory_error": 6.0020030219917295,
+            "theory_diversity": 1.4452707528994988,
+            "theory_indiv_error": 7.4472737748912285
           },
           "erdos_renyi": {
-            "mean_error": 6.460482086865064,
-            "sem_error": 0.31089875407417344,
-            "mean_diversity": 1.4086626819754402,
-            "sem_diversity": 0.0028650627864288242
+            "mean_error": 6.244510486328357,
+            "sem_error": 0.21308538481354466,
+            "mean_diversity": 1.4080268080645815,
+            "sem_diversity": 0.0019740895122551745,
+            "mean_indiv_error": 7.652537294392937,
+            "sem_indiv_error": 0.21306536862091752,
+            "theory_error": 6.002003743238558,
+            "theory_diversity": 1.4087054570120203,
+            "theory_indiv_error": 7.4107092002505786
           },
           "barabasi_albert": {
-            "mean_error": 5.3971487854601,
-            "sem_error": 0.260306752511968,
-            "mean_diversity": 1.4486395195297705,
-            "sem_diversity": 0.002758593726015971
+            "mean_error": 6.368075767082635,
+            "sem_error": 0.20722099782912148,
+            "mean_diversity": 1.4510330279785275,
+            "sem_diversity": 0.0020715942884739795,
+            "mean_indiv_error": 7.819108795061154,
+            "sem_indiv_error": 0.20723028695939674,
+            "theory_error": 6.0025017235487725,
+            "theory_diversity": 1.45004103359635,
+            "theory_indiv_error": 7.452542757145123
           }
         },
         "pooled": {
-          "mean_error": 6.286556592124669,
-          "sem_error": 0.17222985855165213,
-          "mean_diversity": 1.434266061640292,
-          "sem_diversity": 0.0017057184604254026
-        }
+          "mean_error": 6.167764905720687,
+          "sem_error": 0.12005712973328438,
+          "mean_diversity": 1.4349897156197051,
+          "sem_diversity": 0.001238868567944453,
+          "mean_indiv_error": 7.6027546213404005,
+          "sem_indiv_error": 0.12004222727461596
+        },
+        "theory": {},
+        "theory_pooled": 6.002169496259686
       },
       "0.5": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 6.713871183164174,
-            "sem_error": 0.33314226033226885,
-            "mean_diversity": 2.1606020889922726,
-            "sem_diversity": 0.004199631906887928
+            "mean_error": 6.85142507792985,
+            "sem_error": 0.25134016349490595,
+            "mean_diversity": 2.1610452021026494,
+            "sem_diversity": 0.0030931275706863803,
+            "mean_indiv_error": 9.012470280032492,
+            "sem_indiv_error": 0.25131629803796895,
+            "theory_error": 6.6693373144492165,
+            "theory_diversity": 2.1656490926346015,
+            "theory_indiv_error": 8.834986407083818
           },
           "erdos_renyi": {
-            "mean_error": 5.48959432716508,
-            "sem_error": 0.3107761486150485,
-            "mean_diversity": 2.1332390643852923,
-            "sem_diversity": 0.004067856918791279
+            "mean_error": 6.7459215479187336,
+            "sem_error": 0.22982975916233192,
+            "mean_diversity": 2.137036369712224,
+            "sem_diversity": 0.002956688885195902,
+            "mean_indiv_error": 8.882957917630945,
+            "sem_indiv_error": 0.2298961952907249,
+            "theory_error": 6.669337769491897,
+            "theory_diversity": 2.1344331086274564,
+            "theory_indiv_error": 8.803770878119353
           },
           "barabasi_albert": {
-            "mean_error": 6.126082538963604,
-            "sem_error": 0.3157230337880884,
-            "mean_diversity": 2.1763780603677043,
-            "sem_diversity": 0.004379798963030112
+            "mean_error": 6.553141140317475,
+            "sem_error": 0.23270121736285862,
+            "mean_diversity": 2.1711536534783846,
+            "sem_diversity": 0.00318043833618038,
+            "mean_indiv_error": 8.724294793795865,
+            "sem_indiv_error": 0.232795231272733,
+            "theory_error": 6.669756231694246,
+            "theory_diversity": 2.1726244816580076,
+            "theory_indiv_error": 8.842380713352252
           }
         },
         "pooled": {
-          "mean_error": 6.1098493497642865,
-          "sem_error": 0.18521646753073673,
-          "mean_diversity": 2.15673973791509,
-          "sem_diversity": 0.002478187807060493
-        }
+          "mean_error": 6.716829255388686,
+          "sem_error": 0.13746747381224736,
+          "mean_diversity": 2.1564117417644195,
+          "sem_diversity": 0.001795676351245741,
+          "mean_indiv_error": 8.8732409971531,
+          "sem_indiv_error": 0.1374909822108873
+        },
+        "theory": {},
+        "theory_pooled": 6.6694771052117865
       },
       "0.6": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 7.188204861677041,
-            "sem_error": 0.3601903700541768,
-            "mean_diversity": 3.036576256038871,
-            "sem_diversity": 0.006121638768244727
+            "mean_error": 7.427352151205993,
+            "sem_error": 0.2855867103320921,
+            "mean_diversity": 3.0291924116424576,
+            "sem_diversity": 0.004449646084993889,
+            "mean_indiv_error": 10.456544562848455,
+            "sem_indiv_error": 0.28561792463569735,
+            "theory_error": 7.4320030171564335,
+            "theory_diversity": 3.023405887103803,
+            "theory_indiv_error": 10.455408904260237
           },
           "erdos_renyi": {
-            "mean_error": 7.363333935614827,
-            "sem_error": 0.41622526146839117,
-            "mean_diversity": 3.0014167654525252,
-            "sem_diversity": 0.0059645473489520736
+            "mean_error": 7.359882886908937,
+            "sem_error": 0.2980651512995611,
+            "mean_diversity": 3.004710057130206,
+            "sem_diversity": 0.004079626846538429,
+            "mean_indiv_error": 10.364592944039178,
+            "sem_indiv_error": 0.2981841165028827,
+            "theory_error": 7.4320032721466935,
+            "theory_diversity": 2.9995953512590283,
+            "theory_indiv_error": 10.431598623405723
           },
           "barabasi_albert": {
-            "mean_error": 8.057719019317654,
-            "sem_error": 0.4239469504218607,
-            "mean_diversity": 3.0370613359537995,
-            "sem_diversity": 0.00556706844295088
+            "mean_error": 7.359398177636342,
+            "sem_error": 0.2872160733471259,
+            "mean_diversity": 3.025931435742429,
+            "sem_diversity": 0.004268325864954162,
+            "mean_indiv_error": 10.385329613378774,
+            "sem_indiv_error": 0.2873245773285413,
+            "theory_error": 7.432322175522698,
+            "theory_diversity": 3.0305798290085435,
+            "theory_indiv_error": 10.46290200453124
           }
         },
         "pooled": {
-          "mean_error": 7.536419272203173,
-          "sem_error": 0.23179433369734237,
-          "mean_diversity": 3.0250181191483985,
-          "sem_diversity": 0.003427241267106575
-        }
+          "mean_error": 7.382211071917091,
+          "sem_error": 0.16757422259451904,
+          "mean_diversity": 3.0199446348383643,
+          "sem_diversity": 0.002471581399509891,
+          "mean_indiv_error": 10.402155706755469,
+          "sem_indiv_error": 0.16762480544965824
+        },
+        "theory": {},
+        "theory_pooled": 7.432109488275276
       },
       "0.7": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 8.554422834154979,
-            "sem_error": 0.4624813170482147,
-            "mean_diversity": 4.036476988691926,
-            "sem_diversity": 0.008106515183817739
+            "mean_error": 8.083625617210634,
+            "sem_error": 0.32812359325491175,
+            "mean_diversity": 4.0288877293906555,
+            "sem_diversity": 0.00563416491754993,
+            "mean_indiv_error": 12.112513346601286,
+            "sem_indiv_error": 0.32802962882392617,
+            "theory_error": 8.312002000068345,
+            "theory_diversity": 4.023781165271757,
+            "theory_indiv_error": 12.335783165340102
           },
           "erdos_renyi": {
-            "mean_error": 7.789385248603081,
-            "sem_error": 0.4259068290407487,
-            "mean_diversity": 4.009594635974933,
-            "sem_diversity": 0.00811286412364811
+            "mean_error": 8.376548641936894,
+            "sem_error": 0.3354430719144186,
+            "mean_diversity": 4.006496208443314,
+            "sem_diversity": 0.0057337171471967385,
+            "mean_indiv_error": 12.38304485038021,
+            "sem_indiv_error": 0.33538537015903913,
+            "theory_error": 8.312002123487506,
+            "theory_diversity": 4.008001614865647,
+            "theory_indiv_error": 12.320003738353154
           },
           "barabasi_albert": {
-            "mean_error": 8.758300933442591,
-            "sem_error": 0.488846055024443,
-            "mean_diversity": 4.036437962064311,
-            "sem_diversity": 0.007773269020979334
+            "mean_error": 8.088416516190817,
+            "sem_error": 0.31852919385432443,
+            "mean_diversity": 4.029107479589955,
+            "sem_diversity": 0.0056432977632632185,
+            "mean_indiv_error": 12.117523995780818,
+            "sem_indiv_error": 0.31887936842835124,
+            "theory_error": 8.312214730325357,
+            "theory_diversity": 4.029528780895309,
+            "theory_indiv_error": 12.341743511220667
           }
         },
         "pooled": {
-          "mean_error": 8.367369672066884,
-          "sem_error": 0.26568565917385806,
-          "mean_diversity": 4.027503195577057,
-          "sem_diversity": 0.004629854989700689
-        }
+          "mean_error": 8.182863591779448,
+          "sem_error": 0.18900023276805078,
+          "mean_diversity": 4.021497139141308,
+          "sem_diversity": 0.003278541048711576,
+          "mean_indiv_error": 12.204360730920772,
+          "sem_indiv_error": 0.18903385077286713
+        },
+        "theory": {},
+        "theory_pooled": 8.312072951293736
       },
       "0.8": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 9.244016668378148,
-            "sem_error": 0.5731416046843955,
-            "mean_diversity": 5.186998870224775,
-            "sem_diversity": 0.010690824864340026
+            "mean_error": 9.674785726396578,
+            "sem_error": 0.3671921873962827,
+            "mean_diversity": 5.169698674732059,
+            "sem_diversity": 0.0071963364458280275,
+            "mean_indiv_error": 14.844484401128662,
+            "sem_indiv_error": 0.3673155228412436,
+            "theory_error": 9.338667718706928,
+            "theory_diversity": 5.1757711191568365,
+            "theory_indiv_error": 14.514438837863764
           },
           "erdos_renyi": {
-            "mean_error": 8.953236282157707,
-            "sem_error": 0.5200968921347974,
-            "mean_diversity": 5.172584340714471,
-            "sem_diversity": 0.010400044118999287
+            "mean_error": 9.606835364537883,
+            "sem_error": 0.3678192526727273,
+            "mean_diversity": 5.166191157694243,
+            "sem_diversity": 0.007600717408055061,
+            "mean_indiv_error": 14.773026522232106,
+            "sem_indiv_error": 0.36761285126959203,
+            "theory_error": 9.338667766596762,
+            "theory_diversity": 5.1675010815685605,
+            "theory_indiv_error": 14.506168848165323
           },
           "barabasi_albert": {
-            "mean_error": 9.68028253624343,
-            "sem_error": 0.5508603733649328,
-            "mean_diversity": 5.182662055752858,
-            "sem_diversity": 0.010267353547059793
+            "mean_error": 8.909802795408847,
+            "sem_error": 0.34943207425673317,
+            "mean_diversity": 5.1793775542445015,
+            "sem_diversity": 0.007327121149943987,
+            "mean_indiv_error": 14.08918034965337,
+            "sem_indiv_error": 0.3495578244294187,
+            "theory_error": 9.338780050266429,
+            "theory_diversity": 5.1791708922639454,
+            "theory_indiv_error": 14.517950942530375
           }
         },
         "pooled": {
-          "mean_error": 9.292511828926429,
-          "sem_error": 0.31674996777507547,
-          "mean_diversity": 5.180748422230701,
-          "sem_diversity": 0.00603776970833711
-        }
+          "mean_error": 9.397141295447769,
+          "sem_error": 0.20878510650099089,
+          "mean_diversity": 5.171755795556934,
+          "sem_diversity": 0.0042587076907414576,
+          "mean_indiv_error": 14.568897091004713,
+          "sem_indiv_error": 0.20878932712070503
+        },
+        "theory": {},
+        "theory_pooled": 9.338705178523373
       },
       "0.9": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 10.465656492830796,
-            "sem_error": 0.6322365812692552,
-            "mean_diversity": 6.496519078117805,
-            "sem_diversity": 0.012764070266592374
+            "mean_error": 10.367348382062357,
+            "sem_error": 0.4508222534727147,
+            "mean_diversity": 6.496588490928658,
+            "sem_diversity": 0.008953496399441083,
+            "mean_indiv_error": 16.86393687299099,
+            "sem_indiv_error": 0.45087047005406783,
+            "theory_error": 10.55200031424049,
+            "theory_diversity": 6.492494110243315,
+            "theory_indiv_error": 17.044494424483805
           },
           "erdos_renyi": {
-            "mean_error": 11.594139730024057,
-            "sem_error": 0.6794316190661671,
-            "mean_diversity": 6.495764184048419,
-            "sem_diversity": 0.013063434136389898
+            "mean_error": 11.027172134218851,
+            "sem_error": 0.4556881707561068,
+            "mean_diversity": 6.490348495768001,
+            "sem_diversity": 0.009395943270480964,
+            "mean_indiv_error": 17.517520629986837,
+            "sem_indiv_error": 0.4557034679208841,
+            "theory_error": 10.552000325505253,
+            "theory_diversity": 6.490032567172189,
+            "theory_indiv_error": 17.04203289267744
           },
           "barabasi_albert": {
-            "mean_error": 10.170088291748465,
-            "sem_error": 0.638723533327492,
-            "mean_diversity": 6.493401966709242,
-            "sem_diversity": 0.012804555595476731
+            "mean_error": 10.318119148850021,
+            "sem_error": 0.4202597189181319,
+            "mean_diversity": 6.4887277624421,
+            "sem_diversity": 0.00898690273609273,
+            "mean_indiv_error": 16.806846911292112,
+            "sem_indiv_error": 0.4207817842642935,
+            "theory_error": 10.552033945120545,
+            "theory_diversity": 6.493577549483173,
+            "theory_indiv_error": 17.04561149460372
           }
         },
         "pooled": {
-          "mean_error": 10.743294838201106,
-          "sem_error": 0.3758807942478542,
-          "mean_diversity": 6.495228409625154,
-          "sem_diversity": 0.007435216672851124
-        }
+          "mean_error": 10.570879888377076,
+          "sem_error": 0.2554804755299594,
+          "mean_diversity": 6.491888249712918,
+          "sem_diversity": 0.005260772378905983,
+          "mean_indiv_error": 17.06276813808998,
+          "sem_indiv_error": 0.2555879799144517
+        },
+        "theory": {},
+        "theory_pooled": 10.552011528288762
       },
       "1.0": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 11.411234451282398,
-            "sem_error": 0.691693607229796,
-            "mean_diversity": 7.979507424284867,
-            "sem_diversity": 0.016170966410915057
+            "mean_error": 12.022692772473972,
+            "sem_error": 0.5021393767610944,
+            "mean_diversity": 7.999809188553134,
+            "sem_diversity": 0.011431321420995498,
+            "mean_indiv_error": 20.02250196102709,
+            "sem_indiv_error": 0.502890052584224,
+            "theory_error": 12.008,
+            "theory_diversity": 7.992,
+            "theory_indiv_error": 20.0
           },
           "erdos_renyi": {
-            "mean_error": 11.60673755939587,
-            "sem_error": 0.7494628134990019,
-            "mean_diversity": 8.000974564297229,
-            "sem_diversity": 0.015524188088574413
+            "mean_error": 12.282028061563706,
+            "sem_error": 0.5041570241340838,
+            "mean_diversity": 8.000884320888563,
+            "sem_diversity": 0.011050512110591814,
+            "mean_indiv_error": 20.282912382452224,
+            "sem_indiv_error": 0.5045342487339995,
+            "theory_error": 12.008,
+            "theory_diversity": 7.992,
+            "theory_indiv_error": 20.0
           },
           "barabasi_albert": {
-            "mean_error": 11.581268973152135,
-            "sem_error": 0.643309901441117,
-            "mean_diversity": 8.00519020692276,
-            "sem_diversity": 0.016281423718180064
+            "mean_error": 12.411844626445225,
+            "sem_error": 0.5353482782498243,
+            "mean_diversity": 7.973844952609069,
+            "sem_diversity": 0.011138952249370547,
+            "mean_indiv_error": 20.38568957905431,
+            "sem_indiv_error": 0.5361245508975705,
+            "theory_error": 12.008,
+            "theory_diversity": 7.992,
+            "theory_indiv_error": 20.0
           }
         },
         "pooled": {
-          "mean_error": 11.533080327943466,
-          "sem_error": 0.4019435245424481,
-          "mean_diversity": 7.995224065168284,
-          "sem_diversity": 0.00923967374849721
-        }
+          "mean_error": 12.2388551534943,
+          "sem_error": 0.29673515920241367,
+          "mean_diversity": 7.991512820683588,
+          "sem_diversity": 0.006472873498410719,
+          "mean_indiv_error": 20.230367974177877,
+          "sem_indiv_error": 0.2971013231664962
+        },
+        "theory": {},
+        "theory_pooled": 12.008000000000001
       }
     },
     "0.9": {
       "0.0": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 0.2613110721145717,
-            "sem_error": 0.016820469407477383,
-            "mean_diversity": 1.4424230732170682,
-            "sem_diversity": 0.014496415169297833
+            "mean_error": 0.22512758084842335,
+            "sem_error": 0.009459270157769973,
+            "mean_diversity": 1.4602126756731932,
+            "sem_diversity": 0.01081571098396793,
+            "mean_indiv_error": 1.6853402565216142,
+            "sem_indiv_error": 0.0140265507305541,
+            "theory_error": 0.228457412101776,
+            "theory_diversity": 1.4742233145243429,
+            "theory_indiv_error": 1.7026807266261188
           },
           "erdos_renyi": {
-            "mean_error": 0.21370692896457144,
-            "sem_error": 0.013749782433398715,
-            "mean_diversity": 6.639141331968439e-12,
-            "sem_diversity": 5.982278512834011e-14
+            "mean_error": 0.21948759758801312,
+            "sem_error": 0.009734645959249003,
+            "mean_diversity": 6.5807140830825515e-12,
+            "sem_diversity": 4.219784656539204e-14,
+            "mean_indiv_error": 0.21948759759459166,
+            "sem_indiv_error": 0.009734645959250467,
+            "theory_error": 0.22935474189120336,
+            "theory_diversity": 6.6516292474005926e-12,
+            "theory_indiv_error": 0.22935474189785499
           },
           "barabasi_albert": {
-            "mean_error": 0.5715472344293521,
-            "sem_error": 0.03636399409779209,
-            "mean_diversity": 0.00037032240346572277,
-            "sem_diversity": 5.242911235027362e-06
+            "mean_error": 0.5886285802803481,
+            "sem_error": 0.026337995688575033,
+            "mean_diversity": 0.0003920951600821431,
+            "sem_diversity": 3.6227611048869953e-06,
+            "mean_indiv_error": 0.589020675440433,
+            "sem_indiv_error": 0.026338008235708973,
+            "theory_error": 0.5566844555408431,
+            "theory_diversity": 0.00039465539269250004,
+            "theory_indiv_error": 0.5570791109335356
           }
         },
         "pooled": {
-          "mean_error": 0.3488550785028317,
-          "sem_error": 0.014702102337105817,
-          "mean_diversity": 0.4809311318757244,
-          "sem_diversity": 0.018207283271569234
-        }
+          "mean_error": 0.34441458623892823,
+          "sem_error": 0.010364748540076796,
+          "mean_diversity": 0.48686825694661867,
+          "sem_diversity": 0.013074464405953825,
+          "mean_indiv_error": 0.8312828431855462,
+          "sem_indiv_error": 0.015446420507605226
+        },
+        "theory": {},
+        "theory_pooled": 0.3381655365112741
       },
       "0.1": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 4.338160740052497,
-            "sem_error": 0.18713377357572494,
-            "mean_diversity": 0.026619462880380446,
-            "sem_diversity": 7.133790345032437e-05
+            "mean_error": 4.6308611720894195,
+            "sem_error": 0.11420007046543852,
+            "mean_diversity": 0.026503137537311847,
+            "sem_diversity": 5.1138559310958026e-05,
+            "mean_indiv_error": 4.657364309626733,
+            "sem_indiv_error": 0.11419948210638271,
+            "theory_error": 4.425086918899509,
+            "theory_diversity": 0.026496410997957315,
+            "theory_indiv_error": 4.451583329897466
           },
           "erdos_renyi": {
-            "mean_error": 4.226237435991714,
-            "sem_error": 0.15156967646583536,
-            "mean_diversity": 0.020316647731397155,
-            "sem_diversity": 4.206884205535617e-05
+            "mean_error": 4.394019035037215,
+            "sem_error": 0.11181415181089283,
+            "mean_diversity": 0.020234644665343048,
+            "sem_diversity": 2.9018728101220468e-05,
+            "mean_indiv_error": 4.414253679702562,
+            "sem_indiv_error": 0.11181311916465102,
+            "theory_error": 4.425088747190421,
+            "theory_diversity": 0.02023629909063999,
+            "theory_indiv_error": 4.445325046281061
           },
           "barabasi_albert": {
-            "mean_error": 4.330273301023413,
-            "sem_error": 0.15019682269353601,
-            "mean_diversity": 0.022690202431395256,
-            "sem_diversity": 4.928714384531475e-05
+            "mean_error": 4.2827626985431,
+            "sem_error": 0.11377379060313171,
+            "mean_diversity": 0.02275596861136082,
+            "sem_diversity": 3.34026502116505e-05,
+            "mean_indiv_error": 4.305518667154474,
+            "sem_indiv_error": 0.11377192811728254,
+            "theory_error": 4.425751873558031,
+            "theory_diversity": 0.022708123753519296,
+            "theory_indiv_error": 4.44845999731155
           }
         },
         "pooled": {
-          "mean_error": 4.298223825689208,
-          "sem_error": 0.09461448674400395,
-          "mean_diversity": 0.023208771014390946,
-          "sem_diversity": 7.440155719476934e-05
-        }
+          "mean_error": 4.435880968556578,
+          "sem_error": 0.06542689259549486,
+          "mean_diversity": 0.02316458360467191,
+          "sem_diversity": 5.214723989744075e-05,
+          "mean_indiv_error": 4.459045552161257,
+          "sem_indiv_error": 0.06542766038688358
+        },
+        "theory": {},
+        "theory_pooled": 4.425309179882654
       },
       "0.2": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 5.8885136256636175,
-            "sem_error": 0.25926719419662797,
-            "mean_diversity": 0.08322291004650077,
-            "sem_diversity": 0.0001680556569102098
+            "mean_error": 5.431754650972058,
+            "sem_error": 0.17900314399140665,
+            "mean_diversity": 0.08325127125046504,
+            "sem_diversity": 0.00012230966781901173,
+            "mean_indiv_error": 5.51500592222251,
+            "sem_indiv_error": 0.17901024169066881,
+            "theory_error": 5.5902793032309415,
+            "theory_diversity": 0.08311064814920298,
+            "theory_indiv_error": 5.673389951380145
           },
           "erdos_renyi": {
-            "mean_error": 5.890944566615155,
-            "sem_error": 0.2525796220652354,
-            "mean_diversity": 0.0765335727066807,
-            "sem_diversity": 0.00016299568266213286
+            "mean_error": 6.147091822999115,
+            "sem_error": 0.19749926122448544,
+            "mean_diversity": 0.07640435117194022,
+            "sem_diversity": 0.00010968917297136102,
+            "mean_indiv_error": 6.223496174171047,
+            "sem_indiv_error": 0.19749707424262503,
+            "theory_error": 5.590279550985173,
+            "theory_diversity": 0.07658908505806802,
+            "theory_indiv_error": 5.666868636043241
           },
           "barabasi_albert": {
-            "mean_error": 5.565008012058133,
-            "sem_error": 0.2538692842339005,
-            "mean_diversity": 0.08197436656102201,
-            "sem_diversity": 0.00016498555871004126
+            "mean_error": 5.666754876810992,
+            "sem_error": 0.1816859625986241,
+            "mean_diversity": 0.08250190076431854,
+            "sem_diversity": 0.00011855009903959534,
+            "mean_indiv_error": 5.749256777575328,
+            "sem_indiv_error": 0.18168483830056822,
+            "theory_error": 5.5903832602629935,
+            "theory_diversity": 0.0823219341929872,
+            "theory_indiv_error": 5.672705194455981
           }
         },
         "pooled": {
-          "mean_error": 5.78148873477897,
-          "sem_error": 0.14742461522420544,
-          "mean_diversity": 0.08057694977140116,
-          "sem_diversity": 0.00012139745836005659
-        }
+          "mean_error": 5.748533783594055,
+          "sem_error": 0.10762819316661551,
+          "mean_diversity": 0.08071917439557459,
+          "sem_diversity": 8.770839027437187e-05,
+          "mean_indiv_error": 5.829252957989629,
+          "sem_indiv_error": 0.10762610728825345
+        },
+        "theory": {},
+        "theory_pooled": 5.590314038159703
       },
       "0.3": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 5.996674319396438,
-            "sem_error": 0.2979968028037704,
-            "mean_diversity": 0.1722154778625043,
-            "sem_diversity": 0.0003540043256355808
+            "mean_error": 6.5132169380662095,
+            "sem_error": 0.23573450849900712,
+            "mean_diversity": 0.17199256235876947,
+            "sem_diversity": 0.0002505298626141212,
+            "mean_indiv_error": 6.685209500424971,
+            "sem_indiv_error": 0.23573348608039296,
+            "theory_error": 6.5412795599984355,
+            "theory_diversity": 0.1721718052886244,
+            "theory_indiv_error": 6.71345136528706
           },
           "erdos_renyi": {
-            "mean_error": 5.97446640223439,
-            "sem_error": 0.309732798210698,
-            "mean_diversity": 0.16419255676410704,
-            "sem_diversity": 0.0003389261529227215
+            "mean_error": 6.099717177797964,
+            "sem_error": 0.21488129081163462,
+            "mean_diversity": 0.16435018480143282,
+            "sem_diversity": 0.00023224801335726175,
+            "mean_indiv_error": 6.2640673625993974,
+            "sem_indiv_error": 0.214882013509626,
+            "theory_error": 6.541279763492527,
+            "theory_diversity": 0.1645928123900723,
+            "theory_indiv_error": 6.7058725758826
           },
           "barabasi_albert": {
-            "mean_error": 6.456859971132737,
-            "sem_error": 0.32147181385815327,
-            "mean_diversity": 0.1725333687789574,
-            "sem_diversity": 0.0003466017924690261
+            "mean_error": 6.107319218635097,
+            "sem_error": 0.21361811810325118,
+            "mean_diversity": 0.17275439290514424,
+            "sem_diversity": 0.00024998066693111175,
+            "mean_indiv_error": 6.280073611540236,
+            "sem_indiv_error": 0.2136207666747133,
+            "theory_error": 6.541387722993031,
+            "theory_diversity": 0.17231582014342833,
+            "theory_indiv_error": 6.713703543136459
           }
         },
         "pooled": {
-          "mean_error": 6.142666897587855,
-          "sem_error": 0.17900256761905362,
-          "mean_diversity": 0.1696471344685229,
-          "sem_diversity": 0.00022352755502068688
-        }
+          "mean_error": 6.24008444483309,
+          "sem_error": 0.12797183366165274,
+          "mean_diversity": 0.16969904668844885,
+          "sem_diversity": 0.0001571606635355123,
+          "mean_indiv_error": 6.4097834915215355,
+          "sem_indiv_error": 0.12797311281780163
+        },
+        "theory": {},
+        "theory_pooled": 6.54131568216133
       },
       "0.4": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 6.914196077292625,
-            "sem_error": 0.3692798460545718,
-            "mean_diversity": 0.2893522069755993,
-            "sem_diversity": 0.0005921909412706097
+            "mean_error": 8.129994589891048,
+            "sem_error": 0.30054027365896074,
+            "mean_diversity": 0.28891140520621933,
+            "sem_diversity": 0.00041660257397230487,
+            "mean_indiv_error": 8.418905995097298,
+            "sem_indiv_error": 0.30057078825811395,
+            "theory_error": 7.600399189525269,
+            "theory_diversity": 0.2890541505799574,
+            "theory_indiv_error": 7.889453340105226
           },
           "erdos_renyi": {
-            "mean_error": 7.42540651815465,
-            "sem_error": 0.40851387638879166,
-            "mean_diversity": 0.2812952485631333,
-            "sem_diversity": 0.0005220379879701287
+            "mean_error": 7.73681370058412,
+            "sem_error": 0.29672094310843056,
+            "mean_diversity": 0.2816801568786882,
+            "sem_diversity": 0.00041143781637389693,
+            "mean_indiv_error": 8.01849385746283,
+            "sem_indiv_error": 0.2967292815808986,
+            "theory_error": 7.600399333774634,
+            "theory_diversity": 0.28174109140240405,
+            "theory_indiv_error": 7.882140425177038
           },
           "barabasi_albert": {
-            "mean_error": 7.7522195208451175,
-            "sem_error": 0.42106916056497223,
-            "mean_diversity": 0.28973147145261197,
-            "sem_diversity": 0.0005605397074837653
+            "mean_error": 7.939264109658429,
+            "sem_error": 0.3152344895609112,
+            "mean_diversity": 0.2896524525544143,
+            "sem_diversity": 0.0004251394238143682,
+            "mean_indiv_error": 8.228916562212824,
+            "sem_indiv_error": 0.3152364324229642,
+            "theory_error": 7.60049892983669,
+            "theory_diversity": 0.2900082067192699,
+            "theory_indiv_error": 7.89050713655596
           }
         },
         "pooled": {
-          "mean_error": 7.363940705430799,
-          "sem_error": 0.23124399026749998,
-          "mean_diversity": 0.28679297566378154,
-          "sem_diversity": 0.0003380068025015646
-        }
+          "mean_error": 7.935357466711199,
+          "sem_error": 0.17563620221182502,
+          "mean_diversity": 0.2867480048797739,
+          "sem_diversity": 0.0002498989301938447,
+          "mean_indiv_error": 8.222105471590986,
+          "sem_indiv_error": 0.17564487418483155
+        },
+        "theory": {},
+        "theory_pooled": 7.600432484378864
       },
       "0.5": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 8.921085769257122,
-            "sem_error": 0.434832228276819,
-            "mean_diversity": 0.43357811497579424,
-            "sem_diversity": 0.0008943755607834982
+            "mean_error": 8.785790243539017,
+            "sem_error": 0.3633910794580095,
+            "mean_diversity": 0.43249025703270727,
+            "sem_diversity": 0.0006178994262128242,
+            "mean_indiv_error": 9.218280500571707,
+            "sem_indiv_error": 0.3633991544783549,
+            "theory_error": 8.800534123596046,
+            "theory_diversity": 0.4331298185269202,
+            "theory_indiv_error": 9.233663942122966
           },
           "erdos_renyi": {
-            "mean_error": 8.635032631983899,
-            "sem_error": 0.4744022174483865,
-            "mean_diversity": 0.4277836373140012,
-            "sem_diversity": 0.0008505651626973027
+            "mean_error": 8.788781726355356,
+            "sem_error": 0.36246615049212305,
+            "mean_diversity": 0.4268293717992194,
+            "sem_diversity": 0.0006109715433593945,
+            "mean_indiv_error": 9.215611098154579,
+            "sem_indiv_error": 0.36244330795592694,
+            "theory_error": 8.800534214604582,
+            "theory_diversity": 0.4268866217254912,
+            "theory_indiv_error": 9.227420836330072
           },
           "barabasi_albert": {
-            "mean_error": 8.248352114711235,
-            "sem_error": 0.45213211084514743,
-            "mean_diversity": 0.4344074769150318,
-            "sem_diversity": 0.0008772146950716508
+            "mean_error": 8.474829395902786,
+            "sem_error": 0.3342029781013103,
+            "mean_diversity": 0.43365909722108126,
+            "sem_diversity": 0.0006091754776631262,
+            "mean_indiv_error": 8.908488493123889,
+            "sem_indiv_error": 0.3342008285416448,
+            "theory_error": 8.800617907045051,
+            "theory_diversity": 0.4345248963316014,
+            "theory_indiv_error": 9.235142803376652
           }
         },
         "pooled": {
-          "mean_error": 8.601490171984086,
-          "sem_error": 0.26225854973569834,
-          "mean_diversity": 0.4319230764016091,
-          "sem_diversity": 0.0005104428436908745
-        }
+          "mean_error": 8.683133788599052,
+          "sem_error": 0.2041081853781065,
+          "mean_diversity": 0.430992908684336,
+          "sem_diversity": 0.0003577901625549273,
+          "mean_indiv_error": 9.114126697283393,
+          "sem_indiv_error": 0.2041044358210112
+        },
+        "theory": {},
+        "theory_pooled": 8.80056208174856
       },
       "0.6": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 11.154675487397906,
-            "sem_error": 0.5480658528700844,
-            "mean_diversity": 0.6039784788906816,
-            "sem_diversity": 0.0011862071115120057
+            "mean_error": 10.37640005275158,
+            "sem_error": 0.40575556732369195,
+            "mean_diversity": 0.6041724834828747,
+            "sem_diversity": 0.0008475989762994103,
+            "mean_indiv_error": 10.980572536234478,
+            "sem_indiv_error": 0.40578338641186057,
+            "theory_error": 10.172114889138193,
+            "theory_diversity": 0.6046811774207604,
+            "theory_indiv_error": 10.776796066558953
           },
           "erdos_renyi": {
-            "mean_error": 10.16281496524018,
-            "sem_error": 0.539701908624858,
-            "mean_diversity": 0.6008280035697112,
-            "sem_diversity": 0.0012043094830205413
+            "mean_error": 9.875056314068832,
+            "sem_error": 0.4089400300053124,
+            "mean_diversity": 0.600178101992253,
+            "sem_diversity": 0.0008514813748109083,
+            "mean_indiv_error": 10.475234416061088,
+            "sem_indiv_error": 0.40890660325175365,
+            "theory_error": 10.172114940136245,
+            "theory_diversity": 0.5999190702518055,
+            "theory_indiv_error": 10.772034010388051
           },
           "barabasi_albert": {
-            "mean_error": 10.178128567901295,
-            "sem_error": 0.5943609101751284,
-            "mean_diversity": 0.6043031191667863,
-            "sem_diversity": 0.0012318436494905584
+            "mean_error": 10.395349470669807,
+            "sem_error": 0.41555780634588285,
+            "mean_diversity": 0.6073016529045284,
+            "sem_diversity": 0.0008385347137387044,
+            "mean_indiv_error": 11.002651123574312,
+            "sem_indiv_error": 0.4155588288650364,
+            "theory_error": 10.172178720811447,
+            "theory_diversity": 0.6061159658017087,
+            "theory_indiv_error": 10.778294686613155
           }
         },
         "pooled": {
-          "mean_error": 10.498539673513127,
-          "sem_error": 0.32424459182073373,
-          "mean_diversity": 0.6030365338757263,
-          "sem_diversity": 0.0006983811144140353
-        }
+          "mean_error": 10.215601945830073,
+          "sem_error": 0.23673602963012327,
+          "mean_diversity": 0.6038840794598853,
+          "sem_diversity": 0.0004911052438234772,
+          "mean_indiv_error": 10.819486025289958,
+          "sem_indiv_error": 0.23673602094829033
+        },
+        "theory": {},
+        "theory_pooled": 10.172136183361962
       },
       "0.7": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 12.12111820653957,
-            "sem_error": 0.7359571617269098,
-            "mean_diversity": 0.8072675122035516,
-            "sem_diversity": 0.0014770483010327904
+            "mean_error": 12.041903746466902,
+            "sem_error": 0.4955274029457997,
+            "mean_diversity": 0.8052010747147569,
+            "sem_diversity": 0.0011650542452522545,
+            "mean_indiv_error": 12.847104821181631,
+            "sem_indiv_error": 0.4954877900984499,
+            "theory_error": 11.754708092321358,
+            "theory_diversity": 0.8047562330543513,
+            "theory_indiv_error": 12.55946432537571
           },
           "erdos_renyi": {
-            "mean_error": 12.45862598502943,
-            "sem_error": 0.7305973784441412,
-            "mean_diversity": 0.8000913539445699,
-            "sem_diversity": 0.001629356722865527
+            "mean_error": 12.44695307853525,
+            "sem_error": 0.5114567917911792,
+            "mean_diversity": 0.8029733769651448,
+            "sem_diversity": 0.001120896208657042,
+            "mean_indiv_error": 13.249926455500377,
+            "sem_indiv_error": 0.511459489780406,
+            "theory_error": 11.75470811700519,
+            "theory_diversity": 0.8016003229731292,
+            "theory_indiv_error": 12.55630843997832
           },
           "barabasi_albert": {
-            "mean_error": 10.690671572605643,
-            "sem_error": 0.6591157681553931,
-            "mean_diversity": 0.8093516462039074,
-            "sem_diversity": 0.00156666790111498
+            "mean_error": 11.953926894814689,
+            "sem_error": 0.49564129385466493,
+            "mean_diversity": 0.8063709870137398,
+            "sem_diversity": 0.0011499719186706583,
+            "mean_indiv_error": 12.760297881828414,
+            "sem_indiv_error": 0.4956571356371991,
+            "theory_error": 11.75475063837276,
+            "theory_diversity": 0.8059057561790617,
+            "theory_indiv_error": 12.560656394551822
           }
         },
         "pooled": {
-          "mean_error": 11.756805254724881,
-          "sem_error": 0.41006271928174365,
-          "mean_diversity": 0.8055701707840096,
-          "sem_diversity": 0.0009058647950823806
-        }
+          "mean_error": 12.147594573272281,
+          "sem_error": 0.28914280541039317,
+          "mean_diversity": 0.8048484795645471,
+          "sem_diversity": 0.0006616083485992723,
+          "mean_indiv_error": 12.952443052836808,
+          "sem_indiv_error": 0.2891384705610302
+        },
+        "theory": {},
+        "theory_pooled": 11.754722282566435
       },
       "0.8": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 13.501453117351707,
-            "sem_error": 0.8189406944658091,
-            "mean_diversity": 1.0331339346508184,
-            "sem_diversity": 0.0020970352438923557
+            "mean_error": 13.730083497487929,
+            "sem_error": 0.5952956419264931,
+            "mean_diversity": 1.032472526302679,
+            "sem_diversity": 0.0014293271221075923,
+            "mean_indiv_error": 14.762556023790614,
+            "sem_indiv_error": 0.5952710075822781,
+            "theory_error": 13.60106687707472,
+            "theory_diversity": 1.0351542238313673,
+            "theory_indiv_error": 14.636221100906088
           },
           "erdos_renyi": {
-            "mean_error": 13.166099466909895,
-            "sem_error": 0.6898336397425724,
-            "mean_diversity": 1.0326885549646285,
-            "sem_diversity": 0.0019717164237365165
+            "mean_error": 13.001437314918768,
+            "sem_error": 0.5234653142326163,
+            "mean_diversity": 1.032388348411043,
+            "sem_diversity": 0.0014916034953827925,
+            "mean_indiv_error": 14.033825663329798,
+            "sem_indiv_error": 0.5234249190238349,
+            "theory_error": 13.601066886652687,
+            "theory_diversity": 1.033500216313712,
+            "theory_indiv_error": 14.634567102966399
           },
           "barabasi_albert": {
-            "mean_error": 13.494323831086966,
-            "sem_error": 0.8173474487136706,
-            "mean_diversity": 1.0349990148778578,
-            "sem_diversity": 0.001959086689270815
+            "mean_error": 13.506396797432046,
+            "sem_error": 0.6245716386908835,
+            "mean_diversity": 1.0363438523548525,
+            "sem_diversity": 0.0014845004296680727,
+            "mean_indiv_error": 14.542740649786902,
+            "sem_indiv_error": 0.6245143299573744,
+            "theory_error": 13.60108934338662,
+            "theory_diversity": 1.0358341784527891,
+            "theory_indiv_error": 14.63692352183941
           }
         },
         "pooled": {
-          "mean_error": 13.387292138449522,
-          "sem_error": 0.44904070502348853,
-          "mean_diversity": 1.033607168164435,
-          "sem_diversity": 0.0011609025799266392
-        }
+          "mean_error": 13.41263920327958,
+          "sem_error": 0.33633351418026936,
+          "mean_diversity": 1.033734909022858,
+          "sem_diversity": 0.0008483644083379352,
+          "mean_indiv_error": 14.446374112302438,
+          "sem_indiv_error": 0.3363100081566278
+        },
+        "theory": {},
+        "theory_pooled": 13.60107436903801
       },
       "0.9": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 16.965592798996894,
-            "sem_error": 1.0437563330031476,
-            "mean_diversity": 1.3015750670187325,
-            "sem_diversity": 0.002571701475311105
+            "mean_error": 16.481165139788935,
+            "sem_error": 0.6820951633069929,
+            "mean_diversity": 1.297742408933368,
+            "sem_diversity": 0.0018134738363824836,
+            "mean_indiv_error": 17.77890754872233,
+            "sem_indiv_error": 0.6820506040394136,
+            "theory_error": 15.78312733557537,
+            "theory_diversity": 1.2984988220486628,
+            "theory_indiv_error": 17.081626157624033
           },
           "erdos_renyi": {
-            "mean_error": 16.099545737063295,
-            "sem_error": 0.9815813165053163,
-            "mean_diversity": 1.29679074706946,
-            "sem_diversity": 0.0025804423938548594
+            "mean_error": 15.83421253128106,
+            "sem_error": 0.7057419420508949,
+            "mean_diversity": 1.299962343613869,
+            "sem_diversity": 0.0018124650677376528,
+            "mean_indiv_error": 17.1341748748949,
+            "sem_indiv_error": 0.7057194815720517,
+            "theory_error": 15.783127337828322,
+            "theory_diversity": 1.2980065134344374,
+            "theory_indiv_error": 17.08113385126276
           },
           "barabasi_albert": {
-            "mean_error": 14.294814488866407,
-            "sem_error": 0.9258350176479714,
-            "mean_diversity": 1.3031870944465096,
-            "sem_diversity": 0.002610845965143255
+            "mean_error": 16.06579345808678,
+            "sem_error": 0.6972358748797847,
+            "mean_diversity": 1.3036878812379953,
+            "sem_diversity": 0.0017812719282847397,
+            "mean_indiv_error": 17.369481339324814,
+            "sem_indiv_error": 0.6972674890997734,
+            "theory_error": 15.783134061751381,
+            "theory_diversity": 1.2987155098966343,
+            "theory_indiv_error": 17.081849571648014
           }
         },
         "pooled": {
-          "mean_error": 15.786651008308866,
-          "sem_error": 0.5693589386919113,
-          "mean_diversity": 1.3005176361782338,
-          "sem_diversity": 0.0014956646913121465
-        }
+          "mean_error": 16.127057043052258,
+          "sem_error": 0.40120813523553445,
+          "mean_diversity": 1.3004642112617442,
+          "sem_diversity": 0.0010412708514638163,
+          "mean_indiv_error": 17.427521254314012,
+          "sem_indiv_error": 0.40120115897967484
+        },
+        "theory": {},
+        "theory_pooled": 15.783129578385024
       },
       "1.0": {
         "topologies": {
           "watts_strogatz": {
-            "mean_error": 17.985697336208904,
-            "sem_error": 1.1241852851678482,
-            "mean_diversity": 1.598490004008355,
-            "sem_diversity": 0.003133061257429593
+            "mean_error": 18.826504131906155,
+            "sem_error": 0.7871791638969706,
+            "mean_diversity": 1.6019649865558185,
+            "sem_diversity": 0.002361524588330301,
+            "mean_indiv_error": 20.428469118461965,
+            "sem_indiv_error": 0.787117061708481,
+            "theory_error": 18.4016,
+            "theory_diversity": 1.5983999999999996,
+            "theory_indiv_error": 19.999999999999996
           },
           "erdos_renyi": {
-            "mean_error": 18.56758671043969,
-            "sem_error": 1.2916881461707899,
-            "mean_diversity": 1.5974546513081174,
-            "sem_diversity": 0.003407786310330369
+            "mean_error": 18.02158522957786,
+            "sem_error": 0.7838383879085429,
+            "mean_diversity": 1.6000768309922997,
+            "sem_diversity": 0.0022136562507442635,
+            "mean_indiv_error": 19.62166206057019,
+            "sem_indiv_error": 0.7838553964059034,
+            "theory_error": 18.4016,
+            "theory_diversity": 1.5983999999999996,
+            "theory_indiv_error": 19.999999999999996
           },
           "barabasi_albert": {
-            "mean_error": 16.699265865722065,
-            "sem_error": 1.0309829813699265,
-            "mean_diversity": 1.598161631948407,
-            "sem_diversity": 0.003252274440717918
+            "mean_error": 19.600581623727653,
+            "sem_error": 0.8304448207835288,
+            "mean_diversity": 1.5986790895703453,
+            "sem_diversity": 0.002242391696152579,
+            "mean_indiv_error": 21.19926071329796,
+            "sem_indiv_error": 0.8303651198734423,
+            "theory_error": 18.4016,
+            "theory_diversity": 1.5983999999999996,
+            "theory_indiv_error": 19.999999999999996
           }
         },
         "pooled": {
-          "mean_error": 17.750849970790217,
-          "sem_error": 0.6665693939747183,
-          "mean_diversity": 1.5980354290882928,
-          "sem_diversity": 0.0018858387215750984
-        }
+          "mean_error": 18.816223661737222,
+          "sem_error": 0.4623198213279096,
+          "mean_diversity": 1.600240302372821,
+          "sem_diversity": 0.0013123555149533348,
+          "mean_indiv_error": 20.416463964110036,
+          "sem_indiv_error": 0.46229512821271834
+        },
+        "theory": {},
+        "theory_pooled": 18.4016
       }
     }
   },
+  "per_top_escalation": {
+    "watts_strogatz": {
+      "base_mean": 0.23557417822011464,
+      "base_sem": 0.010274109772110183,
+      "base_theory": 0.228457412101776,
+      "mono_mean": 18.826504131906155,
+      "mono_sem": 0.7871791638969706,
+      "mono_theory": 18.4016,
+      "ratio_emp": 79.91752013803116,
+      "ratio_theory": 80.54717870918641,
+      "multi_mean": 12.022692772473972,
+      "multi_ratio_emp": 51.03569866320522,
+      "poly_mean": 4.022237458200793,
+      "poly_ratio_emp": 17.07418651989317
+    },
+    "erdos_renyi": {
+      "base_mean": 0.23930797976811727,
+      "base_sem": 0.010100430348388359,
+      "base_theory": 0.22935474189120336,
+      "mono_mean": 18.02158522957786,
+      "mono_sem": 0.7838383879085429,
+      "mono_theory": 18.4016,
+      "ratio_emp": 75.30708021955753,
+      "ratio_theory": 80.23204512043172,
+      "multi_mean": 12.282028061563706,
+      "multi_ratio_emp": 51.32310286294944,
+      "poly_mean": 4.01225280386855,
+      "poly_ratio_emp": 16.766063579477418
+    },
+    "barabasi_albert": {
+      "base_mean": 0.5609562877512849,
+      "base_sem": 0.02482037884647072,
+      "base_theory": 0.5566844555408431,
+      "mono_mean": 19.600581623727653,
+      "mono_sem": 0.8304448207835288,
+      "mono_theory": 18.4016,
+      "ratio_emp": 34.94137074797903,
+      "ratio_theory": 33.05571013676329,
+      "multi_mean": 12.411844626445225,
+      "multi_ratio_emp": 22.126224266423325,
+      "poly_mean": 4.029837909106875,
+      "poly_ratio_emp": 7.183871537052121
+    }
+  },
   "exp2_human_correlation": {
-    "0.0": {
-      "0.0": {
-        "mean_error": 0.21228353343730244,
-        "sem_error": 0.012412712052962675
+    "0.00": {
+      "0.00": {
+        "mean_error": 0.22191342864113278,
+        "sem_error": 0.009748770065837522,
+        "mean_diversity": 1.463731639426987,
+        "sem_diversity": 0.01108278747111089,
+        "mean_indiv_error": 1.6856450680681232,
+        "sem_indiv_error": 0.014833765666696513,
+        "theory_error": 0.228457412101776,
+        "theory_diversity": 1.4742233145243429,
+        "theory_indiv_error": 1.7026807266261188
       },
-      "0.1": {
-        "mean_error": 4.850982510030787,
-        "sem_error": 0.1630272383927244
+      "0.01": {
+        "mean_error": 0.4504330022109437,
+        "sem_error": 0.015729953003444472,
+        "mean_diversity": 0.8115154315919751,
+        "sem_diversity": 0.006185518044109796,
+        "mean_indiv_error": 1.2619484338029203,
+        "sem_indiv_error": 0.016776714322630466,
+        "theory_error": 0.4287978266248713,
+        "theory_diversity": 0.8069543663920106,
+        "theory_indiv_error": 1.2357521930168818
       },
-      "0.2": {
-        "mean_error": 5.645347559584876,
-        "sem_error": 0.22837886159825685
+      "0.02": {
+        "mean_error": 1.0007771346259462,
+        "sem_error": 0.0248549896759076,
+        "mean_diversity": 0.4381998924257583,
+        "sem_diversity": 0.003306927630081226,
+        "mean_indiv_error": 1.4389770270517006,
+        "sem_indiv_error": 0.024972929039798135,
+        "theory_error": 0.9965018225478669,
+        "theory_diversity": 0.43988175850399025,
+        "theory_indiv_error": 1.436383581051857
       },
-      "0.3": {
-        "mean_error": 6.497445077359778,
-        "sem_error": 0.30604123677252576
+      "0.03": {
+        "mean_error": 1.6259781665908344,
+        "sem_error": 0.03591028140538757,
+        "mean_diversity": 0.23776984025771034,
+        "sem_diversity": 0.0017144622670120235,
+        "mean_indiv_error": 1.863748006848548,
+        "sem_indiv_error": 0.03600600178414439,
+        "theory_error": 1.6559544533916137,
+        "theory_diversity": 0.23968650667352964,
+        "theory_indiv_error": 1.8956409600651434
       },
-      "0.4": {
-        "mean_error": 6.033334114044333,
-        "sem_error": 0.34164835035056856
+      "0.04": {
+        "mean_error": 2.2238586730007737,
+        "sem_error": 0.04685666531593172,
+        "mean_diversity": 0.13076902141120716,
+        "sem_diversity": 0.0009937790391639613,
+        "mean_indiv_error": 2.3546276944119873,
+        "sem_indiv_error": 0.046840295467354194,
+        "theory_error": 2.282806667502504,
+        "theory_diversity": 0.13177767304858332,
+        "theory_indiv_error": 2.414584340551087
       },
-      "0.5": {
-        "mean_error": 7.288370410944294,
-        "sem_error": 0.41416314223158374
+      "0.05": {
+        "mean_error": 2.9156736695481613,
+        "sem_error": 0.0668928908825532,
+        "mean_diversity": 0.07411803687141376,
+        "sem_diversity": 0.0005153649538294976,
+        "mean_indiv_error": 2.9897917064195774,
+        "sem_indiv_error": 0.06688626265505779,
+        "theory_error": 2.829954030165962,
+        "theory_diversity": 0.07466833246028676,
+        "theory_indiv_error": 2.904622362626249
       },
-      "0.6": {
-        "mean_error": 10.832981001619261,
-        "sem_error": 0.6726312145605937
+      "0.06": {
+        "mean_error": 3.3436334074466796,
+        "sem_error": 0.07623218280339843,
+        "mean_diversity": 0.045010868904761636,
+        "sem_diversity": 0.0002781804799021196,
+        "mean_indiv_error": 3.3886442763514433,
+        "sem_indiv_error": 0.07622669317465565,
+        "theory_error": 3.2877321562270136,
+        "theory_diversity": 0.045421923176462424,
+        "theory_indiv_error": 3.333154079403476
       },
-      "0.7": {
-        "mean_error": 11.458004975950466,
-        "sem_error": 0.7104263720686154
+      "0.07": {
+        "mean_error": 3.6956573236840202,
+        "sem_error": 0.08506912053898673,
+        "mean_diversity": 0.03151817133718887,
+        "sem_diversity": 0.00015532798178228812,
+        "mean_indiv_error": 3.7271754950212,
+        "sem_indiv_error": 0.08507622825531745,
+        "theory_error": 3.6630303776659807,
+        "theory_diversity": 0.031434512153608984,
+        "theory_indiv_error": 3.6944648898195895
       },
-      "0.8": {
-        "mean_error": 13.145524056531665,
-        "sem_error": 0.7996325026358072
+      "0.08": {
+        "mean_error": 3.9190894957398763,
+        "sem_error": 0.08974615856710347,
+        "mean_diversity": 0.02581856528806928,
+        "sem_diversity": 8.907871663718636e-05,
+        "mean_indiv_error": 3.9449080610279346,
+        "sem_indiv_error": 0.08974507159154486,
+        "theory_error": 3.968714881073315,
+        "theory_diversity": 0.02582229840604155,
+        "theory_indiv_error": 3.9945371794793565
       },
-      "0.9": {
-        "mean_error": 17.034367680575087,
-        "sem_error": 1.078030501063642
+      "0.09": {
+        "mean_error": 4.094829723933084,
+        "sem_error": 0.10225940824170206,
+        "mean_diversity": 0.02492657043511322,
+        "sem_diversity": 6.237230444152854e-05,
+        "mean_indiv_error": 4.119756294368196,
+        "sem_indiv_error": 0.10225616551983754,
+        "theory_error": 4.218565561717509,
+        "theory_diversity": 0.024848430865498677,
+        "theory_indiv_error": 4.243413992583007
       },
-      "1.0": {
-        "mean_error": 16.8846346084557,
-        "sem_error": 1.0227461430513054
+      "0.10": {
+        "mean_error": 4.413612517540764,
+        "sem_error": 0.1098310961940349,
+        "mean_diversity": 0.02643496886503795,
+        "sem_diversity": 5.1108519202432396e-05,
+        "mean_indiv_error": 4.440047486405791,
+        "sem_indiv_error": 0.1098324980210577,
+        "theory_error": 4.425086918899509,
+        "theory_diversity": 0.026496410997957315,
+        "theory_indiv_error": 4.451583329897466
+      },
+      "0.20": {
+        "mean_error": 5.74223038099214,
+        "sem_error": 0.17588572327639837,
+        "mean_diversity": 0.0830996048822015,
+        "sem_diversity": 0.00011915593374994917,
+        "mean_indiv_error": 5.825329985874353,
+        "sem_indiv_error": 0.1758795825707813,
+        "theory_error": 5.5902793032309415,
+        "theory_diversity": 0.08311064814920298,
+        "theory_indiv_error": 5.673389951380145
+      },
+      "0.30": {
+        "mean_error": 6.738618641201448,
+        "sem_error": 0.22933763740900265,
+        "mean_diversity": 0.17212179074659292,
+        "sem_diversity": 0.0002464688670523982,
+        "mean_indiv_error": 6.9107404319480175,
+        "sem_indiv_error": 0.22933221079257804,
+        "theory_error": 6.541279559998436,
+        "theory_diversity": 0.17217180528862447,
+        "theory_indiv_error": 6.713451365287061
+      },
+      "0.40": {
+        "mean_error": 7.6185515805539135,
+        "sem_error": 0.28946702405638375,
+        "mean_diversity": 0.2896895113267401,
+        "sem_diversity": 0.0004096277804326668,
+        "mean_indiv_error": 7.908241091880682,
+        "sem_indiv_error": 0.28949632559574806,
+        "theory_error": 7.600399189525269,
+        "theory_diversity": 0.2890541505799574,
+        "theory_indiv_error": 7.889453340105226
+      },
+      "0.50": {
+        "mean_error": 9.243357690239483,
+        "sem_error": 0.35998923168749614,
+        "mean_diversity": 0.43253993168302257,
+        "sem_diversity": 0.0006154255163657936,
+        "mean_indiv_error": 9.675897621922518,
+        "sem_indiv_error": 0.3599867267266192,
+        "theory_error": 8.800534123596046,
+        "theory_diversity": 0.4331298185269202,
+        "theory_indiv_error": 9.233663942122966
+      },
+      "0.60": {
+        "mean_error": 9.743601361851503,
+        "sem_error": 0.4105309855736975,
+        "mean_diversity": 0.6043145399467578,
+        "sem_diversity": 0.0008354291044031308,
+        "mean_indiv_error": 10.347915901798254,
+        "sem_indiv_error": 0.41060235399872036,
+        "theory_error": 10.172114889138193,
+        "theory_diversity": 0.6046811774207604,
+        "theory_indiv_error": 10.776796066558953
+      },
+      "0.70": {
+        "mean_error": 11.768712171453988,
+        "sem_error": 0.4957091992074561,
+        "mean_diversity": 0.8049901631687357,
+        "sem_diversity": 0.0011532686724514062,
+        "mean_indiv_error": 12.573702334622723,
+        "sem_indiv_error": 0.4957704463237161,
+        "theory_error": 11.754708092321362,
+        "theory_diversity": 0.8047562330543516,
+        "theory_indiv_error": 12.559464325375714
+      },
+      "0.80": {
+        "mean_error": 12.581350904456274,
+        "sem_error": 0.5351299653339823,
+        "mean_diversity": 1.0364200151394134,
+        "sem_diversity": 0.0014682291805845423,
+        "mean_indiv_error": 13.617770919595708,
+        "sem_indiv_error": 0.535171401549415,
+        "theory_error": 13.60106687707472,
+        "theory_diversity": 1.0351542238313673,
+        "theory_indiv_error": 14.636221100906088
+      },
+      "0.90": {
+        "mean_error": 15.7112541836424,
+        "sem_error": 0.7029961246398004,
+        "mean_diversity": 1.2961222842721531,
+        "sem_diversity": 0.0018529435989258652,
+        "mean_indiv_error": 17.007376467914572,
+        "sem_indiv_error": 0.7029808153514703,
+        "theory_error": 15.78312733557537,
+        "theory_diversity": 1.2984988220486628,
+        "theory_indiv_error": 17.081626157624033
+      },
+      "1.00": {
+        "mean_error": 17.771991442789332,
+        "sem_error": 0.7956351986674716,
+        "mean_diversity": 1.5975316555341434,
+        "sem_diversity": 0.002271830937499348,
+        "mean_indiv_error": 19.369523098323455,
+        "sem_indiv_error": 0.7956155596883706,
+        "theory_error": 18.4016,
+        "theory_diversity": 1.5983999999999996,
+        "theory_indiv_error": 19.999999999999996
       }
     },
     "0.02": {
-      "0.0": {
-        "mean_error": 4.839549740705578,
-        "sem_error": 0.3080554224751905
+      "0.00": {
+        "mean_error": 4.692339787093906,
+        "sem_error": 0.23922910787353535,
+        "mean_diversity": 1.4504159727564174,
+        "sem_diversity": 0.010929287214016602,
+        "mean_indiv_error": 6.142755759850337,
+        "sem_indiv_error": 0.23846016316573748,
+        "theory_error": 4.72388826385974,
+        "theory_diversity": 1.4447388482338561,
+        "theory_indiv_error": 6.168627112093596
       },
-      "0.1": {
-        "mean_error": 4.193858823413497,
-        "sem_error": 0.14234520671138584
+      "0.01": {
+        "mean_error": 3.151984389570472,
+        "sem_error": 0.1432184397342705,
+        "mean_diversity": 0.7898270605660869,
+        "sem_diversity": 0.005954681717186519,
+        "mean_indiv_error": 3.941811450136565,
+        "sem_indiv_error": 0.14283509062260646,
+        "theory_error": 2.888502677572599,
+        "theory_diversity": 0.7908217448138241,
+        "theory_indiv_error": 3.679324422386423
       },
-      "0.2": {
-        "mean_error": 5.230361084274445,
-        "sem_error": 0.24232800320827197
+      "0.02": {
+        "mean_error": 2.1431358974163537,
+        "sem_error": 0.09272011745100603,
+        "mean_diversity": 0.4298293571246944,
+        "sem_diversity": 0.0031990207040515513,
+        "mean_indiv_error": 2.572965254541048,
+        "sem_indiv_error": 0.09283087020791209,
+        "theory_error": 2.3341314002435647,
+        "theory_diversity": 0.43110856289865596,
+        "theory_indiv_error": 2.7652399631422204
       },
-      "0.3": {
-        "mean_error": 5.883506610674162,
-        "sem_error": 0.3016624092904548
+      "0.03": {
+        "mean_error": 2.4543116647738565,
+        "sem_error": 0.0865710177788922,
+        "mean_diversity": 0.23392277506640954,
+        "sem_diversity": 0.001782331353828154,
+        "mean_indiv_error": 2.6882344398402744,
+        "sem_indiv_error": 0.08660909678392735,
+        "theory_error": 2.3788497144796406,
+        "theory_diversity": 0.23494520786147752,
+        "theory_indiv_error": 2.613794922341118
       },
-      "0.4": {
-        "mean_error": 6.469709397145374,
-        "sem_error": 0.34835927844078984
+      "0.04": {
+        "mean_error": 2.711084223641443,
+        "sem_error": 0.07874854947460737,
+        "mean_diversity": 0.12987496715758146,
+        "sem_diversity": 0.0009536320306382763,
+        "mean_indiv_error": 2.8409591907990324,
+        "sem_indiv_error": 0.07876687461096107,
+        "theory_error": 2.6709975261595487,
+        "theory_diversity": 0.12923162114304174,
+        "theory_indiv_error": 2.8002291473025904
       },
-      "0.5": {
-        "mean_error": 7.847780886223216,
-        "sem_error": 0.4319617093806941
+      "0.05": {
+        "mean_error": 3.0344571178045454,
+        "sem_error": 0.08281865167645776,
+        "mean_diversity": 0.07345098399463237,
+        "sem_diversity": 0.0005245782014665212,
+        "mean_indiv_error": 3.1079081017991674,
+        "sem_indiv_error": 0.0828598304953444,
+        "theory_error": 3.037057625866194,
+        "theory_diversity": 0.07330998902504647,
+        "theory_indiv_error": 3.1103676148912403
       },
-      "0.6": {
-        "mean_error": 10.522781243660887,
-        "sem_error": 0.6114332046662564
+      "0.06": {
+        "mean_error": 3.447113228445773,
+        "sem_error": 0.0822536721824824,
+        "mean_diversity": 0.04496407831195161,
+        "sem_diversity": 0.00028700385259224727,
+        "mean_indiv_error": 3.4920773067577437,
+        "sem_indiv_error": 0.08224427890350616,
+        "theory_error": 3.3974917618146057,
+        "theory_diversity": 0.04470203591810566,
+        "theory_indiv_error": 3.4421937977327115
       },
-      "0.7": {
-        "mean_error": 11.601199294609927,
-        "sem_error": 0.655125602708703
+      "0.07": {
+        "mean_error": 3.714498478415154,
+        "sem_error": 0.09009210204774905,
+        "mean_diversity": 0.031195729080070685,
+        "sem_diversity": 0.00014557857806327424,
+        "mean_indiv_error": 3.7456942074952235,
+        "sem_indiv_error": 0.09009551173073187,
+        "theory_error": 3.7208064792954194,
+        "theory_diversity": 0.031055572386306643,
+        "theory_indiv_error": 3.751862051681726
       },
-      "0.8": {
-        "mean_error": 14.045244906484964,
-        "sem_error": 0.8455309592036644
+      "0.08": {
+        "mean_error": 4.070250698807606,
+        "sem_error": 0.09913075387335613,
+        "mean_diversity": 0.025771447064435044,
+        "sem_diversity": 8.948984310087532e-05,
+        "mean_indiv_error": 4.096022145872049,
+        "sem_indiv_error": 0.09913134474268168,
+        "theory_error": 3.998917246820306,
+        "theory_diversity": 0.025624208242022706,
+        "theory_indiv_error": 4.024541455062328
       },
-      "0.9": {
-        "mean_error": 15.607878732834605,
-        "sem_error": 0.9231779345233956
+      "0.09": {
+        "mean_error": 4.3639143461249095,
+        "sem_error": 0.10867179171213631,
+        "mean_diversity": 0.024842940359993605,
+        "sem_diversity": 6.1473876804504e-05,
+        "mean_indiv_error": 4.38875728648487,
+        "sem_indiv_error": 0.1086712675913269,
+        "theory_error": 4.234242269427083,
+        "theory_diversity": 0.024745611052392664,
+        "theory_indiv_error": 4.258987880479476
       },
-      "1.0": {
-        "mean_error": 19.890274487041342,
-        "sem_error": 1.2144824581740612
+      "0.10": {
+        "mean_error": 4.344735355812624,
+        "sem_error": 0.1108364342986553,
+        "mean_diversity": 0.026400074903522735,
+        "sem_diversity": 4.9820611677445234e-05,
+        "mean_indiv_error": 4.371135430716155,
+        "sem_indiv_error": 0.1108368931811778,
+        "theory_error": 4.433165254442671,
+        "theory_diversity": 0.02644342710834583,
+        "theory_indiv_error": 4.459608681551017
+      },
+      "0.20": {
+        "mean_error": 5.629587023963674,
+        "sem_error": 0.18159542816843463,
+        "mean_diversity": 0.08315556294414055,
+        "sem_diversity": 0.00012455579653167427,
+        "mean_indiv_error": 5.712742586907803,
+        "sem_indiv_error": 0.18159143642380662,
+        "theory_error": 5.590286192458676,
+        "theory_diversity": 0.08311060296438987,
+        "theory_indiv_error": 5.673396795423066
+      },
+      "0.30": {
+        "mean_error": 6.947960026638269,
+        "sem_error": 0.2426499576852916,
+        "mean_diversity": 0.17235514197334909,
+        "sem_diversity": 0.00024877415179889924,
+        "mean_indiv_error": 7.120315168611618,
+        "sem_indiv_error": 0.2426599456440812,
+        "theory_error": 6.541279562282213,
+        "theory_diversity": 0.17217180527364573,
+        "theory_indiv_error": 6.713451367555859
+      },
+      "0.40": {
+        "mean_error": 7.68368568323976,
+        "sem_error": 0.2856115040075761,
+        "mean_diversity": 0.2891501096139018,
+        "sem_diversity": 0.00040890220905563093,
+        "mean_indiv_error": 7.972835792853668,
+        "sem_indiv_error": 0.2856217284354879,
+        "theory_error": 7.600399189525489,
+        "theory_diversity": 0.289054150579956,
+        "theory_indiv_error": 7.889453340105445
+      },
+      "0.50": {
+        "mean_error": 9.021496963861944,
+        "sem_error": 0.3610112331949762,
+        "mean_diversity": 0.43358624074821855,
+        "sem_diversity": 0.0006270600699819142,
+        "mean_indiv_error": 9.455083204610125,
+        "sem_indiv_error": 0.36101546173538296,
+        "theory_error": 8.800534123596046,
+        "theory_diversity": 0.4331298185269202,
+        "theory_indiv_error": 9.233663942122966
+      },
+      "0.60": {
+        "mean_error": 10.960829175875734,
+        "sem_error": 0.4200682283625887,
+        "mean_diversity": 0.6034176283811525,
+        "sem_diversity": 0.0008626876263539745,
+        "mean_indiv_error": 11.564246804256902,
+        "sem_indiv_error": 0.420023606593963,
+        "theory_error": 10.172114889138193,
+        "theory_diversity": 0.6046811774207604,
+        "theory_indiv_error": 10.776796066558953
+      },
+      "0.70": {
+        "mean_error": 11.720377237026156,
+        "sem_error": 0.5390195297428757,
+        "mean_diversity": 0.8048330926098367,
+        "sem_diversity": 0.0011333601831428634,
+        "mean_indiv_error": 12.525210329635978,
+        "sem_indiv_error": 0.538967484663385,
+        "theory_error": 11.754708092321362,
+        "theory_diversity": 0.8047562330543516,
+        "theory_indiv_error": 12.559464325375714
+      },
+      "0.80": {
+        "mean_error": 13.216113745200424,
+        "sem_error": 0.5538979340558203,
+        "mean_diversity": 1.037778764719379,
+        "sem_diversity": 0.0015030372059261499,
+        "mean_indiv_error": 14.253892509919796,
+        "sem_indiv_error": 0.5538739410551631,
+        "theory_error": 13.60106687707472,
+        "theory_diversity": 1.0351542238313673,
+        "theory_indiv_error": 14.636221100906088
+      },
+      "0.90": {
+        "mean_error": 15.509098553347524,
+        "sem_error": 0.6654265751214864,
+        "mean_diversity": 1.2991436269542496,
+        "sem_diversity": 0.0017739644873985348,
+        "mean_indiv_error": 16.80824218030175,
+        "sem_indiv_error": 0.6653509273326301,
+        "theory_error": 15.78312733557537,
+        "theory_diversity": 1.2984988220486628,
+        "theory_indiv_error": 17.081626157624033
+      },
+      "1.00": {
+        "mean_error": 19.10239210847221,
+        "sem_error": 0.8188328435581955,
+        "mean_diversity": 1.597503635198012,
+        "sem_diversity": 0.0021870861505635204,
+        "mean_indiv_error": 20.69989574367026,
+        "sem_indiv_error": 0.8187955341776263,
+        "theory_error": 18.4016,
+        "theory_diversity": 1.5983999999999996,
+        "theory_indiv_error": 19.999999999999996
       }
     },
     "0.05": {
-      "0.0": {
-        "mean_error": 10.478895257870455,
-        "sem_error": 0.7113578128675192
+      "0.00": {
+        "mean_error": 11.014360547454627,
+        "sem_error": 0.48768288175962443,
+        "mean_diversity": 1.4126283816411909,
+        "sem_diversity": 0.010856217217336277,
+        "mean_indiv_error": 12.426988929095863,
+        "sem_indiv_error": 0.48793607494035846,
+        "theory_error": 11.467034541496687,
+        "theory_diversity": 1.4005121487981258,
+        "theory_indiv_error": 12.867546690294812
       },
-      "0.1": {
-        "mean_error": 4.910157378745111,
-        "sem_error": 0.15157678677045192
+      "0.01": {
+        "mean_error": 6.406745008072956,
+        "sem_error": 0.30055613132563497,
+        "mean_diversity": 0.7724047587118614,
+        "sem_diversity": 0.006013401597521333,
+        "mean_indiv_error": 7.179149766784803,
+        "sem_indiv_error": 0.3006267314016827,
+        "theory_error": 6.578059953994191,
+        "theory_diversity": 0.7666228124465444,
+        "theory_indiv_error": 7.3446827664407355
       },
-      "0.2": {
-        "mean_error": 6.192381253727269,
-        "sem_error": 0.24777835231442882
+      "0.02": {
+        "mean_error": 4.015347101515894,
+        "sem_error": 0.165987031497849,
+        "mean_diversity": 0.4165689745113183,
+        "sem_diversity": 0.0032742227352950035,
+        "mean_indiv_error": 4.4319160760271865,
+        "sem_indiv_error": 0.16576517059992854,
+        "theory_error": 4.340575766787112,
+        "theory_diversity": 0.4179487694906546,
+        "theory_indiv_error": 4.758524536277767
       },
-      "0.3": {
-        "mean_error": 6.57327328978473,
-        "sem_error": 0.3007535649223335
+      "0.03": {
+        "mean_error": 3.710714371881924,
+        "sem_error": 0.14976374634940776,
+        "mean_diversity": 0.22791734908856798,
+        "sem_diversity": 0.00171073509906587,
+        "mean_indiv_error": 3.93863172097049,
+        "sem_indiv_error": 0.14977505955135548,
+        "theory_error": 3.4631926061116816,
+        "theory_diversity": 0.2278332596433993,
+        "theory_indiv_error": 3.6910258657550807
       },
-      "0.4": {
-        "mean_error": 7.290797210565346,
-        "sem_error": 0.37902050414247795
+      "0.04": {
+        "mean_error": 3.315887296205666,
+        "sem_error": 0.115513602063676,
+        "mean_diversity": 0.12417711331238937,
+        "sem_diversity": 0.0009504644384603503,
+        "mean_indiv_error": 3.4400644095180515,
+        "sem_indiv_error": 0.11547559283274558,
+        "theory_error": 3.253283814145117,
+        "theory_diversity": 0.12541254328472937,
+        "theory_indiv_error": 3.3786963574298463
       },
-      "0.5": {
-        "mean_error": 10.504105537678953,
-        "sem_error": 0.5728015460176601
+      "0.05": {
+        "mean_error": 3.339777350477177,
+        "sem_error": 0.09695420412438857,
+        "mean_diversity": 0.07119046179434488,
+        "sem_diversity": 0.00047006821675526204,
+        "mean_indiv_error": 3.410967812271519,
+        "sem_indiv_error": 0.09695139074062913,
+        "theory_error": 3.3477130194165414,
+        "theory_diversity": 0.07127247387218602,
+        "theory_indiv_error": 3.4189854932887274
       },
-      "0.6": {
-        "mean_error": 10.825893748941635,
-        "sem_error": 0.6160587977557851
+      "0.06": {
+        "mean_error": 3.6817983977378828,
+        "sem_error": 0.09928396170502239,
+        "mean_diversity": 0.04379627255024231,
+        "sem_diversity": 0.00026095553593441555,
+        "mean_indiv_error": 3.725594670288117,
+        "sem_indiv_error": 0.09927709268557189,
+        "theory_error": 3.5621311701959937,
+        "theory_diversity": 0.043622205030570495,
+        "theory_indiv_error": 3.605753375226564
       },
-      "0.7": {
-        "mean_error": 11.861048825175835,
-        "sem_error": 0.7111591523067422
+      "0.07": {
+        "mean_error": 3.805797996513893,
+        "sem_error": 0.09675005201547145,
+        "mean_diversity": 0.03038575813581918,
+        "sem_diversity": 0.00015133429396646137,
+        "mean_indiv_error": 3.836183754649718,
+        "sem_indiv_error": 0.09675061038644714,
+        "theory_error": 3.8074706317395774,
+        "theory_diversity": 0.03048716273535313,
+        "theory_indiv_error": 3.8379577944749306
       },
-      "0.8": {
-        "mean_error": 13.027621815054502,
-        "sem_error": 0.8695566104452569
+      "0.08": {
+        "mean_error": 4.345395928550672,
+        "sem_error": 0.10315202995291302,
+        "mean_diversity": 0.025406640627921525,
+        "sem_diversity": 8.67877301803674e-05,
+        "mean_indiv_error": 4.3708025691785934,
+        "sem_indiv_error": 0.1031528810253187,
+        "theory_error": 4.0442207954407925,
+        "theory_diversity": 0.02532707299599444,
+        "theory_indiv_error": 4.0695478684367865
       },
-      "0.9": {
-        "mean_error": 14.186202669280652,
-        "sem_error": 0.9203709741376589
+      "0.09": {
+        "mean_error": 4.255297270950931,
+        "sem_error": 0.10488892736986877,
+        "mean_diversity": 0.02459371645195315,
+        "sem_diversity": 5.726859113430535e-05,
+        "mean_indiv_error": 4.279890987402871,
+        "sem_indiv_error": 0.10489255743042983,
+        "theory_error": 4.257757330991446,
+        "theory_diversity": 0.024591381332733638,
+        "theory_indiv_error": 4.282348712324179
       },
-      "1.0": {
-        "mean_error": 19.781622569946677,
-        "sem_error": 1.2081817121588827
+      "0.10": {
+        "mean_error": 4.389434236696068,
+        "sem_error": 0.10968137752459464,
+        "mean_diversity": 0.0263959894973227,
+        "sem_diversity": 4.80799821756838e-05,
+        "mean_indiv_error": 4.415830226193407,
+        "sem_indiv_error": 0.10968120656085566,
+        "theory_error": 4.445282757757414,
+        "theory_diversity": 0.026363951273928602,
+        "theory_indiv_error": 4.471646709031343
+      },
+      "0.20": {
+        "mean_error": 5.591518910677026,
+        "sem_error": 0.1712299848788351,
+        "mean_diversity": 0.08311493861232463,
+        "sem_diversity": 0.00011885802805088982,
+        "mean_indiv_error": 5.674633849289338,
+        "sem_indiv_error": 0.17122910345492656,
+        "theory_error": 5.590296526300278,
+        "theory_diversity": 0.0831105351871702,
+        "theory_indiv_error": 5.673407061487449
+      },
+      "0.30": {
+        "mean_error": 6.221756407989645,
+        "sem_error": 0.23505581014386961,
+        "mean_diversity": 0.1720110357892113,
+        "sem_diversity": 0.00025133323718312656,
+        "mean_indiv_error": 6.393767443778852,
+        "sem_indiv_error": 0.2350652034910045,
+        "theory_error": 6.541279565707879,
+        "theory_diversity": 0.1721718052511776,
+        "theory_indiv_error": 6.713451370959056
+      },
+      "0.40": {
+        "mean_error": 7.5606231797456855,
+        "sem_error": 0.2881072643533949,
+        "mean_diversity": 0.28859100596953047,
+        "sem_diversity": 0.00040712711382125447,
+        "mean_indiv_error": 7.849214185715189,
+        "sem_indiv_error": 0.28811162251521005,
+        "theory_error": 7.600399189525818,
+        "theory_diversity": 0.2890541505799538,
+        "theory_indiv_error": 7.889453340105772
+      },
+      "0.50": {
+        "mean_error": 8.851090044150075,
+        "sem_error": 0.3760482494580419,
+        "mean_diversity": 0.43203837166309006,
+        "sem_diversity": 0.0006149813266365683,
+        "mean_indiv_error": 9.283128415813163,
+        "sem_indiv_error": 0.37602305472814884,
+        "theory_error": 8.800534123596046,
+        "theory_diversity": 0.4331298185269202,
+        "theory_indiv_error": 9.233663942122966
+      },
+      "0.60": {
+        "mean_error": 10.24927303902824,
+        "sem_error": 0.4059388669796444,
+        "mean_diversity": 0.6051920615288211,
+        "sem_diversity": 0.0008586321293704096,
+        "mean_indiv_error": 10.854465100557023,
+        "sem_indiv_error": 0.4059633165512907,
+        "theory_error": 10.172114889138193,
+        "theory_diversity": 0.6046811774207604,
+        "theory_indiv_error": 10.776796066558953
+      },
+      "0.70": {
+        "mean_error": 11.697746744980781,
+        "sem_error": 0.512324351818116,
+        "mean_diversity": 0.8057352948270339,
+        "sem_diversity": 0.0010839289527128444,
+        "mean_indiv_error": 12.503482039807778,
+        "sem_indiv_error": 0.5122852042474512,
+        "theory_error": 11.754708092321362,
+        "theory_diversity": 0.8047562330543516,
+        "theory_indiv_error": 12.559464325375714
+      },
+      "0.80": {
+        "mean_error": 12.524477329499613,
+        "sem_error": 0.5307495163684383,
+        "mean_diversity": 1.0378286303900734,
+        "sem_diversity": 0.001419449608367243,
+        "mean_indiv_error": 13.562305959889686,
+        "sem_indiv_error": 0.5308143943677244,
+        "theory_error": 13.60106687707472,
+        "theory_diversity": 1.0351542238313673,
+        "theory_indiv_error": 14.636221100906088
+      },
+      "0.90": {
+        "mean_error": 15.287046386841823,
+        "sem_error": 0.6586511278063603,
+        "mean_diversity": 1.297804308922074,
+        "sem_diversity": 0.0018498788126308104,
+        "mean_indiv_error": 16.58485069576391,
+        "sem_indiv_error": 0.6586127386998015,
+        "theory_error": 15.78312733557537,
+        "theory_diversity": 1.2984988220486628,
+        "theory_indiv_error": 17.081626157624033
+      },
+      "1.00": {
+        "mean_error": 17.99060033342173,
+        "sem_error": 0.8090591416914357,
+        "mean_diversity": 1.5955777445599952,
+        "sem_diversity": 0.0022518585008251524,
+        "mean_indiv_error": 19.58617807798173,
+        "sem_indiv_error": 0.8089897438075557,
+        "theory_error": 18.4016,
+        "theory_diversity": 1.5983999999999996,
+        "theory_indiv_error": 19.999999999999996
       }
     },
-    "0.1": {
-      "0.0": {
-        "mean_error": 21.900547439543377,
-        "sem_error": 1.4090659734087951
+    "0.10": {
+      "0.00": {
+        "mean_error": 24.477569055219355,
+        "sem_error": 1.1102956227482106,
+        "mean_diversity": 1.331400275964724,
+        "sem_diversity": 0.010120478128856754,
+        "mean_indiv_error": 25.8089693311841,
+        "sem_indiv_error": 1.1100566367001552,
+        "theory_error": 22.7056116708916,
+        "theory_diversity": 1.3268009830719085,
+        "theory_indiv_error": 24.032412653963508
       },
-      "0.1": {
-        "mean_error": 4.555477483044957,
-        "sem_error": 0.17747323784798394
+      "0.01": {
+        "mean_error": 11.559062325906204,
+        "sem_error": 0.5183926823280174,
+        "mean_diversity": 0.723155240087736,
+        "sem_diversity": 0.005529453399868091,
+        "mean_indiv_error": 12.282217565993964,
+        "sem_indiv_error": 0.5182608892573253,
+        "theory_error": 12.72732208136351,
+        "theory_diversity": 0.7262912585010788,
+        "theory_indiv_error": 13.453613339864589
       },
-      "0.2": {
-        "mean_error": 5.5602161424918535,
-        "sem_error": 0.2415061427096916
+      "0.02": {
+        "mean_error": 7.59044293889538,
+        "sem_error": 0.33326275717284476,
+        "mean_diversity": 0.3925427343478625,
+        "sem_diversity": 0.0029295138731407753,
+        "mean_indiv_error": 7.98298567324324,
+        "sem_indiv_error": 0.33338461462073504,
+        "theory_error": 7.684649711026357,
+        "theory_diversity": 0.396015780477319,
+        "theory_indiv_error": 8.080665491503677
       },
-      "0.3": {
-        "mean_error": 7.262067133455122,
-        "sem_error": 0.371904939198919
+      "0.03": {
+        "mean_error": 5.059658470544741,
+        "sem_error": 0.20249957077126496,
+        "mean_diversity": 0.21814792357550972,
+        "sem_diversity": 0.0016233407549112009,
+        "mean_indiv_error": 5.277806394120249,
+        "sem_indiv_error": 0.20249724338373354,
+        "theory_error": 5.27043075883175,
+        "theory_diversity": 0.2159800126132689,
+        "theory_indiv_error": 5.486410771445018
       },
-      "0.4": {
-        "mean_error": 8.05640050470744,
-        "sem_error": 0.413685339162177
+      "0.04": {
+        "mean_error": 4.003420950811786,
+        "sem_error": 0.14998792630249017,
+        "mean_diversity": 0.1193860216390739,
+        "sem_diversity": 0.0008941274942279201,
+        "mean_indiv_error": 4.122806972450832,
+        "sem_indiv_error": 0.14995536621804362,
+        "theory_error": 4.223760960787731,
+        "theory_diversity": 0.1190474135208754,
+        "theory_indiv_error": 4.342808374308606
       },
-      "0.5": {
-        "mean_error": 8.287795301364024,
-        "sem_error": 0.48155913498897734
+      "0.05": {
+        "mean_error": 3.6459701746866964,
+        "sem_error": 0.12236186334792512,
+        "mean_diversity": 0.06855034506904964,
+        "sem_diversity": 0.0004930483636113824,
+        "mean_indiv_error": 3.714520519755738,
+        "sem_indiv_error": 0.12235633512253836,
+        "theory_error": 3.8654720086671204,
+        "theory_diversity": 0.06787661528408531,
+        "theory_indiv_error": 3.933348623951206
       },
-      "0.6": {
-        "mean_error": 11.462474079750901,
-        "sem_error": 0.6345296191539269
+      "0.06": {
+        "mean_error": 3.7866524043911025,
+        "sem_error": 0.11407883673968246,
+        "mean_diversity": 0.04119216855858711,
+        "sem_diversity": 0.00025041351130587834,
+        "mean_indiv_error": 3.827844572949668,
+        "sem_indiv_error": 0.1140758387185494,
+        "theory_error": 3.8365301841649737,
+        "theory_diversity": 0.041822486884678566,
+        "theory_indiv_error": 3.8783526710496523
       },
-      "0.7": {
-        "mean_error": 11.193729881151416,
-        "sem_error": 0.6598327208454349
+      "0.07": {
+        "mean_error": 3.897079614518818,
+        "sem_error": 0.11319698495612157,
+        "mean_diversity": 0.02958963078215708,
+        "sem_diversity": 0.00014542435530550996,
+        "mean_indiv_error": 3.9266692453009764,
+        "sem_indiv_error": 0.11319618336826802,
+        "theory_error": 3.951910885813174,
+        "theory_diversity": 0.029539813317097277,
+        "theory_indiv_error": 3.9814506991302716
       },
-      "0.8": {
-        "mean_error": 13.724914887299851,
-        "sem_error": 0.8111294964354651
+      "0.08": {
+        "mean_error": 4.118070992996952,
+        "sem_error": 0.10562881802665941,
+        "mean_diversity": 0.024891203287039,
+        "sem_diversity": 8.438055004346461e-05,
+        "mean_indiv_error": 4.142962196283979,
+        "sem_indiv_error": 0.10562858526514513,
+        "theory_error": 4.11972670980827,
+        "theory_diversity": 0.024831847585947323,
+        "theory_indiv_error": 4.144558557394217
       },
-      "0.9": {
-        "mean_error": 16.585175525929785,
-        "sem_error": 0.9819340219682456
+      "0.09": {
+        "mean_error": 4.441654485229808,
+        "sem_error": 0.11103358658859894,
+        "mean_diversity": 0.02433950589910691,
+        "sem_diversity": 5.767870859776808e-05,
+        "mean_indiv_error": 4.465993991128915,
+        "sem_indiv_error": 0.1110361241274596,
+        "theory_error": 4.296949100265382,
+        "theory_diversity": 0.024334331799968602,
+        "theory_indiv_error": 4.321283432065351
       },
-      "1.0": {
-        "mean_error": 16.728496098798203,
-        "sem_error": 1.0572258611602698
+      "0.10": {
+        "mean_error": 4.546331624068349,
+        "sem_error": 0.11236388999150765,
+        "mean_diversity": 0.02628465906861618,
+        "sem_diversity": 4.954757983480752e-05,
+        "mean_indiv_error": 4.572616283136967,
+        "sem_indiv_error": 0.11236306317376765,
+        "theory_error": 4.46547859661532,
+        "theory_diversity": 0.026231491549899892,
+        "theory_indiv_error": 4.491710088165219
+      },
+      "0.20": {
+        "mean_error": 5.622189027899667,
+        "sem_error": 0.17963551034419203,
+        "mean_diversity": 0.08306243515364622,
+        "sem_diversity": 0.00011949463791066923,
+        "mean_indiv_error": 5.705251463053351,
+        "sem_indiv_error": 0.17964456234496562,
+        "theory_error": 5.5903137493696144,
+        "theory_diversity": 0.0831104222251374,
+        "theory_indiv_error": 5.6734241715947515
+      },
+      "0.30": {
+        "mean_error": 6.349126305665879,
+        "sem_error": 0.2125844020288804,
+        "mean_diversity": 0.1724416561615544,
+        "sem_diversity": 0.00025418830790157796,
+        "mean_indiv_error": 6.521567961827428,
+        "sem_indiv_error": 0.21258560975596552,
+        "theory_error": 6.541279571417322,
+        "theory_diversity": 0.1721718052137307,
+        "theory_indiv_error": 6.713451376631053
+      },
+      "0.40": {
+        "mean_error": 7.940833750861041,
+        "sem_error": 0.30018282905412513,
+        "mean_diversity": 0.28944844917283635,
+        "sem_diversity": 0.00040582334625828423,
+        "mean_indiv_error": 8.230282200033894,
+        "sem_indiv_error": 0.30018527079655005,
+        "theory_error": 7.600399189526367,
+        "theory_diversity": 0.2890541505799502,
+        "theory_indiv_error": 7.889453340106318
+      },
+      "0.50": {
+        "mean_error": 8.328997018250787,
+        "sem_error": 0.331256174125592,
+        "mean_diversity": 0.43222929961790124,
+        "sem_diversity": 0.000626488114164813,
+        "mean_indiv_error": 8.761226317868703,
+        "sem_indiv_error": 0.3312541553902059,
+        "theory_error": 8.800534123596046,
+        "theory_diversity": 0.4331298185269202,
+        "theory_indiv_error": 9.233663942122966
+      },
+      "0.60": {
+        "mean_error": 10.056615112078749,
+        "sem_error": 0.4393051791041936,
+        "mean_diversity": 0.6062490392080455,
+        "sem_diversity": 0.0008538414415724893,
+        "mean_indiv_error": 10.662864151286806,
+        "sem_indiv_error": 0.4392570408048257,
+        "theory_error": 10.172114889138193,
+        "theory_diversity": 0.6046811774207604,
+        "theory_indiv_error": 10.776796066558953
+      },
+      "0.70": {
+        "mean_error": 11.137947972803202,
+        "sem_error": 0.5097380616008791,
+        "mean_diversity": 0.8029993094241199,
+        "sem_diversity": 0.0011492122017611552,
+        "mean_indiv_error": 11.940947282227313,
+        "sem_indiv_error": 0.5096850024187932,
+        "theory_error": 11.754708092321362,
+        "theory_diversity": 0.8047562330543516,
+        "theory_indiv_error": 12.559464325375714
+      },
+      "0.80": {
+        "mean_error": 14.086769846703705,
+        "sem_error": 0.6152029933560997,
+        "mean_diversity": 1.0313457551314378,
+        "sem_diversity": 0.0014870108416722792,
+        "mean_indiv_error": 15.118115601835154,
+        "sem_indiv_error": 0.6152176495846925,
+        "theory_error": 13.60106687707472,
+        "theory_diversity": 1.0351542238313673,
+        "theory_indiv_error": 14.636221100906088
+      },
+      "0.90": {
+        "mean_error": 14.120293686789486,
+        "sem_error": 0.628823748114403,
+        "mean_diversity": 1.2972220164158026,
+        "sem_diversity": 0.0018257512089352272,
+        "mean_indiv_error": 15.417515703205318,
+        "sem_indiv_error": 0.6289870244601019,
+        "theory_error": 15.78312733557537,
+        "theory_diversity": 1.2984988220486628,
+        "theory_indiv_error": 17.081626157624033
+      },
+      "1.00": {
+        "mean_error": 17.86517486173647,
+        "sem_error": 0.8306930545634664,
+        "mean_diversity": 1.5978997060310778,
+        "sem_diversity": 0.002290106570640915,
+        "mean_indiv_error": 19.463074567767528,
+        "sem_indiv_error": 0.830576708744832,
+        "theory_error": 18.4016,
+        "theory_diversity": 1.5983999999999996,
+        "theory_indiv_error": 19.999999999999996
+      }
+    },
+    "0.20": {
+      "0.00": {
+        "mean_error": 44.96508354746786,
+        "sem_error": 2.003339620279203,
+        "mean_diversity": 1.1871314311154662,
+        "sem_diversity": 0.008938393261878353,
+        "mean_indiv_error": 46.152214978583345,
+        "sem_indiv_error": 2.0031281009543203,
+        "theory_error": 45.18276592968142,
+        "theory_diversity": 1.1793786516194744,
+        "theory_indiv_error": 46.362144581300896
+      },
+      "0.01": {
+        "mean_error": 25.891282999800282,
+        "sem_error": 1.2119719000042894,
+        "mean_diversity": 0.648952971111413,
+        "sem_diversity": 0.004810051709358877,
+        "mean_indiv_error": 26.54023597091173,
+        "sem_indiv_error": 1.2118805684243346,
+        "theory_error": 25.025846336102152,
+        "theory_diversity": 0.6456281506101468,
+        "theory_indiv_error": 25.6714744867123
+      },
+      "0.02": {
+        "mean_error": 14.433968077437607,
+        "sem_error": 0.6815598210429977,
+        "mean_diversity": 0.3508888471746776,
+        "sem_diversity": 0.002603587385987154,
+        "mean_indiv_error": 14.784856924612278,
+        "sem_indiv_error": 0.6814420921783947,
+        "theory_error": 14.372797599504848,
+        "theory_diversity": 0.35214980245064775,
+        "theory_indiv_error": 14.724947401955495
+      },
+      "0.03": {
+        "mean_error": 8.843068317204267,
+        "sem_error": 0.3900247956382968,
+        "mean_diversity": 0.1909736917169448,
+        "sem_diversity": 0.0014558803788835453,
+        "mean_indiv_error": 9.034042008921226,
+        "sem_indiv_error": 0.39009726584995924,
+        "theory_error": 8.884907064271886,
+        "theory_diversity": 0.19227351855300814,
+        "theory_indiv_error": 9.077180582824894
+      },
+      "0.04": {
+        "mean_error": 6.0694486470494775,
+        "sem_error": 0.2533778471915747,
+        "mean_diversity": 0.10595680269766138,
+        "sem_diversity": 0.0007870392092150665,
+        "mean_indiv_error": 6.175405449747146,
+        "sem_indiv_error": 0.25335564621771295,
+        "theory_error": 6.164715254072957,
+        "theory_diversity": 0.10631715399316748,
+        "theory_indiv_error": 6.271032408066124
+      },
+      "0.05": {
+        "mean_error": 5.169670699715731,
+        "sem_error": 0.20202926084778114,
+        "mean_diversity": 0.060879892160646196,
+        "sem_diversity": 0.00043207963760986257,
+        "mean_indiv_error": 5.230550591876361,
+        "sem_indiv_error": 0.20202552401115403,
+        "theory_error": 4.900989987168279,
+        "theory_diversity": 0.06108489810788386,
+        "theory_indiv_error": 4.962074885276163
+      },
+      "0.06": {
+        "mean_error": 4.448470251860782,
+        "sem_error": 0.14865568215648162,
+        "mean_diversity": 0.03813684592887105,
+        "sem_diversity": 0.00022531001947152202,
+        "mean_indiv_error": 4.48660709778965,
+        "sem_indiv_error": 0.14864205864573707,
+        "theory_error": 4.385328212102934,
+        "theory_diversity": 0.03822305059289471,
+        "theory_indiv_error": 4.423551262695828
+      },
+      "0.07": {
+        "mean_error": 4.400300577266924,
+        "sem_error": 0.1333289607504053,
+        "mean_diversity": 0.027843812470318557,
+        "sem_diversity": 0.00012826200152302379,
+        "mean_indiv_error": 4.428144389737232,
+        "sem_indiv_error": 0.13332104866369232,
+        "theory_error": 4.240791393960368,
+        "theory_diversity": 0.02764511448058558,
+        "theory_indiv_error": 4.268436508440954
+      },
+      "0.08": {
+        "mean_error": 4.3887111018623,
+        "sem_error": 0.11617502283295214,
+        "mean_diversity": 0.023791495779536587,
+        "sem_diversity": 7.741201405585262e-05,
+        "mean_indiv_error": 4.412502597641847,
+        "sem_indiv_error": 0.11617324906343206,
+        "theory_error": 4.270738538543226,
+        "theory_diversity": 0.023841396765853097,
+        "theory_indiv_error": 4.294579935309079
+      },
+      "0.09": {
+        "mean_error": 4.509790721073299,
+        "sem_error": 0.12086935039579383,
+        "mean_diversity": 0.023831265757891906,
+        "sem_diversity": 5.452048067600709e-05,
+        "mean_indiv_error": 4.533621986831172,
+        "sem_indiv_error": 0.12086995731211751,
+        "theory_error": 4.375332638813256,
+        "theory_diversity": 0.023820232734438524,
+        "theory_indiv_error": 4.399152871547694
+      },
+      "0.10": {
+        "mean_error": 4.461207648975862,
+        "sem_error": 0.12009225110038035,
+        "mean_diversity": 0.02601689543356432,
+        "sem_diversity": 4.7428055261785274e-05,
+        "mean_indiv_error": 4.487224544409426,
+        "sem_indiv_error": 0.12008980431681686,
+        "theory_error": 4.50587027433113,
+        "theory_diversity": 0.02596657210184247,
+        "theory_indiv_error": 4.531836846432973
+      },
+      "0.20": {
+        "mean_error": 5.508677062823714,
+        "sem_error": 0.18530846189738182,
+        "mean_diversity": 0.08288908015505324,
+        "sem_diversity": 0.0001229981414913028,
+        "mean_indiv_error": 5.591566142978779,
+        "sem_indiv_error": 0.18530922307944972,
+        "theory_error": 5.590348195508287,
+        "theory_diversity": 0.08311019630107183,
+        "theory_indiv_error": 5.673458391809359
+      },
+      "0.30": {
+        "mean_error": 6.257134195644745,
+        "sem_error": 0.22483006623744678,
+        "mean_diversity": 0.1719803757737158,
+        "sem_diversity": 0.00024638565241396227,
+        "mean_indiv_error": 6.429114571418423,
+        "sem_indiv_error": 0.22483667972887342,
+        "theory_error": 6.541279582836207,
+        "theory_diversity": 0.17217180513883695,
+        "theory_indiv_error": 6.713451387975044
+      },
+      "0.40": {
+        "mean_error": 8.17493289983825,
+        "sem_error": 0.32262381508085597,
+        "mean_diversity": 0.28965180135807045,
+        "sem_diversity": 0.0004037658783190517,
+        "mean_indiv_error": 8.464584701196323,
+        "sem_indiv_error": 0.32262169742367586,
+        "theory_error": 7.600399189527466,
+        "theory_diversity": 0.289054150579943,
+        "theory_indiv_error": 7.889453340107409
+      },
+      "0.50": {
+        "mean_error": 9.126487904926911,
+        "sem_error": 0.37779144558636535,
+        "mean_diversity": 0.43433574505424294,
+        "sem_diversity": 0.0006197119397900066,
+        "mean_indiv_error": 9.5608236499812,
+        "sem_indiv_error": 0.3778151980335812,
+        "theory_error": 8.800534123596046,
+        "theory_diversity": 0.4331298185269202,
+        "theory_indiv_error": 9.233663942122966
+      },
+      "0.60": {
+        "mean_error": 10.445291576263516,
+        "sem_error": 0.41508845220625556,
+        "mean_diversity": 0.6050992160115531,
+        "sem_diversity": 0.000882315501453341,
+        "mean_indiv_error": 11.050390792275058,
+        "sem_indiv_error": 0.41506917140796196,
+        "theory_error": 10.172114889138193,
+        "theory_diversity": 0.6046811774207604,
+        "theory_indiv_error": 10.776796066558953
+      },
+      "0.70": {
+        "mean_error": 12.655132357734251,
+        "sem_error": 0.5406871463915679,
+        "mean_diversity": 0.8045821702950666,
+        "sem_diversity": 0.0011637779073259723,
+        "mean_indiv_error": 13.45971452802934,
+        "sem_indiv_error": 0.540684137603055,
+        "theory_error": 11.754708092321362,
+        "theory_diversity": 0.8047562330543516,
+        "theory_indiv_error": 12.559464325375714
+      },
+      "0.80": {
+        "mean_error": 14.123755239464234,
+        "sem_error": 0.5854779623274299,
+        "mean_diversity": 1.0354777420711803,
+        "sem_diversity": 0.0015220574657808796,
+        "mean_indiv_error": 15.15923298153545,
+        "sem_indiv_error": 0.5854426962389423,
+        "theory_error": 13.60106687707472,
+        "theory_diversity": 1.0351542238313673,
+        "theory_indiv_error": 14.636221100906088
+      },
+      "0.90": {
+        "mean_error": 15.297219814820897,
+        "sem_error": 0.6594065166745452,
+        "mean_diversity": 1.3014375563376366,
+        "sem_diversity": 0.0018354047329150749,
+        "mean_indiv_error": 16.59865737115854,
+        "sem_indiv_error": 0.6592742911900931,
+        "theory_error": 15.78312733557537,
+        "theory_diversity": 1.2984988220486628,
+        "theory_indiv_error": 17.081626157624033
+      },
+      "1.00": {
+        "mean_error": 18.951188200906625,
+        "sem_error": 0.7746205841901737,
+        "mean_diversity": 1.6002054461625081,
+        "sem_diversity": 0.002266738967511229,
+        "mean_indiv_error": 20.551393647069148,
+        "sem_indiv_error": 0.774590447487444,
+        "theory_error": 18.4016,
+        "theory_diversity": 1.5983999999999996,
+        "theory_indiv_error": 19.999999999999996
+      }
+    },
+    "0.35": {
+      "0.00": {
+        "mean_error": 74.10802415790153,
+        "sem_error": 3.2398502922640766,
+        "mean_diversity": 0.9452924375720356,
+        "sem_diversity": 0.00726932234060645,
+        "mean_indiv_error": 75.05331659547355,
+        "sem_indiv_error": 3.239755524192956,
+        "theory_error": 78.89849731786616,
+        "theory_diversity": 0.9582451544408228,
+        "theory_indiv_error": 79.85674247230698
+      },
+      "0.01": {
+        "mean_error": 43.281532702625064,
+        "sem_error": 2.0251267882164043,
+        "mean_diversity": 0.5252269541336527,
+        "sem_diversity": 0.00404157017034385,
+        "mean_indiv_error": 43.80675965675873,
+        "sem_indiv_error": 2.025098647305091,
+        "theory_error": 43.47363271821011,
+        "theory_diversity": 0.524633488773749,
+        "theory_indiv_error": 43.998266206983864
+      },
+      "0.02": {
+        "mean_error": 24.481307301092084,
+        "sem_error": 1.0588852206330117,
+        "mean_diversity": 0.2835240844723303,
+        "sem_diversity": 0.0021810960119163264,
+        "mean_indiv_error": 24.76483138556441,
+        "sem_indiv_error": 1.0589731079705247,
+        "theory_error": 24.405019432222584,
+        "theory_diversity": 0.28635083541064094,
+        "theory_indiv_error": 24.691370267633225
+      },
+      "0.03": {
+        "mean_error": 15.742283137795082,
+        "sem_error": 0.701311772766538,
+        "mean_diversity": 0.15345402875951222,
+        "sem_diversity": 0.0011114312616051587,
+        "mean_indiv_error": 15.895737166554595,
+        "sem_indiv_error": 0.7013267208003189,
+        "theory_error": 14.306621522432089,
+        "theory_diversity": 0.15671377746261697,
+        "theory_indiv_error": 14.463335299894705
+      },
+      "0.04": {
+        "mean_error": 8.413948348688566,
+        "sem_error": 0.39716857188848803,
+        "mean_diversity": 0.08653155513001692,
+        "sem_diversity": 0.0006334522271864566,
+        "mean_indiv_error": 8.500479903818606,
+        "sem_indiv_error": 0.39718063155506167,
+        "theory_error": 9.076146694000796,
+        "theory_diversity": 0.08722176470160559,
+        "theory_indiv_error": 9.1633684587024
+      },
+      "0.05": {
+        "mean_error": 6.424886817294352,
+        "sem_error": 0.2599977288661898,
+        "mean_diversity": 0.050743781836599715,
+        "sem_diversity": 0.00032996788605468,
+        "mean_indiv_error": 6.475630599130971,
+        "sem_indiv_error": 0.2599908102653609,
+        "theory_error": 6.454266954920016,
+        "theory_diversity": 0.050897322343581686,
+        "theory_indiv_error": 6.505164277263598
+      },
+      "0.06": {
+        "mean_error": 4.7944830691997335,
+        "sem_error": 0.18802016954622855,
+        "mean_diversity": 0.032627892891783784,
+        "sem_diversity": 0.00018424449522697504,
+        "mean_indiv_error": 4.8271109620915045,
+        "sem_indiv_error": 0.1880286351525732,
+        "theory_error": 5.208525254009873,
+        "theory_diversity": 0.03282389615521892,
+        "theory_indiv_error": 5.241349150165092
+      },
+      "0.07": {
+        "mean_error": 4.5891058591741425,
+        "sem_error": 0.1499178668797845,
+        "mean_diversity": 0.02475450491608004,
+        "sem_diversity": 0.00010328667938139499,
+        "mean_indiv_error": 4.613860364090231,
+        "sem_indiv_error": 0.14992009004470383,
+        "theory_error": 4.674112156181159,
+        "theory_diversity": 0.024803066225818016,
+        "theory_indiv_error": 4.698915222406977
+      },
+      "0.08": {
+        "mean_error": 4.83580708472697,
+        "sem_error": 0.13542632510123997,
+        "mean_diversity": 0.022295650383911812,
+        "sem_diversity": 6.400418478123601e-05,
+        "mean_indiv_error": 4.858102735110897,
+        "sem_indiv_error": 0.13542211037576143,
+        "theory_error": 4.497256281645659,
+        "theory_diversity": 0.022355720535711755,
+        "theory_indiv_error": 4.519612002181371
+      },
+      "0.09": {
+        "mean_error": 4.361934937455513,
+        "sem_error": 0.11648654955018765,
+        "mean_diversity": 0.023014679599698187,
+        "sem_diversity": 4.839204004110805e-05,
+        "mean_indiv_error": 4.384949617055212,
+        "sem_indiv_error": 0.1164888263027434,
+        "theory_error": 4.492907946635066,
+        "theory_diversity": 0.023049084136143407,
+        "theory_indiv_error": 4.51595703077121
+      },
+      "0.10": {
+        "mean_error": 4.468758057180714,
+        "sem_error": 0.12068014866978377,
+        "mean_diversity": 0.025564542731627258,
+        "sem_diversity": 4.42886459744308e-05,
+        "mean_indiv_error": 4.494322599912355,
+        "sem_indiv_error": 0.12068196272565626,
+        "theory_error": 4.566457790904847,
+        "theory_diversity": 0.025569192929756332,
+        "theory_indiv_error": 4.592026983834604
+      },
+      "0.20": {
+        "mean_error": 5.7300811236748155,
+        "sem_error": 0.17915518169699837,
+        "mean_diversity": 0.08323266922456314,
+        "sem_diversity": 0.00012241417957106296,
+        "mean_indiv_error": 5.813313792899366,
+        "sem_indiv_error": 0.17915613766901847,
+        "theory_error": 5.5903998647162965,
+        "theory_diversity": 0.08310985741497347,
+        "theory_indiv_error": 5.67350972213127
+      },
+      "0.30": {
+        "mean_error": 6.720352484383563,
+        "sem_error": 0.25447319953929964,
+        "mean_diversity": 0.1724521621695991,
+        "sem_diversity": 0.000244625990702917,
+        "mean_indiv_error": 6.8928046465531825,
+        "sem_indiv_error": 0.2544717112148895,
+        "theory_error": 6.541279599964536,
+        "theory_diversity": 0.1721718050264963,
+        "theory_indiv_error": 6.713451404991033
+      },
+      "0.40": {
+        "mean_error": 7.687581248447701,
+        "sem_error": 0.2763992862200761,
+        "mean_diversity": 0.28966017110892517,
+        "sem_diversity": 0.0004140461976704011,
+        "mean_indiv_error": 7.977241419556634,
+        "sem_indiv_error": 0.27639649685165196,
+        "theory_error": 7.600399189529114,
+        "theory_diversity": 0.2890541505799322,
+        "theory_indiv_error": 7.889453340109046
+      },
+      "0.50": {
+        "mean_error": 8.623510701823664,
+        "sem_error": 0.33517169576472966,
+        "mean_diversity": 0.43262680071942544,
+        "sem_diversity": 0.0006260898523283193,
+        "mean_indiv_error": 9.0561375025431,
+        "sem_indiv_error": 0.33515058395806296,
+        "theory_error": 8.800534123596046,
+        "theory_diversity": 0.4331298185269202,
+        "theory_indiv_error": 9.233663942122966
+      },
+      "0.60": {
+        "mean_error": 10.08504384593624,
+        "sem_error": 0.39880018781512183,
+        "mean_diversity": 0.6045546137050517,
+        "sem_diversity": 0.0008591389413631109,
+        "mean_indiv_error": 10.689598459641289,
+        "sem_indiv_error": 0.3987835580056713,
+        "theory_error": 10.172114889138193,
+        "theory_diversity": 0.6046811774207604,
+        "theory_indiv_error": 10.776796066558953
+      },
+      "0.70": {
+        "mean_error": 11.950402148722208,
+        "sem_error": 0.5025974660011118,
+        "mean_diversity": 0.806210674310892,
+        "sem_diversity": 0.0010980944455221814,
+        "mean_indiv_error": 12.756612823033064,
+        "sem_indiv_error": 0.5025908296967976,
+        "theory_error": 11.754708092321362,
+        "theory_diversity": 0.8047562330543516,
+        "theory_indiv_error": 12.559464325375714
+      },
+      "0.80": {
+        "mean_error": 13.531309083406514,
+        "sem_error": 0.5677122845346303,
+        "mean_diversity": 1.0347316519658398,
+        "sem_diversity": 0.001534323311220779,
+        "mean_indiv_error": 14.566040735372342,
+        "sem_indiv_error": 0.5676804972588004,
+        "theory_error": 13.60106687707472,
+        "theory_diversity": 1.0351542238313673,
+        "theory_indiv_error": 14.636221100906088
+      },
+      "0.90": {
+        "mean_error": 15.235313955699832,
+        "sem_error": 0.619939080591682,
+        "mean_diversity": 1.2986618199832034,
+        "sem_diversity": 0.0018520753881768662,
+        "mean_indiv_error": 16.533975775683036,
+        "sem_indiv_error": 0.6198659144059929,
+        "theory_error": 15.78312733557537,
+        "theory_diversity": 1.2984988220486628,
+        "theory_indiv_error": 17.081626157624033
+      },
+      "1.00": {
+        "mean_error": 18.53747119281915,
+        "sem_error": 0.7867149711409975,
+        "mean_diversity": 1.5954696029508741,
+        "sem_diversity": 0.002219129838686617,
+        "mean_indiv_error": 20.132940795770057,
+        "sem_indiv_error": 0.7866795085194211,
+        "theory_error": 18.4016,
+        "theory_diversity": 1.5983999999999996,
+        "theory_indiv_error": 19.999999999999996
+      }
+    },
+    "0.50": {
+      "0.00": {
+        "mean_error": 111.01911051471617,
+        "sem_error": 4.835764033524463,
+        "mean_diversity": 0.7254604116217973,
+        "sem_diversity": 0.0052396694863894415,
+        "mean_indiv_error": 111.74457092633797,
+        "sem_indiv_error": 4.835509238835755,
+        "theory_error": 112.6142287060509,
+        "theory_diversity": 0.7371116572621714,
+        "theory_indiv_error": 113.35134036331307
+      },
+      "0.01": {
+        "mean_error": 56.94784100815504,
+        "sem_error": 2.587895818594085,
+        "mean_diversity": 0.40231162377088947,
+        "sem_diversity": 0.003030577686891985,
+        "mean_indiv_error": 57.35015263192596,
+        "sem_indiv_error": 2.5877791713211153,
+        "theory_error": 61.92141910031807,
+        "theory_diversity": 0.40363882693735126,
+        "theory_indiv_error": 62.32505792725542
+      },
+      "0.02": {
+        "mean_error": 34.83943009276596,
+        "sem_error": 1.647719082733198,
+        "mean_diversity": 0.22106202172635292,
+        "sem_diversity": 0.0016762494517193237,
+        "mean_indiv_error": 35.06049211449231,
+        "sem_indiv_error": 1.6477039678376986,
+        "theory_error": 34.43724126494032,
+        "theory_diversity": 0.22055186837063398,
+        "theory_indiv_error": 34.65779313331095
+      },
+      "0.03": {
+        "mean_error": 19.78271740531078,
+        "sem_error": 0.9255061950613662,
+        "mean_diversity": 0.12121973692509345,
+        "sem_diversity": 0.0009045429952535113,
+        "mean_indiv_error": 19.903937142235918,
+        "sem_indiv_error": 0.9255406759312512,
+        "theory_error": 19.72833598059229,
+        "theory_diversity": 0.12115403637222587,
+        "theory_indiv_error": 19.849490016964516
+      },
+      "0.04": {
+        "mean_error": 11.669073018240702,
+        "sem_error": 0.501591865906896,
+        "mean_diversity": 0.06836959707103882,
+        "sem_diversity": 0.00047027078475134817,
+        "mean_indiv_error": 11.737442615311753,
+        "sem_indiv_error": 0.5015627186167807,
+        "theory_error": 11.987578133928636,
+        "theory_diversity": 0.06812637541004368,
+        "theory_indiv_error": 12.05570450933868
+      },
+      "0.05": {
+        "mean_error": 7.723852902267168,
+        "sem_error": 0.32017093940650615,
+        "mean_diversity": 0.04034024022997263,
+        "sem_diversity": 0.00026734731155015956,
+        "mean_indiv_error": 7.7641931424971355,
+        "sem_indiv_error": 0.3201723215517821,
+        "theory_error": 8.007543922671752,
+        "theory_diversity": 0.040709746579279504,
+        "theory_indiv_error": 8.048253669251032
+      },
+      "0.06": {
+        "mean_error": 6.020283882437487,
+        "sem_error": 0.2349098531142003,
+        "mean_diversity": 0.027572892481766326,
+        "sem_diversity": 0.00014378113044403795,
+        "mean_indiv_error": 6.047856774919272,
+        "sem_indiv_error": 0.23490527800512748,
+        "theory_error": 6.031722295916813,
+        "theory_diversity": 0.027424741717543125,
+        "theory_indiv_error": 6.059147037634356
+      },
+      "0.07": {
+        "mean_error": 5.229044452085964,
+        "sem_error": 0.18705210596086563,
+        "mean_diversity": 0.022054165616729127,
+        "sem_diversity": 8.726537426605416e-05,
+        "mean_indiv_error": 5.251098617702695,
+        "sem_indiv_error": 0.18705250859583636,
+        "theory_error": 5.1074329184019485,
+        "theory_diversity": 0.021961017971050458,
+        "theory_indiv_error": 5.129393936372999
+      },
+      "0.08": {
+        "mean_error": 4.588548370624634,
+        "sem_error": 0.13523419237436785,
+        "mean_diversity": 0.02086917881445985,
+        "sem_diversity": 5.595084150266704e-05,
+        "mean_indiv_error": 4.609417549439112,
+        "sem_indiv_error": 0.13523695548400333,
+        "theory_error": 4.723774024748092,
+        "theory_diversity": 0.020870044305570414,
+        "theory_indiv_error": 4.744644069053662
+      },
+      "0.09": {
+        "mean_error": 4.674837011797941,
+        "sem_error": 0.131758759958877,
+        "mean_diversity": 0.02224155625583978,
+        "sem_diversity": 4.519333943249479e-05,
+        "mean_indiv_error": 4.69707856805379,
+        "sem_indiv_error": 0.131758875204566,
+        "theory_error": 4.610483254456876,
+        "theory_diversity": 0.02227793553784829,
+        "theory_indiv_error": 4.632761189994724
+      },
+      "0.10": {
+        "mean_error": 4.765006582029782,
+        "sem_error": 0.12423102570654117,
+        "mean_diversity": 0.025150160793295222,
+        "sem_diversity": 4.3735753371627513e-05,
+        "mean_indiv_error": 4.790156742823086,
+        "sem_indiv_error": 0.12423143024641665,
+        "theory_error": 4.627045307478563,
+        "theory_diversity": 0.025171813757670195,
+        "theory_indiv_error": 4.652217121236234
+      },
+      "0.20": {
+        "mean_error": 5.720389699160612,
+        "sem_error": 0.17426017367999444,
+        "mean_diversity": 0.08344500075804165,
+        "sem_diversity": 0.0001265362609661186,
+        "mean_indiv_error": 5.803834699918648,
+        "sem_indiv_error": 0.17426358819238946,
+        "theory_error": 5.590451533924306,
+        "theory_diversity": 0.0831095185288751,
+        "theory_indiv_error": 5.673561052453182
+      },
+      "0.30": {
+        "mean_error": 6.880676671220531,
+        "sem_error": 0.24402460125633849,
+        "mean_diversity": 0.17234215806245523,
+        "sem_diversity": 0.00025338401368027187,
+        "mean_indiv_error": 7.053018829282985,
+        "sem_indiv_error": 0.2440307532388288,
+        "theory_error": 6.541279617092865,
+        "theory_diversity": 0.17217180491415565,
+        "theory_indiv_error": 6.7134514220070205
+      },
+      "0.40": {
+        "mean_error": 6.883328820006708,
+        "sem_error": 0.27852171795371156,
+        "mean_diversity": 0.2892900095471592,
+        "sem_diversity": 0.0004146433466537442,
+        "mean_indiv_error": 7.172618829553874,
+        "sem_indiv_error": 0.27852948164260727,
+        "theory_error": 7.600399189530761,
+        "theory_diversity": 0.2890541505799214,
+        "theory_indiv_error": 7.889453340110682
+      },
+      "0.50": {
+        "mean_error": 8.733897457434697,
+        "sem_error": 0.33561268662487564,
+        "mean_diversity": 0.4329660871985038,
+        "sem_diversity": 0.0006247387858403918,
+        "mean_indiv_error": 9.166863544633184,
+        "sem_indiv_error": 0.3356366431591473,
+        "theory_error": 8.800534123596046,
+        "theory_diversity": 0.4331298185269202,
+        "theory_indiv_error": 9.233663942122966
+      },
+      "0.60": {
+        "mean_error": 10.238462754979247,
+        "sem_error": 0.4026704002611182,
+        "mean_diversity": 0.605460624884518,
+        "sem_diversity": 0.000842450263291846,
+        "mean_indiv_error": 10.843923379863755,
+        "sem_indiv_error": 0.40268838929295075,
+        "theory_error": 10.172114889138193,
+        "theory_diversity": 0.6046811774207604,
+        "theory_indiv_error": 10.776796066558953
+      },
+      "0.70": {
+        "mean_error": 12.300716254176251,
+        "sem_error": 0.5476464057018574,
+        "mean_diversity": 0.806314928519969,
+        "sem_diversity": 0.00113128881417499,
+        "mean_indiv_error": 13.107031182696224,
+        "sem_indiv_error": 0.5476760899570398,
+        "theory_error": 11.754708092321362,
+        "theory_diversity": 0.8047562330543516,
+        "theory_indiv_error": 12.559464325375714
+      },
+      "0.80": {
+        "mean_error": 13.808900158418375,
+        "sem_error": 0.584624030514836,
+        "mean_diversity": 1.0344077325764525,
+        "sem_diversity": 0.0015129337678482261,
+        "mean_indiv_error": 14.843307890994843,
+        "sem_indiv_error": 0.5846003187347842,
+        "theory_error": 13.60106687707472,
+        "theory_diversity": 1.0351542238313673,
+        "theory_indiv_error": 14.636221100906088
+      },
+      "0.90": {
+        "mean_error": 15.19375657112091,
+        "sem_error": 0.7010637941727603,
+        "mean_diversity": 1.300334307250313,
+        "sem_diversity": 0.0018164550851270628,
+        "mean_indiv_error": 16.49409087837123,
+        "sem_indiv_error": 0.7011000389587405,
+        "theory_error": 15.78312733557537,
+        "theory_diversity": 1.2984988220486628,
+        "theory_indiv_error": 17.081626157624033
+      },
+      "1.00": {
+        "mean_error": 18.99645980385058,
+        "sem_error": 0.8178980704401752,
+        "mean_diversity": 1.5973106425712436,
+        "sem_diversity": 0.0023035930690395398,
+        "mean_indiv_error": 20.593770446421825,
+        "sem_indiv_error": 0.8179996150729948,
+        "theory_error": 18.4016,
+        "theory_diversity": 1.5983999999999996,
+        "theory_indiv_error": 19.999999999999996
       }
     }
   },
   "exp3_static_vs_dynamic": {
     "dynamic": {
-      "0.0": {
-        "mean": 0.2377907526470808,
-        "sem": 0.017498938297013676
+      "0.00": {
+        "mean": 0.2381523326329507,
+        "sem": 0.010493467157025795,
+        "theory": 0.228457412101776
       },
-      "0.1": {
-        "mean": 3.997801727458767,
-        "sem": 0.13969011090608535
+      "0.01": {
+        "mean": 0.4259955965501821,
+        "sem": 0.015029965044975703,
+        "theory": 0.4287978266248713
       },
-      "0.2": {
-        "mean": 5.627348739250285,
-        "sem": 0.2695889228099559
+      "0.02": {
+        "mean": 0.9733068082278232,
+        "sem": 0.025436913956900363,
+        "theory": 0.9965018225478669
       },
-      "0.3": {
-        "mean": 7.050923847556745,
-        "sem": 0.3722114701167729
+      "0.03": {
+        "mean": 1.775003680253792,
+        "sem": 0.03886901194200974,
+        "theory": 1.6559544533916137
       },
-      "0.4": {
-        "mean": 6.844445934088367,
-        "sem": 0.365479847820333
+      "0.04": {
+        "mean": 2.2092636267652423,
+        "sem": 0.04776561765784912,
+        "theory": 2.282806667502504
       },
-      "0.5": {
-        "mean": 7.530669034044931,
-        "sem": 0.4432088313477645
+      "0.05": {
+        "mean": 2.738771962775032,
+        "sem": 0.058656575039171696,
+        "theory": 2.829954030165962
       },
-      "0.6": {
-        "mean": 10.608397336658399,
-        "sem": 0.6179167071023902
+      "0.06": {
+        "mean": 3.2626030523201606,
+        "sem": 0.07284141427220088,
+        "theory": 3.2877321562270136
       },
-      "0.7": {
-        "mean": 11.68817079913676,
-        "sem": 0.6813100016118623
+      "0.07": {
+        "mean": 3.710880178138208,
+        "sem": 0.08426066894455617,
+        "theory": 3.6630303776659807
       },
-      "0.8": {
-        "mean": 12.548434740436864,
-        "sem": 0.748515466547441
+      "0.08": {
+        "mean": 3.8364098892886305,
+        "sem": 0.08608309849760441,
+        "theory": 3.968714881073315
       },
-      "0.9": {
-        "mean": 16.382757225726706,
-        "sem": 1.1630932238525524
+      "0.09": {
+        "mean": 4.2635337114135785,
+        "sem": 0.10429153450469317,
+        "theory": 4.218565561717509
       },
-      "1.0": {
-        "mean": 18.25222963984361,
-        "sem": 1.082725817746604
+      "0.10": {
+        "mean": 4.477586451190164,
+        "sem": 0.11559449748629694,
+        "theory": 4.425086918899509
+      },
+      "0.20": {
+        "mean": 5.351092744570415,
+        "sem": 0.16327934798261548,
+        "theory": 5.5902793032309415
+      },
+      "0.30": {
+        "mean": 6.56462875404585,
+        "sem": 0.22673072968947774,
+        "theory": 6.541279559998436
+      },
+      "0.40": {
+        "mean": 7.298348610620718,
+        "sem": 0.28750142799791517,
+        "theory": 7.600399189525269
+      },
+      "0.50": {
+        "mean": 9.238818660494573,
+        "sem": 0.3543065905798696,
+        "theory": 8.800534123596046
+      },
+      "0.60": {
+        "mean": 10.156601235866994,
+        "sem": 0.41788806082107266,
+        "theory": 10.172114889138193
+      },
+      "0.70": {
+        "mean": 10.615192315244379,
+        "sem": 0.43150917513139064,
+        "theory": 11.754708092321362
+      },
+      "0.80": {
+        "mean": 14.22593030855223,
+        "sem": 0.582010968001726,
+        "theory": 13.60106687707472
+      },
+      "0.90": {
+        "mean": 16.01641706241313,
+        "sem": 0.6477830487598575,
+        "theory": 15.78312733557537
+      },
+      "1.00": {
+        "mean": 18.54643607665928,
+        "sem": 0.8113384153945645,
+        "theory": 18.4016
       }
     },
     "static": {
-      "0.0": {
-        "mean": 0.2377907526470808,
-        "sem": 0.017498938297013676
+      "0.00": {
+        "mean": 0.2381523326329507,
+        "sem": 0.010493467157025795,
+        "theory": 0.228457412101776
       },
-      "0.1": {
-        "mean": 15.349719693992323,
-        "sem": 0.9528015517417004
+      "0.01": {
+        "mean": 1.3623575616040877,
+        "sem": 0.05836553659580271,
+        "theory": 1.3718202541474225
       },
-      "0.2": {
-        "mean": 16.9139857461633,
-        "sem": 1.005733982635741
+      "0.02": {
+        "mean": 3.7339348369531487,
+        "sem": 0.1615991443950206,
+        "theory": 3.8694677232368178
       },
-      "0.3": {
-        "mean": 17.922335670659084,
-        "sem": 0.985750747543087
+      "0.03": {
+        "mean": 6.276768289474296,
+        "sem": 0.27065638190023,
+        "theory": 6.639101065721773
       },
-      "0.4": {
-        "mean": 18.207946091178375,
-        "sem": 1.0695067826348685
+      "0.04": {
+        "mean": 9.301486340821578,
+        "sem": 0.37883304812497526,
+        "theory": 9.19545634230366
       },
-      "0.5": {
-        "mean": 18.219565390017664,
-        "sem": 1.1577430016236105
+      "0.05": {
+        "mean": 11.537684194367397,
+        "sem": 0.48825951517344,
+        "theory": 11.360500919982105
       },
-      "0.6": {
-        "mean": 19.97457532891995,
-        "sem": 1.2747297091823415
+      "0.06": {
+        "mean": 12.90991303809705,
+        "sem": 0.5238404349050052,
+        "theory": 13.105774330409023
       },
-      "0.7": {
-        "mean": 19.588135247217817,
-        "sem": 1.206493509380029
+      "0.07": {
+        "mean": 15.850208834717975,
+        "sem": 0.7060794557650866,
+        "theory": 14.46876473827219
       },
-      "0.8": {
-        "mean": 18.589035471070115,
-        "sem": 1.1100102778586804
+      "0.08": {
+        "mean": 16.006539660580646,
+        "sem": 0.7074729250564825,
+        "theory": 15.510160707559342
       },
-      "0.9": {
-        "mean": 18.190495201184422,
-        "sem": 1.093222800928054
+      "0.09": {
+        "mean": 17.071498964351683,
+        "sem": 0.7647388855888227,
+        "theory": 16.2932435887053
       },
-      "1.0": {
-        "mean": 17.23301440905577,
-        "sem": 1.0446031241036793
+      "0.10": {
+        "mean": 15.914980151277614,
+        "sem": 0.6730253015095927,
+        "theory": 16.874962376635317
+      },
+      "0.20": {
+        "mean": 17.37575565422488,
+        "sem": 0.7501724845781284,
+        "theory": 18.356079038939743
+      },
+      "0.30": {
+        "mean": 19.15622549362505,
+        "sem": 0.8200745834223103,
+        "theory": 18.400777647412244
+      },
+      "0.40": {
+        "mean": 18.817393582354672,
+        "sem": 0.82782801031984,
+        "theory": 18.401596540599208
+      },
+      "0.50": {
+        "mean": 18.489708050392373,
+        "sem": 0.8083415402634984,
+        "theory": 18.401602886582815
+      },
+      "0.60": {
+        "mean": 18.730328242571847,
+        "sem": 0.8073101020810828,
+        "theory": 18.401601695708553
+      },
+      "0.70": {
+        "mean": 17.131306596427855,
+        "sem": 0.7438333192289553,
+        "theory": 18.401600871306606
+      },
+      "0.80": {
+        "mean": 16.600283475517195,
+        "sem": 0.7619145559379823,
+        "theory": 18.401600355775756
+      },
+      "0.90": {
+        "mean": 19.209341658977014,
+        "sem": 0.8435880555159271,
+        "theory": 18.401600082116
+      },
+      "1.00": {
+        "mean": 18.381935684203587,
+        "sem": 0.7761895368777487,
+        "theory": 18.4016
       }
+    }
+  },
+  "opt_summary": {
+    "0.02": {
+      "mse_human": 4.72388826385974,
+      "dyn": {
+        "alpha_opt": 0.0235311603513092,
+        "w_cum_opt": 0.5105011579033868,
+        "err_opt": 2.3047096143633836,
+        "cut_pct": 51.21159761555667,
+        "r_overshoot_bench": 1.9705774717121143,
+        "r_overshoot_full": 7.9843464379710865
+      },
+      "stat": {
+        "alpha_opt": 0.00758765262874439,
+        "w_cum_opt": 0.20427176071095768,
+        "w_closed_stat": 0.2042860703164135,
+        "err_opt": 3.7589313129564115,
+        "cut_pct": 20.42717560205145,
+        "r_overshoot_bench": 4.137180380923295,
+        "r_overshoot_full": 4.89543395926729
+      }
+    },
+    "0.05": {
+      "mse_human": 11.467034541496687,
+      "dyn": {
+        "alpha_opt": 0.0405557794406296,
+        "w_cum_opt": 0.7112034946391923,
+        "err_opt": 3.2528496105267792,
+        "cut_pct": 71.63303556158806,
+        "r_overshoot_bench": 1.398652248507403,
+        "r_overshoot_full": 5.657070631377874
+      },
+      "stat": {
+        "alpha_opt": 0.016016053187893453,
+        "w_cum_opt": 0.38391533908943104,
+        "w_closed_stat": 0.3839361596332776,
+        "err_opt": 7.064664125351131,
+        "cut_pct": 38.39153357578493,
+        "r_overshoot_bench": 2.2076509498296,
+        "r_overshoot_full": 2.6047381267521184
+      }
+    },
+    "0.10": {
+      "mse_human": 22.7056116708916,
+      "dyn": {
+        "alpha_opt": 0.056069019327394054,
+        "w_cum_opt": 0.8229046296738782,
+        "err_opt": 3.823158767709972,
+        "cut_pct": 83.16205340281041,
+        "r_overshoot_bench": 1.1934981849439925,
+        "r_overshoot_full": 4.81319273356318
+      },
+      "stat": {
+        "alpha_opt": 0.02643580420956293,
+        "w_cum_opt": 0.5523508011999758,
+        "w_closed_stat": 0.5523725532339002,
+        "err_opt": 10.164149096375414,
+        "cut_pct": 55.235079135059074,
+        "r_overshoot_bench": 1.5418118093533912,
+        "r_overshoot_full": 1.8104417620715638
+      }
+    },
+    "0.20": {
+      "mse_human": 45.18276592968142,
+      "dyn": {
+        "alpha_opt": 0.07226881596699652,
+        "w_cum_opt": 0.8946426966096251,
+        "err_opt": 4.236988153919622,
+        "cut_pct": 90.62255692687405,
+        "r_overshoot_bench": 1.083219527569001,
+        "r_overshoot_full": 4.343085071639095
+      },
+      "stat": {
+        "alpha_opt": 0.040488500313426545,
+        "w_cum_opt": 0.7105953379973033,
+        "w_closed_stat": 0.7106134070929023,
+        "err_opt": 13.076104111353157,
+        "cut_pct": 71.05953156629747,
+        "r_overshoot_bench": 1.2099162149991776,
+        "r_overshoot_full": 1.4072693092144355
+      }
+    },
+    "0.35": {
+      "mse_human": 78.89849731786616,
+      "dyn": {
+        "alpha_opt": 0.08505332437735291,
+        "w_cum_opt": 0.930517808898171,
+        "err_opt": 4.480924667628786,
+        "cut_pct": 94.32064637482759,
+        "r_overshoot_bench": 1.0331731806236097,
+        "r_overshoot_full": 4.106652390953439
+      },
+      "stat": {
+        "alpha_opt": 0.053999382761415804,
+        "w_cum_opt": 0.8108777643968939,
+        "w_closed_stat": 0.8108912212704712,
+        "err_opt": 14.921462405365801,
+        "cut_pct": 81.08777364256984,
+        "r_overshoot_bench": 1.0753415371913275,
+        "r_overshoot_full": 1.2332303295810154
+      }
+    },
+    "0.50": {
+      "mse_human": 112.6142287060509,
+      "dyn": {
+        "alpha_opt": 0.0928826410473067,
+        "w_cum_opt": 0.9463086485551594,
+        "err_opt": 4.606022327505768,
+        "cut_pct": 95.90991086967479,
+        "r_overshoot_bench": 1.0137931915110834,
+        "r_overshoot_full": 3.995117411852571
+      },
+      "stat": {
+        "alpha_opt": 0.06333476447591146,
+        "w_cum_opt": 0.8595466673043719,
+        "w_closed_stat": 0.8595572390745205,
+        "err_opt": 15.817048299119675,
+        "cut_pct": 85.95466267374985,
+        "r_overshoot_bench": 1.0286588204841793,
+        "r_overshoot_full": 1.1634029088110056
+      }
+    }
+  },
+  "exp4_sensitivity": {
+    "noise_ratio": [
+      {
+        "sigma_ai_over_h": 0.15,
+        "sigma_ai": 2.25,
+        "mu_ai": 1.125,
+        "stat_alpha_opt": 0.035629271836538856,
+        "stat_w_cum_opt": 0.6632399316375962,
+        "stat_err_opt": 3.8616396026060573,
+        "stat_cut_pct": 66.32399083972732,
+        "stat_r_overshoot": 1.4286092731862736
+      },
+      {
+        "sigma_ai_over_h": 0.26666666666666666,
+        "sigma_ai": 4.0,
+        "mu_ai": 2.0,
+        "stat_alpha_opt": 0.016016053187893453,
+        "stat_w_cum_opt": 0.38391533908943104,
+        "stat_err_opt": 7.064664125351131,
+        "stat_cut_pct": 38.39153357578493,
+        "stat_r_overshoot": 2.2076509498296
+      },
+      {
+        "sigma_ai_over_h": 0.5,
+        "sigma_ai": 7.5,
+        "mu_ai": 3.75,
+        "stat_alpha_opt": 0.005424679133300914,
+        "stat_w_cum_opt": 0.15056459873581662,
+        "stat_err_opt": 9.740505112608407,
+        "stat_cut_pct": 15.056459650839527,
+        "stat_r_overshoot": 3.92221774868298
+      },
+      {
+        "sigma_ai_over_h": 0.8,
+        "sigma_ai": 12.0,
+        "mu_ai": 6.0,
+        "stat_alpha_opt": 0.002229093330381793,
+        "stat_w_cum_opt": 0.06475564698473249,
+        "stat_err_opt": 10.724479323386149,
+        "stat_cut_pct": 6.475564501209041,
+        "stat_r_overshoot": 4.9774633658490055
+      }
+    ],
+    "bias_ratio": [
+      {
+        "mu_over_sigma": 0.0,
+        "mu_ai": 0.0,
+        "stat_alpha_opt": 0.019333703050646522,
+        "stat_w_cum_opt": 0.4432791350821651,
+        "stat_err_opt": 6.383937478647709,
+        "stat_cut_pct": 44.327912717576304,
+        "stat_r_overshoot": 1.974234264958603
+      },
+      {
+        "mu_over_sigma": 0.25,
+        "mu_ai": 1.0,
+        "stat_alpha_opt": 0.018378604046799363,
+        "stat_w_cum_opt": 0.4267811305824455,
+        "stat_err_opt": 6.573120651439689,
+        "stat_cut_pct": 42.678112395554365,
+        "stat_r_overshoot": 2.034093743400631
+      },
+      {
+        "mu_over_sigma": 0.5,
+        "mu_ai": 2.0,
+        "stat_alpha_opt": 0.016016053187893453,
+        "stat_w_cum_opt": 0.38391533908943104,
+        "stat_err_opt": 7.064664125351131,
+        "stat_cut_pct": 38.39153357578493,
+        "stat_r_overshoot": 2.2076509498296
+      },
+      {
+        "mu_over_sigma": 1.0,
+        "mu_ai": 4.0,
+        "stat_alpha_opt": 0.010611349727968844,
+        "stat_w_cum_opt": 0.273881131867669,
+        "stat_err_opt": 8.32643014931255,
+        "stat_cut_pct": 27.388113123920377,
+        "stat_r_overshoot": 2.8199243504061204
+      }
+    ],
+    "horizon": [
+      {
+        "T": 10,
+        "stat_alpha_opt": 0.0472821851056372,
+        "stat_w_cum_opt": 0.38391184116360366,
+        "stat_err_opt": 7.064597268273298,
+        "stat_mc_mean": 6.749013999948511,
+        "stat_mc_sem": 0.39676780383131777
+      },
+      {
+        "T": 30,
+        "stat_alpha_opt": 0.016016053187893453,
+        "stat_w_cum_opt": 0.38391533908943104,
+        "stat_err_opt": 7.064664125351131,
+        "stat_mc_mean": 7.426236448730138,
+        "stat_mc_sem": 0.4234317719403252
+      },
+      {
+        "T": 60,
+        "stat_alpha_opt": 0.008040374862929633,
+        "stat_w_cum_opt": 0.3839162577842103,
+        "stat_err_opt": 7.06468193752693,
+        "stat_mc_mean": 7.624462075419441,
+        "stat_mc_sem": 0.46474203078212173
+      }
+    ],
+    "pop_size": [
+      {
+        "N": 200,
+        "base_theory": 1.1424808420248453,
+        "base_mc_mean": 1.1174194568417901,
+        "base_mc_sem": 0.06507464516729038,
+        "mono_theory": 18.407999999999998,
+        "mono_mc_mean": 18.096106616833694,
+        "mono_mc_sem": 1.082272704499929
+      },
+      {
+        "N": 500,
+        "base_theory": 0.4559815768944785,
+        "base_mc_mean": 0.46892439997921687,
+        "base_mc_sem": 0.029274053875988103,
+        "mono_theory": 18.4032,
+        "mono_mc_mean": 17.783972283113087,
+        "mono_mc_sem": 1.0394974043123386
+      },
+      {
+        "N": 1000,
+        "base_theory": 0.228457412101776,
+        "base_mc_mean": 0.22203083419284944,
+        "base_mc_sem": 0.013745465698315772,
+        "mono_theory": 18.4016,
+        "mono_mc_mean": 18.702376075683112,
+        "mono_mc_sem": 1.1164733910202103
+      },
+      {
+        "N": 2500,
+        "base_theory": 0.0914390952201533,
+        "base_mc_mean": 0.09163509960838329,
+        "base_mc_sem": 0.0057343969843656655,
+        "mono_theory": 18.40064,
+        "mono_mc_mean": 19.795860071724732,
+        "mono_mc_sem": 1.1734735467036275
+      }
+    ],
+    "fresh_graphs": [
+      {
+        "topology": "watts_strogatz",
+        "alpha": 0.0,
+        "K": 300,
+        "fresh_mean": 0.2544142585626885,
+        "fresh_sem": 0.01974048391771133,
+        "fixed_seed_mean": 0.22512758084842335
+      },
+      {
+        "topology": "watts_strogatz",
+        "alpha": 0.4,
+        "K": 300,
+        "fresh_mean": 7.58382815543927,
+        "fresh_sem": 0.568507777325432,
+        "fixed_seed_mean": 8.129994589891048
+      },
+      {
+        "topology": "watts_strogatz",
+        "alpha": 1.0,
+        "K": 300,
+        "fresh_mean": 18.16894729232843,
+        "fresh_sem": 1.46318397208107,
+        "fixed_seed_mean": 18.826504131906155
+      },
+      {
+        "topology": "erdos_renyi",
+        "alpha": 0.0,
+        "K": 300,
+        "fresh_mean": 0.2647542804503987,
+        "fresh_sem": 0.02206797249706647,
+        "fixed_seed_mean": 0.21948759758801312
+      },
+      {
+        "topology": "erdos_renyi",
+        "alpha": 0.4,
+        "K": 300,
+        "fresh_mean": 7.78580492173082,
+        "fresh_sem": 0.5765080919581613,
+        "fixed_seed_mean": 7.73681370058412
+      },
+      {
+        "topology": "erdos_renyi",
+        "alpha": 1.0,
+        "K": 300,
+        "fresh_mean": 16.87194865558223,
+        "fresh_sem": 1.320538636902087,
+        "fixed_seed_mean": 18.02158522957786
+      },
+      {
+        "topology": "barabasi_albert",
+        "alpha": 0.0,
+        "K": 300,
+        "fresh_mean": 0.5854248861351046,
+        "fresh_sem": 0.05582615911951551,
+        "fixed_seed_mean": 0.5886285802803481
+      },
+      {
+        "topology": "barabasi_albert",
+        "alpha": 0.4,
+        "K": 300,
+        "fresh_mean": 7.350047183890511,
+        "fresh_sem": 0.5094899202421487,
+        "fixed_seed_mean": 7.939264109658429
+      },
+      {
+        "topology": "barabasi_albert",
+        "alpha": 1.0,
+        "K": 300,
+        "fresh_mean": 15.711298947935463,
+        "fresh_sem": 1.240464282001776,
+        "fixed_seed_mean": 19.600581623727653
+      }
+    ],
+    "hhi_mc": [
+      {
+        "label": "Equal Duopoly (M=2)",
+        "hhi": 0.5,
+        "rho_eff": 0.7,
+        "theory_error": 15.204799999999999,
+        "mc_mean": 15.437601638479997,
+        "mc_sem": 0.6629051140281721
+      },
+      {
+        "label": "Equal Triopoly (M=3)",
+        "hhi": 0.3333333333333333,
+        "rho_eff": 0.6333333333333333,
+        "theory_error": 14.139199999999999,
+        "mc_mean": 14.206510074047346,
+        "mc_sem": 0.5980882816425912
+      },
+      {
+        "label": "Asymmetric Triopoly (60/25/15)",
+        "hhi": 0.445,
+        "rho_eff": 0.678,
+        "theory_error": 14.853152000000001,
+        "mc_mean": 14.640694617644833,
+        "mc_sem": 0.6518301129928706
+      },
+      {
+        "label": "Equal 5-Vendor (M=5)",
+        "hhi": 0.20000000000000004,
+        "rho_eff": 0.5800000000000001,
+        "theory_error": 13.28672,
+        "mc_mean": 12.98198751157066,
+        "mc_sem": 0.5650465079781286
+      }
+    ],
+    "ar1_persistence": [
+      {
+        "phi": 0.0,
+        "mc_mean": 4.3873466957401295,
+        "mc_sem": 0.16825530407596448,
+        "theory": 4.425087458390303
+      },
+      {
+        "phi": 0.5,
+        "mc_mean": 5.801236996438674,
+        "mc_sem": 0.29636643879577496,
+        "theory": 5.6620135167249614
+      },
+      {
+        "phi": 0.8,
+        "mc_mean": 7.940442262284016,
+        "mc_sem": 0.4852807953431875,
+        "theory": 8.301909849373388
+      },
+      {
+        "phi": 0.95,
+        "mc_mean": 12.555449834203774,
+        "mc_sem": 0.7144791920467211,
+        "theory": 13.07237850209197
+      },
+      {
+        "phi": 1.0,
+        "mc_mean": 16.845468476972425,
+        "mc_sem": 1.0028191685339203,
+        "theory": 16.874970674584535
+      }
+    ],
+    "heavy_tail_median": {
+      "gaussian_mean": 18.549869156259263,
+      "gaussian_mean_sem": 1.148403352704365,
+      "gaussian_median": 18.541638101217924,
+      "gaussian_median_sem": 1.1466302614120716,
+      "student_t4_mean": 32.770985086487286,
+      "student_t4_mean_sem": 14.5567016350237,
+      "student_t4_median": 32.75670898840049,
+      "student_t4_median_sem": 14.561523507354764
     }
   }
 }

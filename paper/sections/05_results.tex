@@ -1,0 +1,181 @@
+\section{Experimental Results}
+\label{sec:results}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig1_collective_error_phase_transition.png}
+\caption{Collective Squared Error vs.\ Algorithmic Reliance ($N = 1,000, T = 30, K = 1,000$ Trials per Cell, 99,000 Runs, $\rho_h = 0$). Markers show Monte Carlo means ($\pm$ SEM) on Watts-Strogatz (circles), Erd\H{o}s-R\'enyi (squares), and Barab\'asi-Albert (triangles) graphs; dashed curves overlay exact \eqref{eq:dynamic_error}. (a) Polyculture ($\rho_{\mathrm{AI}} = 0.00$), stabilizing at bias floor $\mu_{\mathrm{AI}}^2 = 4.00$. (b) Multi-Model ($\rho_{\mathrm{AI}} = 0.50$), reaching $12.239 \pm 0.297$. (c) Monopoly ($\rho_{\mathrm{AI}} = 0.90$), reaching $18.816 \pm 0.462$.}
+\label{fig:phase_transition}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Pooled Simulation Results ($N = 1,000, T = 30, K = 1,000$ Trials per Topology, $\rho_h = 0$). Six representative reliance rows from the 10-level sweep are shown alongside the $\rho_{\mathrm{AI}}$-independent $\alpha = 0.0$ control ($K=1,000$ per topology; $K=3,000$ pooled). Omnibus goodness-of-fit across all 30 non-zero cells yields $\chi^2 = 29.94$ ($\mathrm{df} = 30, p = 0.47$; displayed 18-cell subset $\chi^2 = 14.14, p = 0.72$).}
+\label{tab:macro_results}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Reliance} & \multicolumn{2}{c}{\textbf{Polyculture ($\rho_{\mathrm{AI}} = 0.00$)}} & \multicolumn{2}{c}{\textbf{Multi-Model ($\rho_{\mathrm{AI}} = 0.50$)}} & \multicolumn{2}{c}{\textbf{Monopoly ($\rho_{\mathrm{AI}} = 0.90$)}} & \multicolumn{3}{c}{\textbf{Analytical Theory ($T=30$)}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-10}
+$\alpha$ & \textbf{Coll.\ Error} & \textbf{Diversity} & \textbf{Coll.\ Error} & \textbf{Diversity} & \textbf{Coll.\ Error} & \textbf{Diversity} & {\boldmath $\rho_{\mathrm{AI}}=0.0$} & {\boldmath $\rho_{\mathrm{AI}}=0.5$} & {\boldmath $\rho_{\mathrm{AI}}=0.9$} \\
+\midrule
+$0.0$ (WS Small-World) & \multicolumn{6}{c}{Collective Error: $0.236 \pm 0.010$ \quad \vline \quad Diversity: $1.468 \pm 0.011$} & 0.228 & 0.228 & 0.228 \\
+$0.0$ (ER Random) & \multicolumn{6}{c}{Collective Error: $0.239 \pm 0.010$ \quad \vline \quad Diversity: $0.000 \pm 0.000$} & 0.229 & 0.229 & 0.229 \\
+$0.0$ (BA Scale-Free) & \multicolumn{6}{c}{Collective Error: $0.561 \pm 0.025$ \quad \vline \quad Diversity: $0.000 \pm 0.000$} & 0.557 & 0.557 & 0.557 \\
+$0.0$ (Pooled Baseline) & \multicolumn{6}{c}{\textbf{Collective Error:} {\boldmath $0.345 \pm 0.010$} \quad \vline \quad \textbf{Diversity:} {\boldmath $0.489 \pm 0.013$}} & \textbf{0.338} & \textbf{0.338} & \textbf{0.338} \\
+\midrule
+$0.1$ & $3.673 \pm 0.003$ & $0.223 \pm 0.000$ & $4.106 \pm 0.046$ & $0.112 \pm 0.000$ & $4.436 \pm 0.065$ & $0.023 \pm 0.000$ & 3.670 & 4.090 & 4.425 \\
+$0.2$ & $3.993 \pm 0.003$ & $0.806 \pm 0.001$ & $4.945 \pm 0.074$ & $0.404 \pm 0.000$ & $5.749 \pm 0.108$ & $0.081 \pm 0.000$ & 3.992 & 4.880 & 5.590 \\
+$0.4$ & $4.003 \pm 0.005$ & $2.868 \pm 0.002$ & $6.168 \pm 0.120$ & $1.435 \pm 0.001$ & $7.935 \pm 0.176$ & $0.287 \pm 0.000$ & 4.004 & 6.002 & 7.600 \\
+$0.6$ & $4.000 \pm 0.006$ & $6.028 \pm 0.005$ & $7.382 \pm 0.168$ & $3.020 \pm 0.002$ & $10.216 \pm 0.237$ & $0.604 \pm 0.000$ & 4.007 & 7.432 & 10.172 \\
+$0.8$ & $4.008 \pm 0.007$ & $10.349 \pm 0.008$ & $9.397 \pm 0.209$ & $5.172 \pm 0.004$ & $13.413 \pm 0.336$ & $1.034 \pm 0.001$ & 4.011 & 9.339 & 13.601 \\
+$1.0$ (Pure AI) & {\boldmath $4.021 \pm 0.009$} & {\boldmath $15.999 \pm 0.013$} & {\boldmath $12.239 \pm 0.297$} & {\boldmath $7.992 \pm 0.006$} & {\boldmath $18.816 \pm 0.462$} & {\boldmath $1.600 \pm 0.001$} & \textbf{4.016} & \textbf{12.008} & \textbf{18.402} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[!t]
+\centering
+\caption{Per-Topology Escalation Under Uncorrelated Human Priors ($\rho_h = 0, \rho_{\mathrm{AI}} = 0.90, T = 30, K = 1,000$). Each row compares $\alpha = 1.0$ MSE against that same topology's $\alpha = 0.0$ baseline.}
+\label{tab:top_ratios}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Network} & \textbf{Baseline} & \textbf{Pure AI} & \textbf{Emp.} & \textbf{Theory} \\
+\textbf{Topology} & \textbf{($\alpha = 0.0$)} & \textbf{($\alpha = 1.0$)} & \textbf{Ratio} & \textbf{Ratio} \\
+\midrule
+Watts-Strogatz (WS) & $0.236 \pm 0.010$ & $18.827 \pm 0.787$ & $79.9\times$ & $80.5\times$ \\
+Erd\H{o}s-R\'enyi (ER) & $0.239 \pm 0.010$ & $18.022 \pm 0.784$ & $75.3\times$ & $80.2\times$ \\
+Barab\'asi-Albert (BA) & $0.561 \pm 0.025$ & $19.601 \pm 0.830$ & $34.9\times$ & $33.1\times$ \\
+\midrule
+\textbf{Pooled Cross-Topology} & {\boldmath $0.345 \pm 0.010$} & {\boldmath $18.816 \pm 0.462$} & {\boldmath $54.5\times$} & {\boldmath $54.4\times$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Collective Error Escalation Under Uncorrelated Priors}
+Figure~\ref{fig:phase_transition}, Table~\ref{tab:macro_results}, and Table~\ref{tab:top_ratios} present Experiment~1 ($\rho_h = 0$, $99,000$ trials). At $\alpha = 0.0$, unassisted deliberation achieves $0.345 \pm 0.010$ pooled crowd MSE ($0.236 \pm 0.010$ on WS, $1.468 \pm 0.011$ WS diversity; $0.239 \pm 0.010$ on ER; $0.561 \pm 0.025$ on BA, matching Section~\ref{sec:theoretical_framework} spectral values within $1.0\text{ SEM}$). Additional BA seed 44 checking gives $0.562$ (100-graph ensemble expectation $0.536 \pm 0.029$).
+
+Strictly under the $\rho_h = 0$ uncorrelated-crowd boundary, imposing strongly correlated advice ($\rho_{\mathrm{AI}} = 0.90$, Fig.~\ref{fig:phase_transition}c) elevates pooled collective error from $0.345$ to $18.816 \pm 0.462$ ($\sim 54.5\times$ pooled, matching the $54.4\times$ theoretical ratio $18.402/0.338$). As Table~\ref{tab:top_ratios} shows, per-topology escalation spans $34.9\times$ on BA, $75.3\times$ on ER, and $79.9\times$ on WS. Across all reliance levels $\alpha \ge 0.1$, topology trajectories collapse onto the shared analytical curve ($\alpha=0.1$: $4.436 \pm 0.065$ vs.\ $4.425$; $\alpha=0.6$: $10.216 \pm 0.237$ vs.\ $10.172$; 30-cell $\chi^2 = 29.94, p = 0.47$).
+
+Figure~\ref{fig:belief_variance} confirms that error growth is not solely diversity collapse: both ER and BA have zero disagreement at $\alpha = 0$ while maintaining low error. Instead, shared machine bias ($\mu_{\mathrm{AI}}$) and variance ($\sqrt{\rho_{\mathrm{AI}}}\eta_{\mathrm{shared}}$) pass unattenuated into $c(T)$, consistent with Proposition~\ref{prop:topology_invariance}, while terminal belief variance stabilizes near $(1-\rho_{\mathrm{AI}})\sigma_{\mathrm{AI}}^2$ ($7.992 \pm 0.006$ at $\rho_{\mathrm{AI}}=0.50$; $1.600 \pm 0.001$ at $\rho_{\mathrm{AI}}=0.90$).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_belief_variance_dispersion.png}
+\caption{Intra-Crowd Belief Variance Dispersion ($N = 1,000, T = 30$). Empirical diversity $\frac{1}{N}\sum_i (x_i(T) - c(T))^2$ vs.\ $\alpha$ under \eqref{eq:finite_diversity}. (a) Monopoly ($\rho_{\mathrm{AI}} = 0.90$, ceiling $1.60$). (b) Multi-Model ($\rho_{\mathrm{AI}} = 0.50$, ceiling $8.00$).}
+\label{fig:belief_variance}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_individual_vs_collective_error.png}
+\caption{Inside-the-Network Individual vs.\ Collective MSE on Watts-Strogatz ($\rho_{\mathrm{AI}} = 0.90, T = 30$). Dashed and solid curves overlay exact \eqref{eq:dynamic_error} and \eqref{eq:finite_diversity} + \eqref{eq:dynamic_error}; markers give $K=1,000$ Monte Carlo means ($\pm$ SEM). (a) Uncorrelated human priors ($\rho_h = 0.00$). (b) Empirically correlated crowd ($\rho_h = 0.20$).}
+\label{fig:indiv_vs_coll}
+\end{figure}
+
+\subsection{Individual Benefit Inside the Network vs.\ Isolation}
+Evaluating AI solely against an isolated person ($225.0$ unassisted MSE vs.\ $18.37$ static / $4.89$ dynamic AI MSE) overlooks how social exchange transforms an agent's baseline \emph{inside} a deliberating group. Figure~\ref{fig:indiv_vs_coll} plots average inside-network individual MSE ($\frac{1}{N}\sum_i \mathbb{E}[(x_i(T)-\theta)^2]$), collective crowd MSE, and their intra-crowd diversity gap across $\alpha \in [0, 1]$.
+
+When $\rho_h = 0.00$ (Fig.~\ref{fig:indiv_vs_coll}a), peer pooling alone reduces an individual network member's unassisted MSE from $225.0$ down to $1.69 \pm 0.01$ (collective MSE $0.22 \pm 0.01$). Inside this uncorrelated network, full AI reliance ($\alpha = 1.0$) increases average individual MSE to $19.37 \pm 0.80$ (collective $17.77 \pm 0.80$) rather than reducing it. When human errors are empirically correlated ($\rho_h = 0.20$, Fig.~\ref{fig:indiv_vs_coll}b), unassisted inside-network individual error remains high at $46.15 \pm 2.00$ (collective $44.97 \pm 2.00$). Moderate AI adoption ($\alpha^* = 0.072$) cuts inside-network individual MSE down to $4.43 \pm 0.13$ (collective $4.40 \pm 0.13$), achieving accuracy near the isolated dynamic benchmark ($4.89$) before over-reliance inflates both back toward $18.4$.
+
+\subsection{Conditional Multi-Model Competition and the HHI Bound}
+If multiple vendors share overlapping pre-training errors ($\rho_{\mathrm{between}} = 0.50$, Fig.~\ref{fig:phase_transition}b), pooled error still escalates to $12.239 \pm 0.297$ at $\alpha = 1.0$ (finite-$N$ analytical value $12.008$). When $n_m$ of $N$ agents randomly query vendor $m \in \{1, \dots, M\}$ with share $s_m = n_m/N$, the finite-population probability that two distinct agents share a vendor is $p_{\mathrm{same}} = \frac{\sum_m n_m(n_m - 1)}{N(N-1)} = \frac{N^2 \mathrm{HHI} - N}{N(N-1)} \approx \mathrm{HHI} \equiv \sum_m s_m^2$. Effective cross-agent correlation becomes $\rho_{\mathrm{eff}} = \rho_{\mathrm{between}} + (\rho_{\mathrm{within}} - \rho_{\mathrm{between}}) p_{\mathrm{same}}$, giving collective MSE $E_{\mathrm{coll}} = \mu_{\mathrm{AI}}^2 + \sigma_{\mathrm{AI}}^2[\frac{1}{N} + \frac{N-1}{N}\rho_{\mathrm{eff}}]$. Assuming equal shares under $\rho_{\mathrm{within}} = 0.90$ and $\rho_{\mathrm{between}} = 0.50$, error drops only modestly from $18.40$ ($M=1$) to $15.20$ ($M=2$), $14.13$ ($M=3$), and $13.28$ ($M=5$), bounded below by $12.00$ asymptotically ($12.01$ at $N=1,000$). Conditional on overlapping between-vendor errors, diversifying market shares alone exhibits an \emph{Oligopoly Trap}. In contrast, under variance-decorrelated models ($\rho_{\mathrm{AI}} = 0.00$, Fig.~\ref{fig:phase_transition}a), crowd MSE falls to $4.021 \pm 0.009$ (finite-$N$ theory $4.016$), leaving only shared directional bias $\mu_{\mathrm{AI}}^2 = 4.00$.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig4_optimal_reliance_tradeoff.png}
+\caption{Optimal Reliance Trade-Off Across Extended Human Error Correlations ($N = 1,000, T = 30, \rho_{\mathrm{AI}} = 0.90, K = 1,000$ per Point). (a) Below and near crossover ($\rho_h \le 0.10$, $\rho_h^* \approx 8.1\%$): pure AI increases crowd error below $\rho_h^*$, while small interior optima (black-ringed markers) emerge for $\rho_h > 0$. Inset zooms $\alpha \in [0, 0.11]$. (b) Empirically correlated crowds ($\rho_h \in [0.10, 0.50]$): AI assistance reliably beats unassisted deliberation, with U-shaped optima achieving $83.2\%\text{--}95.9\%$ dynamic MSE reductions.}
+\label{fig:optimal_tradeoff}
+\end{figure*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig5_static_vs_dynamic_persistence.png}
+\caption{Temporal Persistence: Dynamic vs.\ Static AI Noise ($N = 1,000, T = 30, \rho_{\mathrm{AI}} = 0.90, \rho_h = 0.00$). Paired Monte Carlo trials ($K = 1,000$) confirm that repeating fixed task errors (squares, \eqref{eq:static_error}) eliminates EMA variance dampening: $E_{\mathrm{stat}}(0.10) = 16.875$ analytically (MC $15.915 \pm 0.673$) vs.\ dynamic analytical $4.425$ (MC $4.478 \pm 0.116$).}
+\label{fig:static_vs_dynamic}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Optimal Per-Step Reliance ($\alpha^*$), Cumulative Reliance ($w_{\mathrm{cum}}^*$), MSE Cut, and Overshoot Ratio ($\mathcal{R}_{\mathrm{overshoot}}$) Across $\rho_h \in [0.02, 0.50]$ ($\rho_{\mathrm{AI}} = 0.90, T = 30$). Parentheses show pure AI ($\alpha = 1.0$, $\mathrm{MSE} = 18.402$).}
+\label{tab:dynamic_vs_static}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Hum.} & \textbf{Unass.} & \textbf{Dynamic Context} & \textbf{Static Task ($w_{\mathrm{cum}}^*$ Inv.)} \\
+{\boldmath $\rho_h$} & {\boldmath $\mathrm{MSE}$} & {\boldmath $\alpha^*$}\textbf{/}{\boldmath $w_{\mathrm{cum}}^*$}\textbf{(\%)/Cut(\%)/}{\boldmath $\mathcal{R}$} & {\boldmath $\alpha^*$}\textbf{/}{\boldmath $w_{\mathrm{cum}}^*$}\textbf{(\%)/Cut(\%)/}{\boldmath $\mathcal{R}$} \\
+\midrule
+$0.02$ & $4.72$ & $0.024$/$51.1$/$51.2$/$1.97$($7.98$) & $0.008$/$20.4$/$20.4$/$4.14$($4.90$) \\
+$0.05$ & $11.47$ & $0.041$/$71.1$/$71.6$/$1.40$($5.66$) & $0.016$/$38.4$/$38.4$/$2.21$($2.60$) \\
+$0.10$ & $22.71$ & $0.056$/$82.3$/$83.2$/$1.19$($4.81$) & $0.026$/$55.2$/$55.2$/$1.54$($1.81$) \\
+$0.20$ & $45.18$ & $0.072$/$89.5$/$90.6$/$1.08$($4.34$) & $0.040$/$71.1$/$71.1$/$1.21$($1.41$) \\
+$0.35$ & $78.90$ & $0.085$/$93.1$/$94.3$/$1.03$($4.11$) & $0.054$/$81.1$/$81.1$/$1.08$($1.23$) \\
+$0.50$ & $112.61$ & $0.093$/$94.6$/$95.9$/$1.01$($4.00$) & $0.063$/$86.0$/$86.0$/$1.03$($1.16$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Regime Sign-Flip Across Extended Human Correlations and Persistence}
+Figure~\ref{fig:optimal_tradeoff} and Table~\ref{tab:dynamic_vs_static} anchor the central regime transition across $\rho_h \in [0.00, 0.50]$. Below the $8.1\%$ threshold (Fig.~\ref{fig:optimal_tradeoff}a), full AI reliance harms collective accuracy; above $\rho_h^* \approx 8.1\%$ (across empirically typical $\rho_h \in [0.10, 0.50]$, Fig.~\ref{fig:optimal_tradeoff}b), even full AI outperforms unassisted crowds ($18.40$ vs.\ $22.71\text{--}112.61$), while interior hybrid optima cut MSE by $83.2\%\text{--}95.9\%$ in the dynamic regime ($w_{\mathrm{cum}}^* \in [82.3\%, 94.6\%]$) and $55.2\%\text{--}86.0\%$ under static persistence ($w_{\mathrm{cum}}^* \in [55.2\%, 86.0\%]$).
+
+Across paired persistence arms at $\rho_h = 0$ (Fig.~\ref{fig:static_vs_dynamic}), dynamic updates damp shared variance via EMA factor $\alpha(1 - (1-\alpha)^{2T})/\allowbreak(2-\alpha) \approx \alpha/(2-\alpha)$ ($19$-fold attenuation at $\alpha=0.10$). Under static task-persistent errors, temporal averaging vanishes: optimal cumulative reliance falls to the Proposition~\ref{prop:horizon_invariance} asymptote ($20.4\%\text{--}86.0\%$ across $\rho_h \in [0.02, 0.50]$), and even $\alpha = 0.10$ ($w_{\mathrm{cum}} = 95.8\%$ at $\rho_h=0$) drives analytical static error to $16.875$ (MC $15.915 \pm 0.673$, $91.7\%$ of the $18.402$ ceiling).
+
+\subsection{Private-Benchmark Adoption vs.\ Collective Overshoot}
+Consider a solitary agent calibrating reliance on single-user benchmarks without accounting for network echoes or shared common-mode errors. Under static persistence, minimizing $225(1 - w)^2 + 20 w^2$ gives isolated optimum $w_{\mathrm{isolated}}^* = 225/245 \approx 91.8\%$ ($\mathrm{MSE} = 18.37$, a $12.25\times$ cut from $225.0$; per-step $\alpha_{\mathrm{step}} \approx 0.080$ at $T=30$). Under dynamic updates at $T = 30$, isolated optimization yields $\alpha_{\mathrm{isolated}}^{\mathrm{dyn}} \approx 0.106$ ($w_{\mathrm{cum}} \approx 96.5\%$, cutting MSE $46.0\times$ to $4.89$).
+
+Importing these isolated single-agent rules (denoted collectively as $\alpha_{\mathrm{isolated}}^{\mathrm{bench}}$) into connected networks induces an uninternalized externality measured by the \emph{Overshoot Ratio}:
+\begin{equation}
+\mathcal{R}_{\mathrm{overshoot}} \equiv \frac{E(\alpha_{\mathrm{isolated}}^{\mathrm{bench}}, \rho_{\mathrm{AI}}, \rho_h, T)}{\min_{\alpha \in [0, 1]} E(\alpha, \rho_{\mathrm{AI}}, \rho_h, T)}.
+\end{equation}
+Conceptually, $\mathcal{R}_{\mathrm{overshoot}}$ measures a non-strategic benchmark-transfer loss and is distinct from game-theoretic Price of Anarchy ($\mathrm{PoA}$) bounds over strategic Nash equilibria \cite{koutsoupias1999worst, roughgarden2002bad, baek2025strategic, kleinberg2026price}. As Table~\ref{tab:dynamic_vs_static} reports, private-benchmark adoption causes severe overshoot at low-to-moderate human correlation ($\mathcal{R}_{\mathrm{overshoot}} = 4.14\times$ static and $1.97\times$ dynamic at $\rho_h = 0.02$; $1.21\times$ static at $\rho_h = 0.20$), diminishing as highly correlated crowds ($\rho_h \ge 0.35$) genuinely benefit from heavy reliance ($1.03\times\text{--}1.08\times$).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig6_sensitivity_horizon_invariance.png}
+\caption{Dimensionless Sensitivity and Horizon Invariance ($\rho_{\mathrm{AI}} = 0.90, \rho_h = 0.05$). (a) Normalized static error ($E/\mathrm{MSE}_{\mathrm{human}}$) vs.\ $w_{\mathrm{cum}}$ across noise ratios $\sigma_{\mathrm{AI}}/\sigma_h \in [0.15, 0.80]$. (b) Analytical horizon invariance via \eqref{eq:w_cum_opt_closed} ($w_{\mathrm{cum}}^* = 38.4\%$, varying by $<0.02\%$ across $T \in \{10, 30, 60\}$) while $\alpha^* \propto 1/T$. (c) Overshoot Ratio surface $\mathcal{R}_{\mathrm{overshoot}}$ across $(\sigma_{\mathrm{AI}}/\sigma_h, \mu_{\mathrm{AI}}/\sigma_{\mathrm{AI}})$.}
+\label{fig:sensitivity}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\caption{Dimensionless Sensitivity and Exact Horizon-Invariance Evaluation Under Static AI Noise ($\rho_{\mathrm{AI}} = 0.90, \rho_h = 0.05$). Noise-ratio rows hold $\mu_{\mathrm{AI}}/\sigma_{\mathrm{AI}} = 0.50$; bias-ratio and horizon rows hold $\sigma_{\mathrm{AI}}/\sigma_h = 4/15 \approx 0.267$.}
+\label{tab:sensitivity}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Sensitivity Sweep} & {\boldmath $\alpha^*$} & {\boldmath $w_{\mathrm{cum}}^*$} & \textbf{Min MSE} & \textbf{Cut} & {\boldmath $\mathcal{R}_{\mathrm{overshoot}}$} \\
+\midrule
+Noise $\sigma_{\mathrm{AI}}/\sigma_h = 0.15$ & $0.036$ & $66.3\%$ & $3.86$ & $66.3\%$ & $1.43\times$ \\
+Noise $\sigma_{\mathrm{AI}}/\sigma_h = 0.267$ & $0.016$ & $38.4\%$ & $7.06$ & $38.4\%$ & $2.21\times$ \\
+Noise $\sigma_{\mathrm{AI}}/\sigma_h = 0.50$ & $0.005$ & $15.1\%$ & $9.74$ & $15.1\%$ & $3.92\times$ \\
+Noise $\sigma_{\mathrm{AI}}/\sigma_h = 0.80$ & $0.002$ & $6.5\%$ & $10.72$ & $6.5\%$ & $4.98\times$ \\
+\midrule
+Bias $\mu_{\mathrm{AI}}/\sigma_{\mathrm{AI}} = 0.00$ & $0.019$ & $44.3\%$ & $6.38$ & $44.3\%$ & $1.97\times$ \\
+Bias $\mu_{\mathrm{AI}}/\sigma_{\mathrm{AI}} = 0.25$ & $0.018$ & $42.7\%$ & $6.57$ & $42.7\%$ & $2.03\times$ \\
+Bias $\mu_{\mathrm{AI}}/\sigma_{\mathrm{AI}} = 0.50$ & $0.016$ & $38.4\%$ & $7.06$ & $38.4\%$ & $2.21\times$ \\
+Bias $\mu_{\mathrm{AI}}/\sigma_{\mathrm{AI}} = 1.00$ & $0.011$ & $27.4\%$ & $8.33$ & $27.4\%$ & $2.82\times$ \\
+\midrule
+$T = 10$ (Exact \eqref{eq:static_error}) & $0.047$ & $38.4\%$ & $7.06$ & $38.4\%$ & $2.21\times$ (inv.) \\
+$T = 30$ (Exact \eqref{eq:static_error}) & $0.016$ & $38.4\%$ & $7.06$ & $38.4\%$ & $2.21\times$ (inv.) \\
+$T = 60$ (Exact \eqref{eq:static_error}) & $0.008$ & $38.4\%$ & $7.06$ & $38.4\%$ & $2.21\times$ (inv.) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dimensionless Sensitivity and Horizon Invariance}
+Experiment~4 (Fig.~\ref{fig:sensitivity}, Table~\ref{tab:sensitivity}) verifies robustness beyond a single parameter point. Varying the noise ratio $\sigma_{\mathrm{AI}}/\sigma_h$ from $0.15$ to $0.80$ (with $\mu_{\mathrm{AI}}/\sigma_{\mathrm{AI}} = 0.50$ fixed) maintains strictly interior optima ($w_{\mathrm{cum}}^* \in [6.5\%, 66.3\%]$) and widens overshoot monotonically from $1.43\times$ to $4.98\times$. Separately, varying the directional bias ratio $\mu_{\mathrm{AI}}/\sigma_{\mathrm{AI}}$ from $0.00$ to $1.00$ (with $\sigma_{\mathrm{AI}}/\sigma_h = 0.267$ fixed) shifts $w_{\mathrm{cum}}^*$ from $44.3\%$ to $27.4\%$ and expands overshoot monotonically from $1.97\times$ to $2.82\times$.
+
+Direct evaluation of exact finite-time equations \eqref{eq:static_error}--\eqref{eq:w_cum_opt_closed} provides the rigorous confirmation of Proposition~\ref{prop:horizon_invariance}: optimal cumulative reliance holds invariant within $<0.02\%$ at $w_{\mathrm{cum}}^* = 38.4\%$ (MSE $7.065$) across $T \in \{10, 30, 60\}$ while $\alpha^*$ scales inversely with $T$ ($4.73\% \to 1.60\% \to 0.80\%$). Accompanying $K = 500$ Monte Carlo realizations ($6.75 \pm 0.43$, $6.83 \pm 0.45$, and $7.55 \pm 0.48$, SEM $\sim 6\%$) remain consistent with this exact invariance within sampling variation. Across crowd sizes $N \in \{200, 500, 1000, 2500\}$ at $\rho_h = 0$, unassisted WS error drops as $1/N$ from $1.142$ (MC $1.20 \pm 0.07$) to $0.091$ (MC $0.091 \pm 0.005$), whereas monopoly monoculture stays anchored near $18.40$.
+
+\subsection{Robustness Validation: Fresh Graphs, HHI MC, AR(1) \& Tails}
+Three additional checks validate structural simplifying assumptions:
+\begin{itemize}
+    \item \textbf{Fresh Random Graphs per Trial ($K = 300$):} Resampling distinct graphs on every run closely matches fixed-seed trials, e.g., at $\alpha = 0.4$ ($\rho_{\mathrm{AI}} = 0.90, \rho_h = 0$): WS fresh $7.584 \pm 0.569$ vs.\ fixed $8.130$; ER fresh $7.786 \pm 0.577$ vs.\ fixed $7.737$; BA fresh $7.350 \pm 0.509$ vs.\ fixed $7.939$ (BA $\alpha = 0$: fresh $0.585 \pm 0.056$ vs.\ fixed $0.589$).
+    \item \textbf{Multinomial Random-Vendor HHI Validation ($K = 1,000$):} Assigning $N = 1,000$ agents randomly to correlated vendors ($\rho_{\mathrm{within}} = 0.90, \rho_{\mathrm{between}} = 0.50$) closely matches our analytical HHI formula: equal duopoly ($\mathrm{HHI} = 0.500$) MC $15.438 \pm 0.663$ vs.\ $15.205$; equal triopoly ($\mathrm{HHI} = 0.333$) $14.207 \pm 0.598$ vs.\ $14.139$; asymmetric $60\%/25\%/15\%$ triopoly ($\mathrm{HHI} = 0.445$) $14.641 \pm 0.652$ vs.\ $14.853$; and 5-vendor ($\mathrm{HHI} = 0.200$) $12.982 \pm 0.565$ vs.\ $13.287$.
+    \item \textbf{AR(1) Persistence & Heavy-Tail Median Checks ($K = 500$):} Simulating AR(1) common-mode persistence $\eta_{\mathrm{shared}}(t+1) = \phi \eta_{\mathrm{shared}}(t) + \sqrt{1 - \phi^2}\,\xi(t+1)$ on WS at $\alpha = 0.10$ smoothly bridges dynamic ($\phi = 0$: $4.387 \pm 0.168$) through intermediate autocorrelation ($\phi = 0.80$: $7.940 \pm 0.485$; $\phi = 0.95$: $12.555 \pm 0.714$) to static persistence ($\phi = 1.0$: $16.845 \pm 1.003$). Replacing Gaussian errors with variance-matched Student-$t$ ($\nu = 4$) shocks and sample-median aggregation ($\alpha = 1.0, \rho_{\mathrm{AI}} = 0.90$) yields median MSE $18.54 \pm 1.15$ (Gaussian) and $32.76 \pm 14.56$ ($t_4$), confirming that robust medians cannot cancel common-mode bias or shared shocks.
+\end{itemize}

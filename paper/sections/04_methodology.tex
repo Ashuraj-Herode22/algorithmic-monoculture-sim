@@ -1,0 +1,23 @@
+\section{Model and Simulation Methodology}
+\label{sec:methodology}
+
+\subsection{Simulation Framework and Reproducibility}
+All simulations run on $N = 1,000$ agents over connected undirected graphs $G = (V, E)$ in Python (Python 3.14.7, NetworkX 3.7, NumPy 2.5.4, SciPy 1.18.1) \cite{hagberg2008exploring}, unified under a single replication script ({\fontseries{m}\selectfont\texttt{reproduce\_all.py}}) totaling $294,700$ simulated trajectory runs.\footnote{Complete replication code, pinned environment dependencies, and raw JSON outputs are archived at {\fontseries{m}\selectfont\url{https://github.com/Ashuraj-Herode22/algorithmic-monoculture-sim}}.}
+\begin{itemize}
+    \item \textbf{Experiment 1 (Core Reliance Sweep, $99,000$ runs):} 10 non-zero reliance weights ($\alpha \in \{0.1, \dots, 1.0\}$) $\times$ 3 AI correlations ($\rho_{\mathrm{AI}} \in \{0.00, 0.50, 0.90\}$) $\times$ 3 topologies (WS, ER, BA) $\times$ 1,000 trials ($90,000$ runs) plus $9,000$ $\alpha = 0$ baseline trials (one representative $K=1,000$ control arm per topology, or $K=3,000$ pooled, is tabulated in Table~\ref{tab:macro_results}).
+    \item \textbf{Experiment 2 (Extended Human Correlation Sweep, $140,000$ runs):} Evaluated on WS across 20 reliance levels (11 fine steps in $[0.00, 0.10]$ at $0.01$ increments and 9 coarse steps in $[0.20, 1.00]$) $\times$ 7 human correlations ($\rho_h \in \{0.00, 0.02, 0.05, 0.10, 0.20, 0.35, 0.50\}$) at $\rho_{\mathrm{AI}} = 0.90$ ($K = 1,000$ trials), recording crowd MSE, belief diversity, and average inside-network individual MSE.
+    \item \textbf{Experiment 3 (Paired Dynamic vs.\ Static Persistence, $40,000$ trajectory arms):} Paired Monte Carlo evaluation across 20,000 iterations on WS ($\rho_{\mathrm{AI}} = 0.90, \rho_h = 0.00$, 20 $\alpha$ levels $\times$ 1,000 paired priors).
+    \item \textbf{Experiment 4 (Sensitivity, Fresh Graphs, HHI MC, AR(1) \& Tail Checks, $15,700$ runs):} Varies $\sigma_{\mathrm{AI}}/\sigma_h \in \{0.15, 0.267, 0.50, 0.80\}$, $\mu_{\mathrm{AI}}/\sigma_{\mathrm{AI}} \in \{0.00, 0.25, 0.50, 1.00\}$, $T \in \{10, 30, 60\}$ ($K=500$), and $N \in \{200, 500, 1000, 2500\}$ ($K=500$). To validate fixed-seed and analytical assumptions, we additionally run: (i)~fresh random graph resampling ($K = 300$ distinct graphs per cell across WS/ER/BA and $\alpha \in \{0.0, 0.4, 1.0\}$, $2,700$ runs), (ii)~multinomial random vendor assignment Monte Carlo for the HHI oligopoly formula ($K = 1,000$ across 4 market structures, $4,000$ runs), and (iii)~AR(1) persistence ($\phi \in \{0.0, 0.50, 0.80, 0.95, 1.0\}$, $K=500$) plus Student-$t$ ($\nu=4$, variance-matched) sample-median aggregation checks ($3,500$ runs total).
+\end{itemize}
+Baseline runs use fixed topology seeds (WS 42: $k=6, p=0.1$; ER 43: $p=0.05$; BA 42: $m=3$; plus BA seed 44 sensitivity check), while Experiment~4 resamples random graphs directly. Social optima use bounded Brent optimization ({\fontseries{m}\selectfont\texttt{scipy.optimize.\allowbreak minimize\_scalar}}) over $w_{\mathrm{cum}} \in [0, 1)$.
+
+\subsection{Model Parameterization and Empirical Scope}
+\label{sec:parameterization}
+\paragraph{Human Prior Parameterization}
+Initial human estimates follow $x_i(0)$ around $\theta = 100.0$ with $\sigma_{\mathrm{human}} = 15.0$ ($\sigma_{\mathrm{human}}^2 = 225.0$). We sweep $\rho_h$ across $[0.00, 0.50]$: uncorrelated priors ($\rho_h = 0$) serve as an idealized boundary, whereas empirical jury, forecasting, and social-influence crowds routinely display pairwise error correlations of $\rho_h \approx 0.10\text{--}0.50$ under shared information cues and peer exchange \cite{ladha1992condorcet, lorenz2011social, davisstober2014when, becker2017network}.
+
+\paragraph{Conditional AI Regimes}
+Baseline parameters ($\mu_{\mathrm{AI}} = 2.0, \sigma_{\mathrm{AI}} = 4.0$, single-query $\mathrm{MSE} = 20.0$) are stylized order-of-magnitude benchmarks whose scale robustness is tested across dimensionless sweeps in Experiment~4. Crucially, $\rho_{\mathrm{AI}} = 0.90$ (Monopoly Monoculture) and $\rho_{\mathrm{between}} = 0.50$ (Correlated Oligopoly) represent conditional benchmark regimes parameterizing high shared-corpus error alignment rather than universal empirical constants across all deployed models.
+
+\paragraph{DeGroot Trust Matrix}
+Matrices $\mathbf{W}$ assign uniform lazy random-walk weights $W_{ii} = 0.5$ and $W_{ij} = 0.5 / d_i$ for $j \in \mathcal{N}(i)$.

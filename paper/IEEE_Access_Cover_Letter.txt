@@ -1,0 +1,27 @@
+To the Editor-in-Chief and Editorial Board,
+IEEE Access
+
+Dear Editor,
+
+Please find enclosed our manuscript entitled "The Algorithmic Monoculture Paradox: Balancing Individual Benefit and Collective Error in Foundation-Model-Mediated Networks," submitted for consideration as an Original Research Article in IEEE Access.
+
+This paper presents a theoretical and computational modeling investigation into a central tension created by the widespread deployment of centralized foundation models across human decision networks. Combining the Krogh-Vedelsby and Page ensemble ambiguity decomposition with iterated finite-time DeGroot consensus dynamics, we derive exact finite-time collective squared error equations under both time-varying external signals and task-persistent model errors. Our analytical derivations are systematically validated through 294,700 Monte Carlo simulations across small-world, Erdos-Renyi random, and scale-free graphs, spanning extended human error correlations up to rho_h = 0.50, fresh random-graph resampling, multinomial multi-vendor HHI checks, AR(1) temporal persistence, heavy-tailed noise, and a dimensionless sensitivity suite.
+
+Key contributions of this work include:
+1. A finite-time proof showing that under homogeneous algorithmic reliance, uniform shared errors and systematic model bias decouple identically from network topology across any aperiodic, row-stochastic trust graph.
+2. Closed-form characterization of the human error correlation threshold (rho_h* approx 8.1%) above which foundation-model mediation reduces collective error, alongside proof that socially optimal cumulative reliance in task-persistent regimes is asymptotically invariant to deliberation horizon T (and invariant to <0.02% for N = 1,000 correlated crowds).
+3. Evaluation of inside-the-network individual vs. collective MSE and formalization of the non-strategic Epistemic Reliance Overshoot Ratio, quantifying the welfare wedge when decentralized agents import private single-user benchmarks into social networks.
+4. Exact finite-population multi-vendor modeling via the Herfindahl-Hirschman Index (HHI), demonstrating why market fragmentation yields limited epistemic protection when competing models share correlated pre-training errors (the Oligopoly Trap).
+
+We explicitly frame this submission as a mathematical and computational modeling study grounded in stylized Gaussian (and supplementary AR(1)/heavy-tailed) error distributions, with full disclosure of empirical scope boundaries--including the absence of live LLM API or human-subject trials--in the Abstract and Section VII (Limitations and Open Questions). Complete open-source replication code, mathematical unit tests, pinned environment dependencies, and raw simulation outputs are publicly archived at:
+https://github.com/Ashuraj-Herode22/algorithmic-monoculture-sim
+
+We confirm that this manuscript is original, has not been published elsewhere in peer-reviewed form, is not under consideration by any other journal, and both authors have approved the manuscript and declare no competing financial or non-financial interests.
+
+Thank you for your time and consideration.
+
+Sincerely,
+
+Ashuraj Herode (Corresponding Author; herodeashuraj@gmail.com)
+Prakash Parmar (prakash.parmar@vit.edu.in)
+Department of Computer Engineering, Vidyalankar Institute of Technology, University of Mumbai, India
