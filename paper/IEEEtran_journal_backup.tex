@@ -15,7 +15,7 @@
 \usepackage{array}
 \usepackage{url}
 \usepackage{stfloats}
-\AtBeginDocument{\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do-\do\_}}
+\AtBeginDocument{\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do-\do\_\do\/}}
 
 %% ---- Whitespace / float tuning ----------------------------
 \raggedbottom
@@ -61,9 +61,10 @@
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 
-\graphicspath{{figures/}{images/}}
+\graphicspath{{./}{figures/}{images/}}
 
 \begin{document}
+\setlength{\emergencystretch}{1.8em}
 
 % \vol{14}
 % \def\theyear{2026}
@@ -132,12 +133,11 @@ Kleinberg and Raghavan \cite{kleinberg2021algorithmic} formalized algorithmic mo
 \centering
 \caption{Comparison of Modeling Scope Across Closely Related Literature.}
 \label{tab:related_work_comparison}
-\footnotesize
-\setlength{\tabcolsep}{2.8pt}
-\begin{tabular}{@{}lcccccc@{}}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{116pt}>{\centering\arraybackslash}p{66pt}>{\centering\arraybackslash}p{60pt}>{\centering\arraybackslash}p{56pt}>{\centering\arraybackslash}p{48pt}>{\centering\arraybackslash}p{56pt}>{\centering\arraybackslash}p{62pt}@{}}
 \toprule
-\textbf{Study} & \textbf{Setting} & \textbf{Deliberation} & \textbf{Correlated} & \textbf{Temporal} & \textbf{Multi-Vendor} & \textbf{Overshoot /} \\
- & \textbf{Type} & \textbf{Network ($\mathbf{W}$)} & \textbf{Humans ($\rho_h$)} & \textbf{Regime} & \textbf{Analysis} & \textbf{PoA Wedge} \\
+\textbf{Study} & \textbf{Setting Type} & \textbf{Deliberation Network ($\mathbf{W}$)} & \textbf{Correlated Humans ($\rho_h$)} & \textbf{Temporal Regime} & \textbf{Multi-Vendor Analysis} & \textbf{Overshoot / PoA Wedge} \\
 \midrule
 Ladha (1992) \cite{ladha1992condorcet}; Davis-Stober \emph{et al.} (2014) \cite{davisstober2014when} & Static Aggregation & None & Analytical ($\rho_h$) & One-Shot & None & No \\
 Ueda \& Nakano (1996) \cite{ueda1996generalization}; Brown \emph{et al.} (2005) \cite{brown2005diversity} & Ensemble Theory & None & Covariance & Static & Ensemble & No \\
@@ -174,7 +174,7 @@ External advice to agent $i$ at round $t$ follows a parameterized correlated noi
 \hat{\theta}_{M, i}(t) = \theta + \mu_{\mathrm{AI}} + \sqrt{\rho_{\mathrm{AI}}} \, \eta_{\mathrm{shared}}(t) + \sqrt{1 - \rho_{\mathrm{AI}}} \, \eta_{\mathrm{indiv}, i}(t)
 \label{eq:ai_advice}
 \end{equation}
-where $\mu_{\mathrm{AI}}$ is systematic directional bias, $\eta_{\mathrm{shared}}(t) \sim \mathcal{N}(0, \sigma_{\mathrm{AI}}^2)$ is a synchronized common error shock, $\eta_{\mathrm{indiv}, i}(t) \sim \mathcal{N}(0, \sigma_{\mathrm{AI}}^2)$ is an idiosyncratic residual, and $\rho_{\mathrm{AI}} \in [0, 1]$ governs cross-agent AI error correlation. Let $\boldsymbol{\eta}_{\mathrm{indiv}}(t) = \allowbreak [\eta_{\mathrm{indiv},1}(t), \dots, \eta_{\mathrm{indiv},N}(t)]^\top$ and $\boldsymbol{\eta}_{\mathrm{AI}}(t) = \allowbreak \hat{\boldsymbol{\theta}}_M(t) - (\theta + \mu_{\mathrm{AI}})\mathbf{1}$ denote the idiosyncratic and total zero-mean AI noise vectors, and let $\boldsymbol{\eta}_h = \allowbreak [\eta_{h,1}, \dots, \eta_{h,N}]^\top$ alongside common shock $\eta_{h,\mathrm{shared}}$ (detailed in Section~\ref{sec:human_correlation_crossover}) denote initial human prior disturbances. Baseline independence conditions are: (i)~$\eta_{h, \mathrm{shared}} \perp \eta_{h, i}$ and $\eta_{h, i} \perp \eta_{h, j}$ ($i \neq j$); (ii)~in dynamic noise, $\eta_{\mathrm{shared}}(t) \perp \boldsymbol{\eta}_{\mathrm{indiv}}(t)$ with independent draws across rounds and agents; (iii)~in static noise, draws are fixed across rounds; and (iv)~human and AI errors are independent ($\boldsymbol{\eta}_h, \eta_{h,\mathrm{shared}} \perp \boldsymbol{\eta}_{\mathrm{AI}}(t)$). Illustrative baseline numbers in Section~\ref{sec:theoretical_framework} evaluate $\sigma_{\mathrm{human}} = 15.0$, $\mu_{\mathrm{AI}} = 2.0$, $\sigma_{\mathrm{AI}} = 4.0$, $\rho_{\mathrm{AI}} = 0.90$, $N = 1,000$, and $T = 30$ (Section~\ref{sec:methodology}).
+where $\mu_{\mathrm{AI}}$ is systematic directional bias, $\eta_{\mathrm{shared}}(t) \sim \mathcal{N}(0, \sigma_{\mathrm{AI}}^2)$ is a synchronized common error shock, $\eta_{\mathrm{indiv}, i}(t) \sim \mathcal{N}(0, \sigma_{\mathrm{AI}}^2)$ is an idiosyncratic residual, and $\rho_{\mathrm{AI}} \in [0, 1]$ governs cross-agent AI error correlation. Let $\boldsymbol{\eta}_{\mathrm{indiv}}(t) = \allowbreak [\eta_{\mathrm{indiv},1}(t), \allowbreak \dots, \allowbreak \eta_{\mathrm{indiv},N}(t)]^\top$ and $\boldsymbol{\eta}_{\mathrm{AI}}(t) = \allowbreak \hat{\boldsymbol{\theta}}_M(t) - \allowbreak (\theta + \mu_{\mathrm{AI}})\mathbf{1}$ denote the idiosyncratic and total zero-mean AI noise vectors. Let $\boldsymbol{\eta}_h = \allowbreak [\eta_{h,1}, \allowbreak \dots, \allowbreak \eta_{h,N}]^\top$ alongside common shock $\eta_{h,\mathrm{shared}}$ (detailed in Section~\ref{sec:human_correlation_crossover}) denote initial human prior disturbances. Baseline independence conditions are: (i)~$\eta_{h, \mathrm{shared}} \perp \eta_{h, i}$ and $\eta_{h, i} \perp \eta_{h, j}$ ($i \neq j$); (ii)~in dynamic noise, $\eta_{\mathrm{shared}}(t) \perp \boldsymbol{\eta}_{\mathrm{indiv}}(t)$ with independent draws across rounds and agents; (iii)~in static noise, draws remain fixed across rounds; and (iv)~human and AI errors are mutually independent ($\boldsymbol{\eta}_h, \allowbreak \eta_{h,\mathrm{shared}} \allowbreak \perp \boldsymbol{\eta}_{\mathrm{AI}}(t)$). Illustrative baseline numbers in Section~\ref{sec:theoretical_framework} evaluate $\sigma_{\mathrm{human}} = 15.0$, $\mu_{\mathrm{AI}} = 2.0$, $\sigma_{\mathrm{AI}} = 4.0$, $\rho_{\mathrm{AI}} = 0.90$, $N = 1,000$, and $T = 30$ (Section~\ref{sec:methodology}).
 
 \subsection{Finite-Time Consensus Dynamics and Topology Invariance}
 \label{sec:mean_field_decomposition}
@@ -217,7 +217,7 @@ Because $\|\mathbf{P}\mathbf{W}^k\|_F^2 \le N - 1$, as $T \to \infty$ for $0 < \
 \label{sec:temporal_persistence}
 Collective error growth depends critically on whether common-mode shocks refresh across deliberation rounds or persist on a fixed task:
 \begin{enumerate}
-    \item \textbf{Dynamic AI Noise (Time-Varying External Signal):} Shared error $\eta_{\mathrm{shared}}(t)$ updates i.i.d.\ across rounds (representing streaming data, shifting retrieval contexts, or updated model checkpoints), while idiosyncratic residuals $\eta_{\mathrm{indiv},i}(t)$ refresh across both agents and rounds. Querying a static fixed model with temperature sampling refreshes only idiosyncratic variance $\eta_{\mathrm{indiv},i}(t)$, not synchronized shock $\eta_{\mathrm{shared}}(t)$. Taking $\mathbb{E}[(c(T) - \theta)^2]$ from \eqref{eq:cT_exact} gives exact finite-time collective MSE:
+    \item \textbf{Dynamic AI Noise (Time-Varying Signal):} Shared error $\eta_{\mathrm{shared}}(t)$ updates i.i.d.\ across rounds (representing streaming data, shifting retrieval contexts, or updated model checkpoints), while idiosyncratic residuals $\eta_{\mathrm{indiv},i}(t)$ refresh across both agents and rounds. Querying a static fixed model with temperature sampling refreshes only idiosyncratic variance $\eta_{\mathrm{indiv},i}(t)$, not synchronized shock $\eta_{\mathrm{shared}}(t)$. Taking $\mathbb{E}[(c(T) - \theta)^2]$ from \eqref{eq:cT_exact} gives exact finite-time collective MSE:
     \begin{equation}
     E_{\mathrm{dyn}} = (1 - \alpha)^{2T} \mathrm{MSE}_{\mathrm{human}}(\rho_h, T) + E_{\mathrm{AI}}^{\mathrm{dyn}}(\alpha, \rho_{\mathrm{AI}}, T)
     \label{eq:dynamic_error}
@@ -235,9 +235,10 @@ Collective error growth depends critically on whether common-mode shocks refresh
     \label{eq:static_error}
     \end{equation}
     where:
-    \begin{equation}
-    E_{\mathrm{AI}}^{\mathrm{stat}}(\alpha, \rho_{\mathrm{AI}}, T) = w_{\mathrm{cum}}^2 \left( \mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2 \right) + (1 - \rho_{\mathrm{AI}})\sigma_{\mathrm{AI}}^2 \|\mathbf{v}_T\|_2^2
-    \end{equation}
+    \begin{align}
+    E_{\mathrm{AI}}^{\mathrm{stat}}(\alpha, \rho_{\mathrm{AI}}, T) ={}& w_{\mathrm{cum}}^2 \left( \mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2 \right) \nonumber \\
+    &{}+ (1 - \rho_{\mathrm{AI}})\sigma_{\mathrm{AI}}^2 \|\mathbf{v}_T\|_2^2
+    \end{align}
     with $\mathbf{v}_T^\top \equiv \sum_{k=0}^{T-1} \alpha (1 - \alpha)^k \mathbf{q}_k^\top$.
 \end{enumerate}
 
@@ -251,7 +252,7 @@ w_{\mathrm{cum}}^* = \frac{\mathrm{MSE}_{\mathrm{human}}}{\mathrm{MSE}_{\mathrm{
 Corresponding per-step reliance scales inversely with $T$ as $\alpha^* = 1 - (1 - w_{\mathrm{cum}}^*)^{1/T} \approx w_{\mathrm{cum}}^*/T$ for large $T$, achieving optimal collective MSE $\tilde{E}_{\mathrm{stat}}^* = \frac{\mathrm{MSE}_{\mathrm{human}}(\mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2)}{\mathrm{MSE}_{\mathrm{human}} + \mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2}$.
 \end{proposition}
 \begin{proof}
-Express \eqref{eq:static_error} directly in cumulative weight $w \equiv w_{\mathrm{cum}} \in [0, 1]$ so $(1-\alpha)^T = 1 - w$. Neglecting the $\mathcal{O}(1/N)$ residual leaves the horizon-free quadratic $\tilde{E}_{\mathrm{stat}}(w) = (1 - w)^2 \mathrm{MSE}_{\mathrm{human}} + w^2(\mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2)$. Since $\mathrm{d}^2\tilde{E}_{\mathrm{stat}}/\mathrm{d}w^2 = 2(\mathrm{MSE}_{\mathrm{human}} + \mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2) > 0$, $\tilde{E}_{\mathrm{stat}}(w)$ is strictly convex and attains its unique global minimum where $\mathrm{d}\tilde{E}_{\mathrm{stat}}/\mathrm{d}w = 0$, giving \eqref{eq:w_cum_opt_closed} and $\tilde{E}_{\mathrm{stat}}^*$.
+Express \eqref{eq:static_error} directly in cumulative weight $w \equiv w_{\mathrm{cum}} \in [0, 1]$ so $(1-\alpha)^T = 1 - w$. Neglecting the $\mathcal{O}(1/N)$ residual leaves the horizon-free quadratic $\tilde{E}_{\mathrm{stat}}(w) = \allowbreak (1 - w)^2 \mathrm{MSE}_{\mathrm{human}} + \allowbreak w^2(\mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2)$. Since $\mathrm{d}^2\tilde{E}_{\mathrm{stat}}/\mathrm{d}w^2 = \allowbreak 2(\mathrm{MSE}_{\mathrm{human}} + \allowbreak \mu_{\mathrm{AI}}^2 + \allowbreak \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2) > 0$, $\tilde{E}_{\mathrm{stat}}(w)$ is strictly convex and attains its unique global minimum where $\mathrm{d}\tilde{E}_{\mathrm{stat}}/\mathrm{d}w = 0$, giving \eqref{eq:w_cum_opt_closed} and $\tilde{E}_{\mathrm{stat}}^*$.
 \end{proof}
 Under baseline parameters, the omitted $\mathcal{O}(1/N)$ term is $\le 0.004$ across topologies ($\le 0.002$ on WS/ER), finite-$N$ exact \eqref{eq:static_error} optima vary by $<0.02\%$ across $T \in \{10, 30, 60\}$, and as $w \to 1$ static error approaches the common-mode monoculture ceiling $\mu_{\mathrm{AI}}^2 + \rho_{\mathrm{AI}} \sigma_{\mathrm{AI}}^2 = \allowbreak 18.400$ ($18.402$ with $1/N$ residual).
 
@@ -291,12 +292,12 @@ At $\alpha = 0$, lazy random-walk matrices ($W_{ii} = 0.5, W_{ij} = 0.5/d_i$) co
 \label{sec:methodology}
 
 \subsection{Simulation Framework and Reproducibility}
-All simulations run on $N = 1,000$ agents over connected undirected graphs $G = (V, E)$ in Python (Python 3.14.7, NetworkX 3.7, NumPy 2.5.4, SciPy 1.18.1) \cite{hagberg2008exploring}, unified under a single replication script ({\fontseries{m}\selectfont\texttt{reproduce\_all.py}}) totaling $294,700$ simulated trajectory runs.\footnote{Complete replication code, pinned environment dependencies, and raw JSON outputs are archived at {\fontseries{m}\selectfont\url{https://github.com/Ashuraj-Herode22/algorithmic-monoculture-sim}}.}
+All simulations run on $N = 1,000$ agents over connected undirected graphs $G = (V, E)$ in Python (Python 3.14.7, NetworkX 3.7, NumPy 2.5.4, SciPy 1.18.1) \cite{hagberg2008exploring}, unified under the replication script {\fontseries{m}\selectfont\texttt{reproduce\_\allowbreak all.py}} totaling $294,700$ simulated trajectory runs.\footnote{Complete replication code, pinned environment dependencies, and raw JSON outputs are archived at {\fontseries{m}\selectfont\url{https://github.com/Ashuraj-Herode22/algorithmic-monoculture-sim}}.}
 \begin{itemize}
-    \item \textbf{Experiment 1 (Core Reliance Sweep, $99,000$ runs):} 10 non-zero reliance weights ($\alpha \in \{0.1, \dots, 1.0\}$) $\times$ 3 AI correlations ($\rho_{\mathrm{AI}} \in \{0.00, 0.50, 0.90\}$) $\times$ 3 topologies (WS, ER, BA) $\times$ 1,000 trials ($90,000$ runs) plus $9,000$ $\alpha = 0$ baseline trials (one representative $K=1,000$ control arm per topology, or $K=3,000$ pooled, is tabulated in Table~\ref{tab:macro_results}).
-    \item \textbf{Experiment 2 (Extended Human Correlation Sweep, $140,000$ runs):} Evaluated on WS across 20 reliance levels (11 fine steps in $[0.00, 0.10]$ at $0.01$ increments and 9 coarse steps in $[0.20, 1.00]$) $\times$ 7 human correlations ($\rho_h \in \{0.00, 0.02, 0.05, 0.10, 0.20, 0.35, 0.50\}$) at $\rho_{\mathrm{AI}} = 0.90$ ($K = 1,000$ trials), recording crowd MSE, belief diversity, and average inside-network individual MSE.
+    \item \textbf{Experiment 1 (Core Reliance Sweep, $99,000$ runs):} 10 non-zero reliance weights ($\alpha \in \{0.1, \allowbreak \dots, \allowbreak 1.0\}$) $\times$ 3 AI correlations ($\rho_{\mathrm{AI}} \in \{0.00, \allowbreak 0.50, \allowbreak 0.90\}$) $\times$ 3 topologies (WS, ER, BA) $\times$ 1,000 trials ($90,000$ runs) plus $9,000$ $\alpha = 0$ baseline trials (one representative $K=1,000$ control arm per topology, or $K=3,000$ pooled, is tabulated in Table~\ref{tab:macro_results}).
+    \item \textbf{Experiment 2 (Extended Human Correlation Sweep, $140,000$ runs):} Evaluated on WS across 20 reliance levels (11 fine steps in $[0.00, 0.10]$ at $0.01$ increments and 9 coarse steps in $[0.20, 1.00]$) $\times$ 7 human correlations ($\rho_h \in \{0.00, \allowbreak 0.02, \allowbreak 0.05, \allowbreak 0.10, \allowbreak 0.20, \allowbreak 0.35, \allowbreak 0.50\}$) at $\rho_{\mathrm{AI}} = 0.90$ ($K = 1,000$ trials), recording crowd MSE, belief diversity, and average inside-network individual MSE.
     \item \textbf{Experiment 3 (Paired Dynamic vs.\ Static Persistence, $40,000$ trajectory arms):} Paired Monte Carlo evaluation across 20,000 iterations on WS ($\rho_{\mathrm{AI}} = 0.90, \rho_h = 0.00$, 20 $\alpha$ levels $\times$ 1,000 paired priors).
-    \item \textbf{Experiment 4 (Sensitivity, Fresh Graphs, HHI MC, AR(1) \& Tail Checks, $15,700$ runs):} Varies $\sigma_{\mathrm{AI}}/\sigma_h \in \{0.15, 0.267, 0.50, 0.80\}$, $\mu_{\mathrm{AI}}/\sigma_{\mathrm{AI}} \in \{0.00, 0.25, 0.50, 1.00\}$, $T \in \{10, 30, 60\}$ ($K=500$), and $N \in \{200, 500, 1000, 2500\}$ ($K=500$). To validate fixed-seed and analytical assumptions, we additionally run: (i)~fresh random graph resampling ($K = 300$ distinct graphs per cell across WS/ER/BA and $\alpha \in \{0.0, 0.4, 1.0\}$, $2,700$ runs), (ii)~multinomial random vendor assignment Monte Carlo for the HHI oligopoly formula ($K = 1,000$ across 4 market structures, $4,000$ runs), and (iii)~AR(1) persistence ($\phi \in \{0.0, 0.50, 0.80, 0.95, 1.0\}$, $K=500$) plus Student-$t$ ($\nu=4$, variance-matched) sample-median aggregation checks ($3,500$ runs total).
+    \item \textbf{Experiment 4 (Sensitivity \& Robustness, $15,700$ runs):} Varies $\sigma_{\mathrm{AI}}/\sigma_h \in \{0.15, \allowbreak 0.267, \allowbreak 0.50, \allowbreak 0.80\}$, $\mu_{\mathrm{AI}}/\sigma_{\mathrm{AI}} \in \{0.00, \allowbreak 0.25, \allowbreak 0.50, \allowbreak 1.00\}$, horizons $T \in \{10, \allowbreak 30, \allowbreak 60\}$ ($K=500$), and crowd sizes $N \in \{200, \allowbreak 500, \allowbreak 1000, \allowbreak 2500\}$ ($K=500$). Supplementary checks run: (i)~fresh random graphs ($K = 300$ distinct graphs per cell across WS/ER/BA and $\alpha \in \{0.0, \allowbreak 0.4, \allowbreak 1.0\}$, $2,700$ runs); (ii)~multinomial random vendor assignment Monte Carlo for the HHI formula ($K = 1,000$ across 4 market structures, $4,000$ runs); and (iii)~AR(1) persistence ($\phi \in \{0.0, \allowbreak 0.50, \allowbreak 0.80, \allowbreak 0.95, \allowbreak 1.0\}$, $K=500$) plus variance-matched Student-$t$ ($\nu=4$) median aggregation checks ($3,500$ runs total).
 \end{itemize}
 Baseline runs use fixed topology seeds (WS 42: $k=6, p=0.1$; ER 43: $p=0.05$; BA 42: $m=3$; plus BA seed 44 sensitivity check), while Experiment~4 resamples random graphs directly. Social optima use bounded Brent optimization ({\fontseries{m}\selectfont\texttt{scipy.optimize.\allowbreak minimize\_scalar}}) over $w_{\mathrm{cum}} \in [0, 1)$.
 
@@ -326,7 +327,7 @@ Matrices $\mathbf{W}$ assign uniform lazy random-walk weights $W_{ii} = 0.5$ and
 \caption{Pooled Simulation Results ($N = 1,000, T = 30, K = 1,000$ Trials per Topology, $\rho_h = 0$). Six representative reliance rows from the 10-level sweep are shown alongside the $\rho_{\mathrm{AI}}$-independent $\alpha = 0.0$ control ($K=1,000$ per topology; $K=3,000$ pooled). Omnibus goodness-of-fit across all 30 non-zero cells yields $\chi^2 = 29.94$ ($\mathrm{df} = 30, p = 0.47$; displayed 18-cell subset $\chi^2 = 14.14, p = 0.72$).}
 \label{tab:macro_results}
 \scriptsize
-\setlength{\tabcolsep}{3.8pt}
+\setlength{\tabcolsep}{2.6pt}
 \begin{tabular}{@{}lccccccccc@{}}
 \toprule
 \textbf{Reliance} & \multicolumn{2}{c}{\textbf{Polyculture ($\rho_{\mathrm{AI}} = 0.00$)}} & \multicolumn{2}{c}{\textbf{Multi-Model ($\rho_{\mathrm{AI}} = 0.50$)}} & \multicolumn{2}{c}{\textbf{Monopoly ($\rho_{\mathrm{AI}} = 0.90$)}} & \multicolumn{3}{c}{\textbf{Analytical Theory ($T=30$)}} \\
@@ -369,7 +370,7 @@ Barab\'asi-Albert (BA) & $0.561 \pm 0.025$ & $19.601 \pm 0.830$ & $34.9\times$ &
 \end{table}
 
 \subsection{Collective Error Escalation Under Uncorrelated Priors}
-Figure~\ref{fig:phase_transition}, Table~\ref{tab:macro_results}, and Table~\ref{tab:top_ratios} present Experiment~1 ($\rho_h = 0$, $99,000$ trials). At $\alpha = 0.0$, unassisted deliberation achieves $0.345 \pm 0.010$ pooled crowd MSE ($0.236 \pm 0.010$ on WS, $1.468 \pm 0.011$ WS diversity; $0.239 \pm 0.010$ on ER; $0.561 \pm 0.025$ on BA, matching Section~\ref{sec:theoretical_framework} spectral values within $1.0\text{ SEM}$). Additional BA seed 44 checking gives $0.562$ (100-graph ensemble expectation $0.536 \pm 0.029$).
+Figure~\ref{fig:phase_transition}, Table~\ref{tab:macro_results}, and Table~\ref{tab:top_ratios} present Experiment~1 ($\rho_h = 0$, $99,000$ trials). At $\alpha = 0.0$, unassisted deliberation achieves $0.345 \pm 0.010$ pooled crowd MSE ($0.236 \pm 0.010$ on WS, $1.468 \pm 0.011$ WS diversity; $0.239 \pm 0.010$ on ER; $0.561 \pm 0.025$ on BA, matching Section~\ref{sec:theoretical_framework} spectral values within $1.0\text{ SEM}$). Analytical BA seed 44 checking gives $0.562$ (fresh-graph $K=300$ BA Monte Carlo gives $0.585 \pm 0.056$).
 
 Strictly under the $\rho_h = 0$ uncorrelated-crowd boundary, imposing strongly correlated advice ($\rho_{\mathrm{AI}} = 0.90$, Fig.~\ref{fig:phase_transition}c) elevates pooled collective error from $0.345$ to $18.816 \pm 0.462$ ($\sim 54.5\times$ pooled, matching the $54.4\times$ theoretical ratio $18.402/0.338$). As Table~\ref{tab:top_ratios} shows, per-topology escalation spans $34.9\times$ on BA, $75.3\times$ on ER, and $79.9\times$ on WS. Across all reliance levels $\alpha \ge 0.1$, topology trajectories collapse onto the shared analytical curve ($\alpha=0.1$: $4.436 \pm 0.065$ vs.\ $4.425$; $\alpha=0.6$: $10.216 \pm 0.237$ vs.\ $10.172$; 30-cell $\chi^2 = 29.94, p = 0.47$).
 
@@ -433,7 +434,7 @@ $0.50$ & $112.61$ & $0.093$/$94.6$/$95.9$/$1.01$($4.00$) & $0.063$/$86.0$/$86.0$
 \end{table}
 
 \subsection{Regime Sign-Flip Across Extended Human Correlations and Persistence}
-Figure~\ref{fig:optimal_tradeoff} and Table~\ref{tab:dynamic_vs_static} anchor the central regime transition across $\rho_h \in [0.00, 0.50]$. Below the $8.1\%$ threshold (Fig.~\ref{fig:optimal_tradeoff}a), full AI reliance harms collective accuracy; above $\rho_h^* \approx 8.1\%$ (across empirically typical $\rho_h \in [0.10, 0.50]$, Fig.~\ref{fig:optimal_tradeoff}b), even full AI outperforms unassisted crowds ($18.40$ vs.\ $22.71\text{--}112.61$), while interior hybrid optima cut MSE by $83.2\%\text{--}95.9\%$ in the dynamic regime ($w_{\mathrm{cum}}^* \in [82.3\%, 94.6\%]$) and $55.2\%\text{--}86.0\%$ under static persistence ($w_{\mathrm{cum}}^* \in [55.2\%, 86.0\%]$).
+Figure~\ref{fig:optimal_tradeoff} and Table~\ref{tab:dynamic_vs_static} anchor the central regime transition across $\rho_h \in [0.00, 0.50]$. Below the $8.1\%$ threshold (Fig.~\ref{fig:optimal_tradeoff}a), full AI reliance harms collective accuracy; above $\rho_h^* \approx 8.1\%$ (across empirically typical $\rho_h \in [0.10, 0.50]$, Fig.~\ref{fig:optimal_tradeoff}b), even full AI outperforms unassisted crowds ($18.40$ vs.\ $22.71\text{--}112.61$), while interior hybrid optima cut MSE by $83.2\%\text{--}95.9\%$ in the dynamic regime ($w_{\mathrm{cum}}^* \in \allowbreak [82.3\%, 94.6\%]$) and $55.2\%\text{--}86.0\%$ under static persistence ($w_{\mathrm{cum}}^* \in \allowbreak [55.2\%, 86.0\%]$).
 
 Across paired persistence arms at $\rho_h = 0$ (Fig.~\ref{fig:static_vs_dynamic}), dynamic updates damp shared variance via EMA factor $\alpha(1 - (1-\alpha)^{2T})/\allowbreak(2-\alpha) \approx \alpha/(2-\alpha)$ ($19$-fold attenuation at $\alpha=0.10$). Under static task-persistent errors, temporal averaging vanishes: optimal cumulative reliance falls to the Proposition~\ref{prop:horizon_invariance} asymptote ($20.4\%\text{--}86.0\%$ across $\rho_h \in [0.02, 0.50]$), and even $\alpha = 0.10$ ($w_{\mathrm{cum}} = 95.8\%$ at $\rho_h=0$) drives analytical static error to $16.875$ (MC $15.915 \pm 0.673$, $91.7\%$ of the $18.402$ ceiling).
 
@@ -444,7 +445,7 @@ Importing these isolated single-agent rules (denoted collectively as $\alpha_{\m
 \begin{equation}
 \mathcal{R}_{\mathrm{overshoot}} \equiv \frac{E(\alpha_{\mathrm{isolated}}^{\mathrm{bench}}, \rho_{\mathrm{AI}}, \rho_h, T)}{\min_{\alpha \in [0, 1]} E(\alpha, \rho_{\mathrm{AI}}, \rho_h, T)}.
 \end{equation}
-Conceptually, $\mathcal{R}_{\mathrm{overshoot}}$ measures a non-strategic benchmark-transfer loss and is distinct from game-theoretic Price of Anarchy ($\mathrm{PoA}$) bounds over strategic Nash equilibria \cite{koutsoupias1999worst, roughgarden2002bad, baek2025strategic, kleinberg2026price}. As Table~\ref{tab:dynamic_vs_static} reports, private-benchmark adoption causes severe overshoot at low-to-moderate human correlation ($\mathcal{R}_{\mathrm{overshoot}} = 4.14\times$ static and $1.97\times$ dynamic at $\rho_h = 0.02$; $1.21\times$ static at $\rho_h = 0.20$), diminishing as highly correlated crowds ($\rho_h \ge 0.35$) genuinely benefit from heavy reliance ($1.03\times\text{--}1.08\times$).
+Conceptually, $\mathcal{R}_{\mathrm{overshoot}}$ measures non-strategic benchmark-transfer loss, distinct from game-theoretic Price of Anarchy ($\mathrm{PoA}$) bounds over strategic Nash equilibria \cite{koutsoupias1999worst, roughgarden2002bad, baek2025strategic, kleinberg2026price}. As Table~\ref{tab:dynamic_vs_static} shows, private-benchmark adoption causes severe overshoot at low-to-moderate human correlation ($\mathcal{R}_{\mathrm{overshoot}} = \allowbreak 4.14\times$ static, $1.97\times$ dynamic at $\rho_h = 0.02$; $1.21\times$ static at $\rho_h = 0.20$), falling toward $1.03\times\text{--}1.08\times$ when $\rho_h \ge 0.35$.
 
 \begin{figure*}[!t]
 \centering
@@ -483,21 +484,21 @@ $T = 60$ (Exact \eqref{eq:static_error}) & $0.008$ & $38.4\%$ & $7.06$ & $38.4\%
 \subsection{Dimensionless Sensitivity and Horizon Invariance}
 Experiment~4 (Fig.~\ref{fig:sensitivity}, Table~\ref{tab:sensitivity}) verifies robustness beyond a single parameter point. Varying the noise ratio $\sigma_{\mathrm{AI}}/\sigma_h$ from $0.15$ to $0.80$ (with $\mu_{\mathrm{AI}}/\sigma_{\mathrm{AI}} = 0.50$ fixed) maintains strictly interior optima ($w_{\mathrm{cum}}^* \in [6.5\%, 66.3\%]$) and widens overshoot monotonically from $1.43\times$ to $4.98\times$. Separately, varying the directional bias ratio $\mu_{\mathrm{AI}}/\sigma_{\mathrm{AI}}$ from $0.00$ to $1.00$ (with $\sigma_{\mathrm{AI}}/\sigma_h = 0.267$ fixed) shifts $w_{\mathrm{cum}}^*$ from $44.3\%$ to $27.4\%$ and expands overshoot monotonically from $1.97\times$ to $2.82\times$.
 
-Direct evaluation of exact finite-time equations \eqref{eq:static_error}--\eqref{eq:w_cum_opt_closed} provides the rigorous confirmation of Proposition~\ref{prop:horizon_invariance}: optimal cumulative reliance holds invariant within $<0.02\%$ at $w_{\mathrm{cum}}^* = 38.4\%$ (MSE $7.065$) across $T \in \{10, 30, 60\}$ while $\alpha^*$ scales inversely with $T$ ($4.73\% \to 1.60\% \to 0.80\%$). Accompanying $K = 500$ Monte Carlo realizations ($6.75 \pm 0.43$, $6.83 \pm 0.45$, and $7.55 \pm 0.48$, SEM $\sim 6\%$) remain consistent with this exact invariance within sampling variation. Across crowd sizes $N \in \{200, 500, 1000, 2500\}$ at $\rho_h = 0$, unassisted WS error drops as $1/N$ from $1.142$ (MC $1.20 \pm 0.07$) to $0.091$ (MC $0.091 \pm 0.005$), whereas monopoly monoculture stays anchored near $18.40$.
+Direct evaluation of exact finite-time equations \eqref{eq:static_error}--\eqref{eq:w_cum_opt_closed} provides the rigorous confirmation of Proposition~\ref{prop:horizon_invariance}: optimal cumulative reliance holds invariant within $<0.02\%$ at $w_{\mathrm{cum}}^* = 38.4\%$ (MSE $7.065$) across $T \in \{10, 30, 60\}$ while $\alpha^*$ scales inversely with $T$ ($4.73\% \to 1.60\% \to 0.80\%$). Accompanying $K = 500$ Monte Carlo realizations ($6.75 \pm 0.40$, $7.43 \pm 0.42$, and $7.62 \pm 0.46$, SEM $\sim 6\%$) remain consistent with this exact invariance within sampling variation. Across crowd sizes $N \in \{200, \allowbreak 500, \allowbreak 1000, \allowbreak 2500\}$ at $\rho_h = 0$, unassisted WS error drops as $1/N$ from $1.142$ (MC $1.12 \pm 0.07$) to $0.091$ (MC $0.092 \pm 0.006$), whereas monopoly monoculture stays anchored near $18.40$.
 
 \subsection{Robustness Validation: Fresh Graphs, HHI MC, AR(1) \& Tails}
 Three additional checks validate structural simplifying assumptions:
 \begin{itemize}
     \item \textbf{Fresh Random Graphs per Trial ($K = 300$):} Resampling distinct graphs on every run closely matches fixed-seed trials, e.g., at $\alpha = 0.4$ ($\rho_{\mathrm{AI}} = 0.90, \rho_h = 0$): WS fresh $7.584 \pm 0.569$ vs.\ fixed $8.130$; ER fresh $7.786 \pm 0.577$ vs.\ fixed $7.737$; BA fresh $7.350 \pm 0.509$ vs.\ fixed $7.939$ (BA $\alpha = 0$: fresh $0.585 \pm 0.056$ vs.\ fixed $0.589$).
-    \item \textbf{Multinomial Random-Vendor HHI Validation ($K = 1,000$):} Assigning $N = 1,000$ agents randomly to correlated vendors ($\rho_{\mathrm{within}} = 0.90, \rho_{\mathrm{between}} = 0.50$) closely matches our analytical HHI formula: equal duopoly ($\mathrm{HHI} = 0.500$) MC $15.438 \pm 0.663$ vs.\ $15.205$; equal triopoly ($\mathrm{HHI} = 0.333$) $14.207 \pm 0.598$ vs.\ $14.139$; asymmetric $60\%/25\%/15\%$ triopoly ($\mathrm{HHI} = 0.445$) $14.641 \pm 0.652$ vs.\ $14.853$; and 5-vendor ($\mathrm{HHI} = 0.200$) $12.982 \pm 0.565$ vs.\ $13.287$.
-    \item \textbf{AR(1) Persistence & Heavy-Tail Median Checks ($K = 500$):} Simulating AR(1) common-mode persistence $\eta_{\mathrm{shared}}(t+1) = \phi \eta_{\mathrm{shared}}(t) + \sqrt{1 - \phi^2}\,\xi(t+1)$ on WS at $\alpha = 0.10$ smoothly bridges dynamic ($\phi = 0$: $4.387 \pm 0.168$) through intermediate autocorrelation ($\phi = 0.80$: $7.940 \pm 0.485$; $\phi = 0.95$: $12.555 \pm 0.714$) to static persistence ($\phi = 1.0$: $16.845 \pm 1.003$). Replacing Gaussian errors with variance-matched Student-$t$ ($\nu = 4$) shocks and sample-median aggregation ($\alpha = 1.0, \rho_{\mathrm{AI}} = 0.90$) yields median MSE $18.54 \pm 1.15$ (Gaussian) and $32.76 \pm 14.56$ ($t_4$), confirming that robust medians cannot cancel common-mode bias or shared shocks.
+    \item \textbf{Multinomial Random-Vendor HHI Validation ($K = 1,000$):} Assigning $N = 1,000$ agents randomly to correlated vendors ($\rho_{\mathrm{within}} = 0.90, \rho_{\mathrm{between}} = 0.50$) closely matches our analytical HHI formula: equal duopoly ($\mathrm{HHI} = \allowbreak 0.500$) MC $15.438 \pm 0.663$ vs.\ $15.205$; equal triopoly ($\mathrm{HHI} = \allowbreak 0.333$) $14.207 \pm 0.598$ vs.\ $14.139$; asymmetric $60\%/25\%/15\%$ triopoly ($\mathrm{HHI} = \allowbreak 0.445$) $14.641 \pm 0.652$ vs.\ $14.853$; and 5-vendor ($\mathrm{HHI} = \allowbreak 0.200$) $12.982 \pm 0.565$ vs.\ $13.287$.
+    \item \textbf{AR(1) Persistence \& Heavy-Tail Median Checks ($K = 500$):} Simulating AR(1) common-mode persistence $\eta_{\mathrm{shared}}(t+1) = \allowbreak \phi \eta_{\mathrm{shared}}(t) + \allowbreak \sqrt{1 - \phi^2}\,\xi(t+1)$ on WS at $\alpha = 0.10$ smoothly bridges dynamic ($\phi = 0$: $4.387 \pm 0.168$) through intermediate autocorrelation ($\phi = 0.80$: $7.940 \pm 0.485$; $\phi = 0.95$: $12.555 \pm 0.714$) to static persistence ($\phi = 1.0$: $16.845 \pm 1.003$). Replacing Gaussian errors with variance-matched Student-$t$ ($\nu = 4$) shocks and sample-median aggregation ($\alpha = 1.0, \rho_{\mathrm{AI}} = 0.90$) yields median MSE $18.54 \pm 1.15$ (Gaussian) and $32.76 \pm 14.56$ ($t_4$), confirming that robust medians cannot cancel common-mode bias or shared shocks.
 \end{itemize}
 
 \section{Discussion and Sociotechnical Governance}
 \label{sec:discussion}
 
 \subsection{Individual Auditing vs.\ Collective Integrity}
-Standard evaluation pipelines measure isolated model accuracy. Inside social networks, isolated benchmarks miss two opposing realities. When human priors are independent ($\rho_h = 0$), peer pooling already reduces an average member's error from $225.0$ to $1.70$ on WS; adding a strongly correlated model ($\rho_{\mathrm{AI}} = 0.90$) raises both individual and collective error inside the network by more than $10\times$. Conversely, when human groups share substantial pre-existing correlations ($\rho_h \in [0.10, 0.50]$), moderate hybrid reliance ($\alpha^* \approx 0.04\text{--}0.09$) genuinely lowers both individual and collective error below unassisted deliberation, provided groups avoid overshooting into pure reliance.
+Standard evaluation pipelines measure isolated model accuracy. Inside social networks, isolated benchmarks miss two opposing realities. When human priors are independent ($\rho_h = 0$), peer pooling already reduces an average member's error from $225.0$ to $1.70$ analytically ($1.69 \pm 0.01$ empirical) on WS; adding a strongly correlated model ($\rho_{\mathrm{AI}} = 0.90$) raises both individual and collective error inside the network by more than $10\times$. Conversely, when human groups share substantial pre-existing correlations ($\rho_h \in [0.10, 0.50]$), moderate hybrid reliance ($\alpha^* \approx 0.04\text{--}0.09$) genuinely lowers both individual and collective error below unassisted deliberation, provided groups avoid overshooting into pure reliance.
 
 \subsection{Algorithmic Diversity and Institutional Safeguards}
 Maintaining distributed crowd wisdom requires monitoring prediction diversity alongside individual accuracy. Conditional on frontier vendors sharing overlapping pre-training data ($\rho_{\mathrm{between}} \gg 0$), spreading procurement across competing providers offers weak systemic insurance (the Oligopoly Trap). Organizations seeking stronger decorrelation should mix distinct model architectures and training recipes, partition Retrieval-Augmented Generation (RAG) corpora across units, and preserve independent human priors through two-stage blind elicitation, recording unassisted estimates $x_i(0)$ before revealing AI outputs.
@@ -505,7 +506,7 @@ Maintaining distributed crowd wisdom requires monitoring prediction diversity al
 When teams maintain unassisted audit nodes ($\alpha_i = 0$) inside a connected network, passive peers still absorb external bias unless anchored directly to independent judgments:
 \begin{remark}[Asymptotic Bias Absorption Under Passive Nodes]
 \label{rem:bias_absorption}
-Consider noise-free persistent bias $\mu_{\mathrm{AI}}$ with heterogeneous adoption matrix $\mathbf{D}_\alpha = \mathrm{diag}(\alpha_1, \dots, \alpha_N) \neq \mathbf{0}$ over an irreducible row-stochastic matrix $\mathbf{W}$ having positive self-weights ($W_{ii} > 0$) and at least one passive node ($\alpha_i = 0$). Writing deviation $\mathbf{z}(t) = \mathbf{x}(t) - (\theta + \mu_{\mathrm{AI}})\mathbf{1}$ reduces \eqref{eq:hybrid_degroot} to $\mathbf{z}(t+1) = (\mathbf{I} - \mathbf{D}_\alpha)\mathbf{W}\mathbf{z}(t)$. By the Perron-Frobenius theorem, irreducibility of $\mathbf{W}$ and $\mathbf{D}_\alpha \neq \mathbf{0}$ ensure spectral radius $r_{\mathrm{sp}}((\mathbf{I} - \mathbf{D}_\alpha)\mathbf{W}) < 1$ (while passive self-weights ensure $r_{\mathrm{sp}} > 0$), so all passive nodes absorb $\mu_{\mathrm{AI}}$ over e-folding timescale $\tau_{\mathrm{abs}} = -1/\ln(r_{\mathrm{sp}}((\mathbf{I} - \mathbf{D}_\alpha)\mathbf{W}))$. Permanent bias attenuation therefore requires positive Friedkin-Johnsen self-anchoring weight $\gamma_i \in (0, 1]$ on initial private estimates $x_i(0)$ \cite{friedkin1990social, proskurnikov2017tutorial} rather than network-severing isolation. Because anchored auditors forgo private AI variance reduction, sustaining them requires incentive decoupling from single-user metrics.
+Consider noise-free persistent bias $\mu_{\mathrm{AI}}$ with heterogeneous adoption matrix $\mathbf{D}_\alpha = \allowbreak \mathrm{diag}(\alpha_1, \dots, \alpha_N) \neq \mathbf{0}$ over an irreducible row-stochastic matrix $\mathbf{W}$ having positive self-weights ($W_{ii} > 0$) and at least one passive node ($\alpha_i = 0$). Writing deviation $\mathbf{z}(t) = \mathbf{x}(t) - (\theta + \mu_{\mathrm{AI}})\mathbf{1}$ reduces \eqref{eq:hybrid_degroot} to $\mathbf{z}(t+1) = (\mathbf{I} - \mathbf{D}_\alpha)\mathbf{W}\mathbf{z}(t)$. By the Perron-Frobenius theorem, irreducibility of $\mathbf{W}$ and $\mathbf{D}_\alpha \neq \mathbf{0}$ ensure spectral radius $r_{\mathrm{sp}}((\mathbf{I} - \mathbf{D}_\alpha)\mathbf{W}) < 1$ (while passive self-weights ensure $r_{\mathrm{sp}} > 0$), so all passive nodes absorb $\mu_{\mathrm{AI}}$ over e-folding timescale $\tau_{\mathrm{abs}} = \allowbreak -1/\ln(r_{\mathrm{sp}}((\mathbf{I} - \mathbf{D}_\alpha)\mathbf{W}))$. Permanent bias attenuation therefore requires positive Friedkin-Johnsen self-anchoring weight $\gamma_i \in (0, 1]$ on initial private estimates $x_i(0)$ \cite{friedkin1990social, proskurnikov2017tutorial} rather than network-severing isolation. Because anchored auditors forgo private AI variance reduction, sustaining them requires incentive decoupling from single-user metrics.
 \end{remark}
 
 \section{Limitations and Open Questions}
@@ -535,49 +536,49 @@ A.~Herode conceived the research problem, derived the mathematical framework, en
 The authors declare that they have no competing financial or non-financial interests relevant to the content of this article.
 
 \section*{Data and Code Availability}
-Complete replication code, pinned dependencies, generated figure assets, and master JSON simulation outputs are openly archived at {\fontseries{m}\selectfont\url{https://github.com/Ashuraj-Herode22/algorithmic-monoculture-sim}}.
+Complete replication code, pinned dependencies, figure assets, and master JSON simulation outputs are openly archived on GitHub: \allowbreak {\fontseries{m}\selectfont\url{https://github.com/Ashuraj-Herode22/algorithmic-monoculture-sim}}.
 
 \begin{thebibliography}{00}
 \sloppy
 
 \bibitem{galton1907vox}
-F. Galton, ``Vox populi,'' \emph{Nature}, vol. 75, no. 1949, pp. 450--451, Mar. 1907, doi: 10.1038/075450a0.
+F. Galton, ``Vox populi,'' \emph{Nature}, vol. 75, no. 1949, pp. 450--451, Mar. 1907, doi: 10.1038/\allowbreak 075450a0.
 
 \bibitem{surowiecki2004wisdom}
 J. Surowiecki, \emph{The Wisdom of Crowds: Why the Many Are Smarter Than the Few and How Collective Wisdom Shapes Business, Economies, Societies, and Nations}. New York, NY, USA: Doubleday, 2004.
 
 \bibitem{ladha1992condorcet}
-K. K. Ladha, ``The Condorcet jury theorem, free speech, and correlated votes,'' \emph{Amer. J. Polit. Sci.}, vol. 36, no. 3, pp. 617--634, Aug. 1992, doi: 10.2307/2111584.
+K. K. Ladha, ``The Condorcet jury theorem, free speech, and correlated votes,'' \emph{Amer. J. Polit. Sci.}, vol. 36, no. 3, pp. 617--634, Aug. 1992, doi: 10.2307/\allowbreak 2111584.
 
 \bibitem{krogh1995neural}
 A. Krogh and J. Vedelsby, ``Neural network ensembles, cross validation, and active learning,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 7, pp. 231--238, 1995.
 
 \bibitem{ueda1996generalization}
-N. Ueda and R. Nakano, ``Generalization error of ensemble estimators,'' in \emph{Proc. IEEE Int. Conf. Neural Netw. (ICNN)}, vol. 1, pp. 90--95, Jun. 1996, doi: 10.1109/ICNN.1996.548872.
+N. Ueda and R. Nakano, ``Generalization error of ensemble estimators,'' in \emph{Proc. IEEE Int. Conf. Neural Netw. (ICNN)}, vol. 1, pp. 90--95, Jun. 1996, doi: 10.1109/\allowbreak ICNN.1996.548872.
 
 \bibitem{brown2005diversity}
-G. Brown, J. Wyatt, R. Harris, and X. Yao, ``Diversity creation methods: A survey and categorisation,'' \emph{Inf. Fusion}, vol. 6, no. 1, pp. 5--20, Mar. 2005, doi: 10.1016/j.inffus.2004.04.004.
+G. Brown, J. Wyatt, R. Harris, and X. Yao, ``Diversity creation methods: A survey and categorisation,'' \emph{Inf. Fusion}, vol. 6, no. 1, pp. 5--20, Mar. 2005, doi: 10.1016/\allowbreak j.inffus.2004.04.004.
 
 \bibitem{page2007difference}
 S. E. Page, \emph{The Difference: How the Power of Diversity Creates Better Groups, Firms, Schools, and Societies}. Princeton, NJ, USA: Princeton University Press, 2007.
 
 \bibitem{davisstober2014when}
-C. P. Davis-Stober, D. V. Budescu, J. Dana, and S. B. Broomell, ``When is a crowd wise?'' \emph{Decision}, vol. 1, no. 2, pp. 79--101, Jun. 2014, doi: 10.1037/dec0000004.
+C. P. Davis-Stober, D. V. Budescu, J. Dana, and S. B. Broomell, ``When is a crowd wise?'' \emph{Decision}, vol. 1, no. 2, pp. 79--101, Jun. 2014, doi: 10.1037/\allowbreak dec0000004.
 
 \bibitem{lorenz2011social}
-J. Lorenz, H. Rauhut, F. Schweitzer, and D. Helbing, ``How social influence can undermine the wisdom of crowd effect,'' \emph{Proc. Natl. Acad. Sci. USA}, vol. 108, no. 22, pp. 9020--9025, May 2011, doi: 10.1073/pnas.1008636108.
+J. Lorenz, H. Rauhut, F. Schweitzer, and D. Helbing, ``How social influence can undermine the wisdom of crowd effect,'' \emph{Proc. Natl. Acad. Sci. USA}, vol. 108, no. 22, pp. 9020--9025, May 2011, doi: 10.1073/\allowbreak pnas.1008636108.
 
 \bibitem{becker2017network}
-J. Becker, D. Brackbill, and D. Centola, ``Network dynamics of social influence in the wisdom of crowds,'' \emph{Proc. Natl. Acad. Sci. USA}, vol. 114, no. 26, pp. E5070--E5076, Jun. 2017, doi: 10.1073/pnas.1615978114.
+J. Becker, D. Brackbill, and D. Centola, ``Network dynamics of social influence in the wisdom of crowds,'' \emph{Proc. Natl. Acad. Sci. USA}, vol. 114, no. 26, pp. E5070--E5076, Jun. 2017, doi: 10.1073/\allowbreak pnas.1615978114.
 
 \bibitem{bommasani2022opportunities}
 R. Bommasani \emph{et al.}, ``On the opportunities and risks of foundation models,'' \emph{arXiv preprint arXiv:2108.07258}, 2022.
 
 \bibitem{burton2024large}
-J. W. Burton \emph{et al.}, ``How large language models can reshape collective intelligence,'' \emph{Nature Hum. Behav.}, vol. 8, no. 9, pp. 1643--1655, Sep. 2024, doi: 10.1038/s41562-024-01959-9.
+J. W. Burton \emph{et al.}, ``How large language models can reshape collective intelligence,'' \emph{Nature Hum. Behav.}, vol. 8, no. 9, pp. 1643--1655, Sep. 2024, doi: 10.1038/\allowbreak s41562-024-01959-9.
 
 \bibitem{kleinberg2021algorithmic}
-J. Kleinberg and M. Raghavan, ``Algorithmic monoculture and social welfare,'' \emph{Proc. Natl. Acad. Sci. USA}, vol. 118, no. 22, p. e2018340118, Jun. 2021, doi: 10.1073/pnas.2018340118.
+J. Kleinberg and M. Raghavan, ``Algorithmic monoculture and social welfare,'' \emph{Proc. Natl. Acad. Sci. USA}, vol. 118, no. 22, p. e2018340118, Jun. 2021, doi: 10.1073/\allowbreak pnas.2018340118.
 
 \bibitem{kim2025correlated}
 E. M. Kim, A. Garg, K. Peng, and N. Garg, ``Correlated errors in large language models,'' in \emph{Proc. 42nd Int. Conf. Mach. Learn. (ICML)}, PMLR vol. 267, pp. 30038--30066, Jul. 2025.
@@ -586,79 +587,79 @@ E. M. Kim, A. Garg, K. Peng, and N. Garg, ``Correlated errors in large language 
 F. Wu, E. Black, and V. Chandrasekaran, ``Generative monoculture in large language models,'' in \emph{Proc. 13th Int. Conf. Learn. Represent. (ICLR)}, 2025.
 
 \bibitem{doshi2024generative}
-A. R. Doshi and O. P. Hauser, ``Generative AI enhances individual creativity but reduces the collective diversity of novel content,'' \emph{Sci. Adv.}, vol. 10, no. 28, p. eadn5290, Jul. 2024, doi: 10.1126/sciadv.adn5290.
+A. R. Doshi and O. P. Hauser, ``Generative AI enhances individual creativity but reduces the collective diversity of novel content,'' \emph{Sci. Adv.}, vol. 10, no. 28, p. eadn5290, Jul. 2024, doi: 10.1126/\allowbreak sciadv.adn5290.
 
 \bibitem{padmakumar2024writing}
 V. Padmakumar and H. He, ``Does writing with language models reduce content diversity?'' in \emph{Proc. 12th Int. Conf. Learn. Represent. (ICLR)}, 2024.
 
 \bibitem{anderson2024homogenization}
-B. R. Anderson, J. H. Shah, and M. Kreminski, ``Homogenization effects of large language models on human creative ideation,'' in \emph{Proc. 16th ACM Conf. Creativity Cognit. (C\&C)}, pp. 413--425, Jun. 2024, doi: 10.1145/3635636.3656204.
+B. R. Anderson, J. H. Shah, and M. Kreminski, ``Homogenization effects of large language models on human creative ideation,'' in \emph{Proc. 16th ACM Conf. Creativity Cognit. (C\&C)}, pp. 413--425, Jun. 2024, doi: 10.1145/\allowbreak 3635636.3656204.
 
 \bibitem{watts1998collective}
-D. J. Watts and S. H. Strogatz, ``Collective dynamics of `small-world' networks,'' \emph{Nature}, vol. 393, no. 6684, pp. 440--442, Jun. 1998, doi: 10.1038/30918.
+D. J. Watts and S. H. Strogatz, ``Collective dynamics of `small-world' networks,'' \emph{Nature}, vol. 393, no. 6684, pp. 440--442, Jun. 1998, doi: 10.1038/\allowbreak 30918.
 
 \bibitem{barabasi1999emergence}
-A.-L. Barab\'asi and R. Albert, ``Emergence of scaling in random networks,'' \emph{Science}, vol. 286, no. 5439, pp. 509--512, Oct. 1999, doi: 10.1126/science.286.5439.509.
+A.-L. Barab\'asi and R. Albert, ``Emergence of scaling in random networks,'' \emph{Science}, vol. 286, no. 5439, pp. 509--512, Oct. 1999, doi: 10.1126/\allowbreak science.286.5439.509.
 
 \bibitem{erdos1959random}
 P. Erd\H{o}s and A. R\'enyi, ``On random graphs I,'' \emph{Publ. Math. Debrecen}, vol. 6, pp. 290--297, 1959.
 
 \bibitem{golub2010naive}
-B. Golub and M. O. Jackson, ``Na\"ive learning in social networks and the wisdom of crowds,'' \emph{Amer. Econ. J. Microecon.}, vol. 2, no. 1, pp. 112--149, Feb. 2010, doi: 10.1257/mic.2.1.112.
+B. Golub and M. O. Jackson, ``Na\"ive learning in social networks and the wisdom of crowds,'' \emph{Amer. Econ. J. Microecon.}, vol. 2, no. 1, pp. 112--149, Feb. 2010, doi: 10.1257/\allowbreak mic.2.1.112.
 
 \bibitem{zollman2007communication}
-K. J. S. Zollman, ``The communication structure of epistemic communities,'' \emph{Philos. Sci.}, vol. 74, no. 5, pp. 574--587, Dec. 2007, doi: 10.1086/525605.
+K. J. S. Zollman, ``The communication structure of epistemic communities,'' \emph{Philos. Sci.}, vol. 74, no. 5, pp. 574--587, Dec. 2007, doi: 10.1086/\allowbreak 525605.
 
 \bibitem{soll2009strategies}
-J. B. Soll and R. P. Larrick, ``Strategies for revising judgment: How (and how well) people use others' opinions,'' \emph{J. Exp. Psychol. Learn. Mem. Cogn.}, vol. 35, no. 3, pp. 780--805, May 2009, doi: 10.1037/a0015145.
+J. B. Soll and R. P. Larrick, ``Strategies for revising judgment: How (and how well) people use others' opinions,'' \emph{J. Exp. Psychol. Learn. Mem. Cogn.}, vol. 35, no. 3, pp. 780--805, May 2009, doi: 10.1037/\allowbreak a0015145.
 
 \bibitem{degroot1974reaching}
-M. H. DeGroot, ``Reaching a consensus,'' \emph{J. Amer. Statist. Assoc.}, vol. 69, no. 345, pp. 118--121, Mar. 1974, doi: 10.1080/01621459.1974.10480137.
+M. H. DeGroot, ``Reaching a consensus,'' \emph{J. Amer. Statist. Assoc.}, vol. 69, no. 345, pp. 118--121, Mar. 1974, doi: 10.1080/\allowbreak 01621459.1974.10480137.
 
 \bibitem{friedkin1990social}
 N. E. Friedkin and E. C. Johnsen, ``Social influence and opinions,'' \emph{J. Math. Sociol.}, vol. 15, no. 3--4, pp. 193--206, 1990, doi: 10.1080/\allowbreak 0022250X.1990.9990069.
 
 \bibitem{acemoglu2013opinion}
-D. Acemoglu, G. Como, F. Fagnani, and A. Ozdaglar, ``Opinion fluctuations and disagreement in social networks,'' \emph{Math. Oper. Res.}, vol. 38, no. 1, pp. 1--27, Feb. 2013, doi: 10.1287/moor.1120.0570.
+D. Acemoglu, G. Como, F. Fagnani, and A. Ozdaglar, ``Opinion fluctuations and disagreement in social networks,'' \emph{Math. Oper. Res.}, vol. 38, no. 1, pp. 1--27, Feb. 2013, doi: 10.1287/\allowbreak moor.1120.0570.
 
 \bibitem{kuncheva2003measures}
-L. I. Kuncheva and C. J. Whitaker, ``Measures of diversity in classifier ensembles and their relationship with the ensemble accuracy,'' \emph{Mach. Learn.}, vol. 51, no. 2, pp. 181--207, May 2003, doi: 10.1023/A:1022859003006.
+L. I. Kuncheva and C. J. Whitaker, ``Measures of diversity in classifier ensembles and their relationship with the ensemble accuracy,'' \emph{Mach. Learn.}, vol. 51, no. 2, pp. 181--207, May 2003, doi: 10.1023/\allowbreak A:1022859003006.
 
 \bibitem{hong2004groups}
-L. Hong and S. E. Page, ``Groups of diverse problem solvers can outperform groups of high-ability problem solvers,'' \emph{Proc. Natl. Acad. Sci. USA}, vol. 101, no. 46, pp. 16385--16389, Nov. 2004, doi: 10.1073/pnas.0403723101.
+L. Hong and S. E. Page, ``Groups of diverse problem solvers can outperform groups of high-ability problem solvers,'' \emph{Proc. Natl. Acad. Sci. USA}, vol. 101, no. 46, pp. 16385--16389, Nov. 2004, doi: 10.1073/\allowbreak pnas.0403723101.
 
 \bibitem{mannes2014wisdom}
-A. E. Mannes, J. B. Soll, and R. P. Larrick, ``The wisdom of select crowds,'' \emph{J. Pers. Soc. Psychol.}, vol. 107, no. 2, pp. 276--299, Aug. 2014, doi: 10.1037/a0036677.
+A. E. Mannes, J. B. Soll, and R. P. Larrick, ``The wisdom of select crowds,'' \emph{J. Pers. Soc. Psychol.}, vol. 107, no. 2, pp. 276--299, Aug. 2014, doi: 10.1037/\allowbreak a0036677.
 
 \bibitem{french1956formal}
-J. R. P. French, Jr., ``A formal theory of social power,'' \emph{Psychol. Rev.}, vol. 63, no. 3, pp. 181--194, May 1956, doi: 10.1037/h0046123.
+J. R. P. French, Jr., ``A formal theory of social power,'' \emph{Psychol. Rev.}, vol. 63, no. 3, pp. 181--194, May 1956, doi: 10.1037/\allowbreak h0046123.
 
 \bibitem{acemoglu2011opinion}
-D. Acemoglu and A. Ozdaglar, ``Opinion dynamics and learning in social networks,'' \emph{Dyn. Games Appl.}, vol. 1, no. 1, pp. 3--49, Mar. 2011, doi: 10.1007/s13235-010-0004-1.
+D. Acemoglu and A. Ozdaglar, ``Opinion dynamics and learning in social networks,'' \emph{Dyn. Games Appl.}, vol. 1, no. 1, pp. 3--49, Mar. 2011, doi: 10.1007/\allowbreak s13235-010-0004-1.
 
 \bibitem{proskurnikov2017tutorial}
-A. V. Proskurnikov and R. Tempo, ``A tutorial on modeling and analysis of dynamic social networks. Part I,'' \emph{Annu. Rev. Control}, vol. 43, pp. 65--79, 2017, doi: 10.1016/j.arcontrol.2017.03.002.
+A. V. Proskurnikov and R. Tempo, ``A tutorial on modeling and analysis of dynamic social networks. Part I,'' \emph{Annu. Rev. Control}, vol. 43, pp. 65--79, 2017, doi: 10.1016/\allowbreak j.arcontrol.2017.03.002.
 
 \bibitem{moussaid2013social}
-M. Moussa\"id, J. E. K\"ammer, P. P. Analytis, and H. Neth, ``Social influence and the collective dynamics of opinion formation,'' \emph{PLoS ONE}, vol. 8, no. 11, p. e78433, Nov. 2013, doi: 10.1371/journal.pone.0078433.
+M. Moussa\"id, J. E. K\"ammer, P. P. Analytis, and H. Neth, ``Social influence and the collective dynamics of opinion formation,'' \emph{PLoS ONE}, vol. 8, no. 11, p. e78433, Nov. 2013, doi: 10.1371/\allowbreak journal.pone.0078433.
 
 \bibitem{hegselmann2002opinion}
 R. Hegselmann and U. Krause, ``Opinion dynamics and bounded confidence models, analysis, and simulation,'' \emph{J. Artif. Soc. Soc. Simul.}, vol. 5, no. 3, pp. 1--33, Jun. 2002.
 
 \bibitem{dandekar2013biased}
-P. Dandekar, A. Goel, and D. T. Lee, ``Biased assimilation, homophily, and the dynamics of polarization,'' \emph{Proc. Natl. Acad. Sci. USA}, vol. 110, no. 15, pp. 5791--5796, Apr. 2013, doi: 10.1073/pnas.1217220110.
+P. Dandekar, A. Goel, and D. T. Lee, ``Biased assimilation, homophily, and the dynamics of polarization,'' \emph{Proc. Natl. Acad. Sci. USA}, vol. 110, no. 15, pp. 5791--5796, Apr. 2013, doi: 10.1073/\allowbreak pnas.1217220110.
 
 \bibitem{lazer2018science}
-D. M. J. Lazer \emph{et al.}, ``The science of fake news,'' \emph{Science}, vol. 359, no. 6380, pp. 1094--1096, Mar. 2018, doi: 10.1126/science.aao2998.
+D. M. J. Lazer \emph{et al.}, ``The science of fake news,'' \emph{Science}, vol. 359, no. 6380, pp. 1094--1096, Mar. 2018, doi: 10.1126/\allowbreak science.aao2998.
 
 \bibitem{demarzo2003persuasion}
-P. M. DeMarzo, D. Vayanos, and J. Zwiebel, ``Persuasion bias, social influence, and unidimensional opinions,'' \emph{Quart. J. Econ.}, vol. 118, no. 3, pp. 909--968, Aug. 2003, doi: 10.1162/00335530360698469.
+P. M. DeMarzo, D. Vayanos, and J. Zwiebel, ``Persuasion bias, social influence, and unidimensional opinions,'' \emph{Quart. J. Econ.}, vol. 118, no. 3, pp. 909--968, Aug. 2003, doi: 10.1162/\allowbreak 00335530360698469.
 
 \bibitem{enke2019correlation}
-B. Enke and F. Zimmermann, ``Correlation neglect in belief formation,'' \emph{Rev. Econ. Stud.}, vol. 86, no. 1, pp. 313--332, Jan. 2019, doi: 10.1093/restud/rdy012.
+B. Enke and F. Zimmermann, ``Correlation neglect in belief formation,'' \emph{Rev. Econ. Stud.}, vol. 86, no. 1, pp. 313--332, Jan. 2019, doi: 10.1093/\allowbreak restud/rdy012.
 
 \bibitem{creel2022algorithmic}
-K. A. Creel and D. Hellman, ``The algorithmic leviathan: Arbitrariness, fairness, and opportunity in algorithmic decision-making systems,'' \emph{Can. J. Philos.}, vol. 52, no. 1, pp. 26--43, Jan. 2022, doi: 10.1017/can.2022.3.
+K. A. Creel and D. Hellman, ``The algorithmic leviathan: Arbitrariness, fairness, and opportunity in algorithmic decision-making systems,'' \emph{Can. J. Philos.}, vol. 52, no. 1, pp. 26--43, Jan. 2022, doi: 10.1017/\allowbreak can.2022.3.
 
 \bibitem{toups2023ecosystem}
 C. Toups, R. Bommasani, K. A. Creel, S. H. Bana, D. Jurafsky, and P. Liang, ``Ecosystem-level analysis of deployed machine learning reveals homogeneous outcomes,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 36, pp. 34662--34678, Dec. 2023.
@@ -673,13 +674,13 @@ R. Kleinberg, E. Sinanaj, and \'E. Tardos, ``Price of anarchy of algorithmic mon
 E. Koutsoupias and C. Papadimitriou, ``Worst-case equilibria,'' in \emph{Proc. 16th Annu. Conf. Theor. Aspects Comput. Sci. (STACS)}, pp. 404--413, 1999.
 
 \bibitem{roughgarden2002bad}
-T. Roughgarden and \'E. Tardos, ``How bad is selfish routing?'' \emph{J. ACM}, vol. 49, no. 2, pp. 236--259, Mar. 2002, doi: 10.1145/506147.506153.
+T. Roughgarden and \'E. Tardos, ``How bad is selfish routing?'' \emph{J. ACM}, vol. 49, no. 2, pp. 236--259, Mar. 2002, doi: 10.1145/\allowbreak 506147.506153.
 
 \bibitem{brinkmann2023machine}
-L. Brinkmann \emph{et al.}, ``Machine culture,'' \emph{Nature Hum. Behav.}, vol. 7, no. 11, pp. 1855--1868, Nov. 2023, doi: 10.1038/s41562-023-01742-2.
+L. Brinkmann \emph{et al.}, ``Machine culture,'' \emph{Nature Hum. Behav.}, vol. 7, no. 11, pp. 1855--1868, Nov. 2023, doi: 10.1038/\allowbreak s41562-023-01742-2.
 
 \bibitem{vaccaro2024combinations}
-M. Vaccaro, A. Almaatouq, and T. W. Malone, ``When combinations of humans and AI are useful: A systematic review and meta-analysis,'' \emph{Nature Hum. Behav.}, vol. 8, no. 12, pp. 2293--2303, Dec. 2024, doi: 10.1038/s41562-024-02024-1.
+M. Vaccaro, A. Almaatouq, and T. W. Malone, ``When combinations of humans and AI are useful: A systematic review and meta-analysis,'' \emph{Nature Hum. Behav.}, vol. 8, no. 12, pp. 2293--2303, Dec. 2024, doi: 10.1038/\allowbreak s41562-024-02024-1.
 
 \bibitem{hagberg2008exploring}
 A. A. Hagberg, D. A. Schult, and P. J. Swart, ``Exploring network structure, dynamics, and function using NetworkX,'' in \emph{Proc. 7th Python Sci. Conf. (SciPy)}, pp. 11--15, Aug. 2008.
