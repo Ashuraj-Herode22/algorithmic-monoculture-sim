@@ -3,7 +3,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python: 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![Target Venue: IEEE Access](https://img.shields.io/badge/Manuscript-IEEE%20Access%20(2026)-00629B.svg)](paper/main.tex)
-[![Zenodo Preprint DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.23836280-blue.svg)](https://doi.org/10.5281/zenodo.23836280)
 
 **Author:** [Ashuraj Herode](mailto:herodeashuraj@gmail.com)  
 *Department of Computer Engineering, Vidyalankar Institute of Technology, University of Mumbai, Mumbai 400037, India*  
@@ -58,7 +57,7 @@ Key findings in the revised *IEEE Access* manuscript ([`paper/main.tex`](paper/m
 - **Fresh Random Graph Resampling ($K=300$ distinct graphs per cell):** WS (`0.254 ± 0.020` at $\alpha=0.0$; `7.584 ± 0.569` at $\alpha=0.4$), ER (`0.265 ± 0.022`; `7.786 ± 0.577`), BA (`0.585 ± 0.056` vs. `0.561` Exp. 1 control; `7.350 ± 0.509`) closely track fixed-seed analytical predictions.
 - **Multinomial Vendor Assignment MC ($K=1,000$):** Equal Duopoly (`15.44 ± 0.66` vs. `15.20`), Equal Triopoly (`14.21 ± 0.60` vs. `14.14`), Asymmetric Triopoly 60/25/15 (`14.64 ± 0.65` vs. `14.85`), Equal 5-Vendor (`12.98 ± 0.57` vs. `13.29`).
 - **AR(1) Temporal Persistence ($\alpha=0.10, \rho_h=0, K=500$):** Bridges cleanly between dynamic ($\phi=0$: `4.39 ± 0.17`) and static ($\phi=1$: `16.85 ± 1.00`), passing `5.80 ± 0.30` ($\phi=0.50$), `7.94 ± 0.49` ($\phi=0.80$), and `12.56 ± 0.71` ($\phi=0.95$).
-- **Heavy-Tailed Noise & Median Aggregation ($K=2,000$):** Evaluating finite-variance Median Squared Error ($\alpha=1.0, \rho_{\mathrm{AI}}=0.90$) confirms common-mode shocks transmit straight through sample medians (`8.02 ± 0.45` Gaussian MedSE vs. `6.28 ± 0.28` variance-matched Student-$t_4$ MedSE; mean MSE `17.16 ± 0.53` vs. `17.29 ± 0.95`).
+- **Heavy-Tailed Noise & Across-Agent Median Aggregation ($K=2,000$):** Taking the median across $N=1,000$ agents per trial and then finite-variance Median Squared Error (`MedSE`) across $K=2,000$ trials at $\alpha=1.0, \rho_{\mathrm{AI}}=0.90$ confirms common-mode shocks pass straight through medians (`8.02 ± 0.45` Gaussian MedSE vs. `6.28 ± 0.28` Student-$t_4$ MedSE, vs. only `~0.104` analytically for an unassisted Gaussian WS crowd).
 
 ---
 
@@ -117,7 +116,7 @@ Key findings in the revised *IEEE Access* manuscript ([`paper/main.tex`](paper/m
 @article{herode2026algorithmic,
   title={The Algorithmic Monoculture Paradox: Balancing Individual Benefit and Collective Error in Foundation-Model-Mediated Networks},
   author={Herode, Ashuraj and Parmar, Prakash},
-  journal={IEEE Access (Submitted; Zenodo Preprint DOI: 10.5281/zenodo.23836280)},
+  journal={IEEE Access (Submitted)},
   year={2026},
   url={https://github.com/Ashuraj-Herode22/algorithmic-monoculture-sim}
 }
