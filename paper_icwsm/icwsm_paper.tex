@@ -1,0 +1,499 @@
+\documentclass[letterpaper]{article}
+\usepackage{aaai24}
+\usepackage{times}
+\usepackage{helvet}
+\usepackage{courier}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\frenchspacing
+\setlength{\pdfpagewidth}{8.5in}
+\setlength{\pdfpageheight}{11in}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+
+\ifdefined\pdfinfo
+\pdfinfo{
+/TemplateVersion (2024.1)
+}
+\fi
+
+\setcounter{secnumdepth}{2}
+
+\title{The Algorithmic Monoculture Paradox: Balancing Individual Benefit and Collective Error in Foundation-Model-Mediated Networks}
+
+\author{
+    Anonymous ICWSM Submission
+}
+\affiliations{
+    Paper ID: 000 % Replace with assigned Paper ID upon submission
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The ``Wisdom of Crowds'' principle establishes that distributed networks can achieve high collective accuracy through idiosyncratic error cancellation. Today, the rapid integration of foundation models into decision workflows fundamentally alters the epistemic structure of networked deliberation. While incorporating foundation-model advice produces substantial reductions in individual expected squared error under stylized single-agent benchmarks—reducing individual error by over 12-fold in task-persistent settings (from $225.0$ to $18.37$) and up to 46-fold under dynamic sampling (to $4.89$)—correlated machine errors ($\rho = 0.90$) accumulate in the collective consensus. Combining the Krogh-Vedelsby / Page decomposition with iterated DeGroot dynamics validated across 199,000 Monte Carlo trials ($N = 1,000$ agents, $T = 30$ rounds), we analyze this tension. In idealized orthogonal crowds ($\rho_h = 0$), monoculture causes collective error to escalate up to 57-fold (from $0.327 \pm 0.009$ to $18.648 \pm 0.468$), bounded by the common-mode floor $18.40$ ($12.2\times$ lower than unassisted individual human error of $225.0$, but only $1.09\times$ better than an AI-assisted individual at $20.0$). Crucially, because initial reliance reduces error ($\left.\frac{\partial E}{\partial \alpha}\right|_{\alpha=0} = -2T \cdot \text{MSE}_{\text{human}} < 0$), an interior optimum exists for all crowds; when humans exhibit correlated estimation errors ($\rho_h > 0$), this negative gradient is amplified, establishing a pronounced U-shaped trade-off. Socially optimal per-step reliance ($\alpha^* \in [0.008, 0.056]$, cumulative $w_{\text{cum}} \in [20\%, 82\%]$) reduces collective error by $20\%\text{--}83\%$. When decentralized agents adopt isolated reliance benchmarks under dual correlation neglect (ignoring both social repetition and common-mode algorithmic shocks), the stylized Epistemic Reliance Overshoot Ratio spans $\mathcal{R}_{\text{overshoot}} \in [1.2, 4.1]$, reaching up to $8.0\times$ at complete per-step reliance ($\alpha_{\text{step}} = 1.0$). Above a human correlation threshold $\rho_h^* \approx 8.1\%$ (exact $8.085\%$), pure AI ($\alpha_{\text{step}} = 1.0$) achieves lower error than unassisted humans, rendering excessive reliance an epistemic overshoot that forfeits collective gains rather than a net accuracy degradation. We prove analytically that uniform external advice passes invariant through row-stochastic networks ($\mathbf{W}\mathbf{1} = \mathbf{1}$) under homogeneous reliance, and demonstrate that multi-model competition provides limited protection ($\rho_{\text{eff}} \approx \rho_{\text{between}} + (\rho_{\text{within}} - \rho_{\text{between}})\text{HHI}$), bounding market diversification benefits when base models share pre-training corpora.
+\end{abstract}
+
+\section{Introduction}
+For over a century, mathematical statistics and social epistemology have recognized that collective intelligence emerges from cognitive diversity \citep{galton1907vox, krogh1995neural, page2007difference, lorenz2011social, becker2017network}. The aggregation of sufficiently diverse and approximately unbiased individual judgments can produce a collective estimate that is more accurate than the average individual judgment.
+
+The rapid worldwide deployment of generative foundation models (Large Language Models, or LLMs) has disrupted this epistemic architecture \citep{bommasani2022opportunities}. Today, broad populations of professionals, researchers, students, and autonomous software agents consult a small cluster of centralized frontier models for decision support, text synthesis, and heuristic guidance.
+
+Under the parameterized error distributions considered here, incorporating foundation-model advice produces substantial reductions in individual expected squared error: under the specified error distribution, AI advice reduces expected squared error and provides strong local variance reduction. However, evaluating AI assistance exclusively through individual benchmarks commits a fallacy of composition: assuming that what improves individual accuracy necessarily benefits the collective. Building on the theory of algorithmic monoculture formalized by \citet{kleinberg2021algorithmic}, when independent decision-makers adopt identical or highly correlated algorithmic rules, the system exhibits \textbf{Algorithmic Monoculture}.
+
+Recent empirical audits confirm that the LLMs evaluated in recent empirical studies exhibit substantial shared failure modes across diverse architectures: for instance, \citet{kim2025correlated} evaluate over 350 LLMs on a popular leaderboard benchmark and observe that distinct models agree on identical incorrect multiple-choice answers approximately 60\% of the time conditional on both failing. While discrete classification overlap differs from continuous scalar error correlation, it highlights that algorithmic outputs fail to act as independent signals. Meanwhile, \citet{wu2025generative} suggest that post-training alignment processes may contribute to generative monoculture by homogenizing model output distributions. Concurrently, behavioral studies demonstrate that generative assistance can reduce the collective diversity of novel content across human creators \citep{doshi2024generative}. In real-world environments, humans do not interact with algorithms in isolation; they deliberate, exchange beliefs, and form consensus across structured communication networks \citep{watts1998collective, barabasi1999emergence, golub2010naive, zollman2007communication}. In human crowds, social influence, shared heuristics, and common media sources induce baseline error correlation $\rho_h > 0$ \citep{lorenz2011social, soll2009strategies, becker2017network}; in our analysis, we evaluate illustrative stylized regimes of modest to moderate correlated human error ($\rho_h \in [0.02, 0.10]$).
+
+This paper addresses three central open questions:
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textit{How does algorithmic reliance ($\alpha$) interact with human cognitive correlation ($\rho_h$) and cross-agent AI correlation ($\rho$) in networked crowds?}
+    \item \textit{Under what conditions does foundation model advice improve versus degrade collective accuracy?}
+    \item \textit{Why does an isolated decision-maker's private reliance benchmark overshoot the socially optimal reliance level in deliberating networks?}
+\end{enumerate}
+
+Through a unified analytical framework verified by 199,000 independent Monte Carlo trials across $1,000$-agent networks ($K = 1,000$ independent trials per condition), we combine the Krogh-Vedelsby / Page ensemble error decomposition \citep{krogh1995neural, page2007difference} with iterated DeGroot consensus dynamics under persistent external influence \citep{degroot1974reaching, friedkin1990social, acemoglu2013opinion}. Our findings demonstrate that algorithmic monoculture creates an epistemic dilemma: while moderate AI reliance anchors human crowds subject to correlated estimation errors, private optimization benchmarks encourage reliance levels that drive the network into a regime of collective epistemic overshoot.
+
+\section{Theoretical Framework}
+
+\subsection{Consensus Dynamics and Ambiguity Decomposition}
+\label{sec:consensus_dynamics}
+Consider an objective state of the world $\theta \in \mathbb{R}$ estimated by a network of $N$ deliberating agents. Let $\mathbf{x}(t) = [x_1(t), \dots, x_N(t)]^\top \in \mathbb{R}^N$ denote the vector of agent beliefs at timestep $t$. Agent beliefs evolve through iterative local communication combined with repeated consultation of external foundation model advice:
+\begin{equation}
+\mathbf{x}(t+1) = (1 - \alpha) \mathbf{W} \mathbf{x}(t) + \alpha \hat{\boldsymbol{\theta}}_M(t)
+\label{eq:hybrid_degroot}
+\end{equation}
+where $\mathbf{W} \in \mathbb{R}^{N \times N}$ is an aperiodic, irreducible row-stochastic trust matrix ($\mathbf{W}\mathbf{1} = \mathbf{1}$), $\alpha \in [0, 1]$ is the per-step algorithmic reliance weight, and $\hat{\boldsymbol{\theta}}_M(t)$ is the external advice vector provided to the agents at round $t$. 
+
+To formalize the interplay between individual error and collective judgment, we employ the Krogh-Vedelsby / Page diversity decomposition \citep{krogh1995neural, page2007difference}. Let $c(t) = \frac{1}{N}\sum_{i=1}^N x_i(t) = \frac{1}{N}\mathbf{1}^\top \mathbf{x}(t)$ denote the unweighted arithmetic crowd mean. At any realization, the collective squared error decomposes pointwise as:
+\begin{equation}
+(c(t) - \theta)^2 = \frac{1}{N}\sum_{i=1}^N (x_i(t) - \theta)^2 - \text{Diversity}(t)
+\label{eq:page_decomposition}
+\end{equation}
+where $\frac{1}{N}\sum_{i=1}^N (x_i(t) - \theta)^2$ is individual squared error and $\text{Diversity}(t) = \frac{1}{N}\sum_{i=1}^N (x_i(t) - c(t))^2$ is empirical cross-sectional belief variance (ensemble ambiguity); taking expectations across trials yields the MSE decomposition $\mathbb{E}[(c(t) - \theta)^2] = \frac{1}{N}\sum_{i=1}^N \mathbb{E}[(x_i(t) - \theta)^2] - \mathbb{E}[\text{Diversity}(t)]$. We emphasize that $\text{Diversity}(t)$ measures intra-crowd disagreement at round $t$, whereas $\text{Var}(c(t))$ captures the sampling variance of the collective consensus across independent realizations.
+
+Following parameterized correlated error formulations \citep{kleinberg2021algorithmic}, external advice to agent $i$ at round $t$ is modeled as:
+\begin{equation}
+\hat{\theta}_{M, i}(t) = \theta + \mu_{AI} + \sqrt{\rho} \, \eta_{\text{shared}}(t) + \sqrt{1 - \rho} \, \eta_{\text{indiv}, i}(t)
+\label{eq:ai_advice}
+\end{equation}
+where $\mu_{AI}$ is the systematic directional AI mean error, $\eta_{\text{shared}}(t) \sim \mathcal{N}(0, \sigma^2_{AI})$ is a common error shock shared across agents, and $\eta_{\text{indiv}, i}(t) \sim \mathcal{N}(0, \sigma^2_{AI})$ is an agent-specific residual error capturing variations in individual prompt formulations, context windows, or stochastic temperature sampling. The parameter $\rho \in [0, 1]$ represents the cross-agent AI error correlation. We explicitly specify the underlying statistical independence structure: (i)~$\eta_{h, \text{shared}} \perp \eta_{h, i}$ and $\eta_{h, i} \perp \eta_{h, j}$ for $i \neq j$; (ii)~in dynamic noise, $\eta_{\text{shared}}(t) \perp \boldsymbol{\eta}_{\text{indiv}}(t)$, with residuals independent across agents and rounds, and shared shocks independent across rounds; (iii)~in static noise, shared and residual shocks are mutually independent but fixed over rounds; and (iv)~human priors and AI errors are mutually independent in the baseline model ($\boldsymbol{\eta}_h \perp \boldsymbol{\eta}_{AI}(t)$).
+
+\subsection{Finite-Time Consensus Dynamics and Topology Invariance}
+\label{sec:mean_field_decomposition}
+In networked deliberation, collective judgment is measured by the arithmetic crowd mean $c(t) = \frac{1}{N}\sum_{i=1}^N x_i(t) = \frac{1}{N}\mathbf{1}^\top \mathbf{x}(t)$. To characterize $c(t)$ in finite time across arbitrary network topologies, we define the finite-time projection vector:
+\begin{equation}
+\mathbf{q}_k^\top \equiv \frac{1}{N} \mathbf{1}^\top \mathbf{W}^k \quad (k \ge 0)
+\end{equation}
+with initial condition $\mathbf{q}_0^\top = \frac{1}{N}\mathbf{1}^\top$. Because $\mathbf{W}$ is row-stochastic ($\mathbf{W}\mathbf{1} = \mathbf{1}$), every matrix power satisfies $\mathbf{W}^k \mathbf{1} = \mathbf{1}$. Consequently, the projection vector preserves total probability mass identically at every round:
+\begin{equation}
+\mathbf{q}_k^\top \mathbf{1} = \frac{1}{N}\mathbf{1}^\top \mathbf{W}^k \mathbf{1} = \frac{1}{N}\mathbf{1}^\top \mathbf{1} = 1 \quad \forall k \ge 0
+\label{eq:qk_identity}
+\end{equation}
+Unrolling the belief evolution Equation~\ref{eq:hybrid_degroot} from $t = 0$ to horizon $T$ yields:
+\begin{equation}
+\mathbf{x}(T) = (1 - \alpha)^T \mathbf{W}^T \mathbf{x}(0) + \sum_{k=0}^{T-1} \alpha (1 - \alpha)^k \mathbf{W}^k \hat{\boldsymbol{\theta}}_M(T-1-k)
+\end{equation}
+Left-multiplying by $\frac{1}{N}\mathbf{1}^\top$ produces the exact finite-time arithmetic crowd mean:
+\begin{equation}
+c(T) = (1 - \alpha)^T \mathbf{q}_T^\top \mathbf{x}(0) + \sum_{k=0}^{T-1} \alpha (1 - \alpha)^k \mathbf{q}_k^\top \hat{\boldsymbol{\theta}}_M(T-1-k)
+\label{eq:cT_exact}
+\end{equation}
+Decomposing external advice into uniform shared advice and individual residual noise:
+\begin{equation}
+\hat{\boldsymbol{\theta}}_M(t) = \theta_0(t) \mathbf{1} + \sqrt{1 - \rho} \, \boldsymbol{\eta}_{\text{indiv}}(t)
+\end{equation}
+where $\theta_0(t) = \theta + \mu_{AI} + \sqrt{\rho}\,\eta_{\text{shared}}(t)$. By the stochastic identity (Equation~\ref{eq:qk_identity}), $\mathbf{q}_k^\top (\theta_0(t)\mathbf{1}) = \theta_0(t) (\mathbf{q}_k^\top \mathbf{1}) = \theta_0(t)$ for every round $k$. Consequently, \textbf{under homogeneous reliance ($\alpha_i \equiv \alpha$), the uniform shared advice mode decouples identically from the network topology $\mathbf{W}$ at every finite horizon $T$}. (This decoupling strictly requires scalar reliance; if reliance is heterogeneous ($\mathbf{D}_\alpha \neq \alpha \mathbf{I}$), $(\mathbf{I} - \mathbf{D}_\alpha)\mathbf{W}$ fails to preserve $\mathbf{1}$ as an eigenvector, re-coupling network structure to error propagation.) The cumulative weight on external advice over $T$ deliberation rounds defines cumulative reliance:
+\begin{equation}
+\boxed{w_{\text{cum}} = 1 - (1 - \alpha)^T \equiv b_T}
+\end{equation}
+Because $\sum_{k=0}^{T-1} \alpha (1 - \alpha)^k = b_T$, the expected mean bias is strictly topology-invariant: $\mathbb{E}[c(T) - \theta] = \mu_{AI} b_T$.
+
+Meanwhile, let $\mathbf{P} = \mathbf{I} - \frac{1}{N}\mathbf{1}\mathbf{1}^\top$ denote the centering projector such that $\text{Diversity}(t) = \frac{1}{N}\|\mathbf{P}\mathbf{x}(t)\|_2^2$. Because $\mathbf{W}^k\mathbf{1} = \mathbf{1}$ and $\mathbf{P}\mathbf{1} = \mathbf{0}$, the uniform shared advice mode vanishes ($\mathbf{P}\mathbf{W}^k\mathbf{1} = \mathbf{0}$). Under dynamic sampling, the exact finite-time belief diversity at horizon $T$ evaluates to:
+\begin{align}
+\mathbb{E}[\text{Diversity}(T)] ={}& \frac{(1-\alpha)^{2T}(1-\rho_h)\sigma_{\text{human}}^2}{N} \nonumber \\
+&\quad\times \text{Tr}\!\left( \mathbf{P}\mathbf{W}^T(\mathbf{W}^T)^\top \mathbf{P} \right) \nonumber \\
+&{}+ \frac{\alpha^2 (1 - \rho)\sigma_{AI}^2}{N} \sum_{k=0}^{T-1} (1-\alpha)^{2k} \nonumber \\
+&\quad\times \text{Tr}\!\left( \mathbf{P}\mathbf{W}^k (\mathbf{W}^k)^\top \mathbf{P} \right)
+\label{eq:finite_diversity}
+\end{align}
+where the first term represents residual human disagreement (evaluating to $1.474$ at $\alpha=0$ on Watts-Strogatz due to incomplete spectral mixing at $T=30$, differing from simulated $1.454 \pm 0.011$ by $1.82\text{ SEM}$) and the second captures dispersion from idiosyncratic AI noise. For $\alpha > 0$, as $T \to \infty$, $(1-\alpha)^{2T} \to 0$ (at $\alpha=0$, human disagreement decays via mixing $\tau_{\text{rel}}$). Because $\mathbf{W}$ is row-stochastic, $\text{Tr}(\mathbf{P}\mathbf{W}^k(\mathbf{W}^k)^\top\mathbf{P}) = \|\mathbf{P}\mathbf{W}^k\|_F^2 \le N - 1$, yielding $\mathbb{E}[\text{Diversity}(\infty)] \le \frac{\alpha}{2-\alpha}(1 - \frac{1}{N})(1-\rho)\sigma_{AI}^2 \le \frac{\alpha}{2-\alpha}(1-\rho)\sigma_{AI}^2$ for $0 < \alpha \le 1$.
+
+\subsection{Temporal Persistence: Dynamic vs.\ Static AI Noise}
+In multi-round deliberation, the temporal accumulation of algorithmic error depends on whether model errors are stochastic across queries or fixed for a given task:
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Dynamic AI Noise (Temporal Stochasticity):} In this regime, agents refresh queries at each round via stochastic temperature draws or track an ongoing information stream where $\alpha$ acts as an exponential moving average (EMA) filter. Here, the shared error $\eta_{\text{shared}}(t)$ is i.i.d.\ across rounds, and idiosyncratic AI errors are independent across both agents and successive rounds. Taking the expectation of $(c(T) - \theta)^2$ from Equation~\ref{eq:cT_exact} yields the exact finite-time collective squared error:
+    \begin{align}
+    E_{\text{dynamic}} ={}& (1 - \alpha)^{2T} \text{MSE}_{\text{human}}(\rho_h, T) \nonumber \\
+    &+ E_{\text{AI}}^{\text{dyn}}(\alpha, \rho, T)
+    \label{eq:dynamic_error}
+    \end{align}
+    where the exact AI-induced error contribution evaluates to:
+    \begin{align}
+    E_{\text{AI}}^{\text{dyn}} ={}& \mu_{AI}^2 b_T^2 + \frac{\alpha(1 - (1 - \alpha)^{2T})}{2 - \alpha} \rho \sigma_{AI}^2 \nonumber \\
+    &+ \alpha^2 (1 - \rho) \sigma_{AI}^2 \sum_{k=0}^{T-1} (1 - \alpha)^{2k} \|\mathbf{q}_k\|_2^2
+    \end{align}
+    and $\text{MSE}_{\text{human}}(\rho_h, T) = \sigma_h^2 [\rho_h + (1 - \rho_h)\|\mathbf{q}_T\|^2]$ ($\sigma_h^2 = 225$). For $0 < \alpha \le 1$, as $T \to \infty$, exact dynamic error is $E_{\text{dynamic}}^\infty = \mu_{AI}^2 + \frac{\alpha \rho \sigma_{AI}^2}{2 - \alpha} + \alpha^2 (1 - \rho) \sigma_{AI}^2 \sum_{k=0}^\infty (1 - \alpha)^{2k} \|\mathbf{q}_k\|_2^2$, approximated by stationary $E_{\pi,\text{dynamic}}^\infty \approx \mu_{AI}^2 + \frac{\alpha \rho \sigma_{AI}^2}{2 - \alpha} + \frac{\alpha(1-\rho)\sigma_{AI}^2}{2 - \alpha}\sum_i \pi_i^2$. At $\alpha = 0$, consensus is purely human-driven: $E_{\text{human}}^\infty = \sigma_h^2 [\rho_h + (1 - \rho_h)\sum_i \pi_i^2]$.
+    \item \textbf{Static AI Noise (Task-Persistent Error):} In this task-persistent regime, each agent's task-specific AI error realization remains fixed across deliberation rounds ($\hat{\boldsymbol{\theta}}_M(t) \equiv \hat{\boldsymbol{\theta}}_M$ with $\eta_{\text{shared}}(t) \equiv \eta_{\text{shared}}$ and $\boldsymbol{\eta}_{\text{indiv}}(t) \equiv \boldsymbol{\eta}_{\text{indiv}}$ for all $t$), where the shared component captures common systematic estimation errors across agents and the residual component captures agent-specific deviations. Unrolling Equation~\ref{eq:cT_exact} with time-invariant advice yields:
+    \begin{align}
+    E_{\text{static}} ={}& (1 - \alpha)^{2T} \text{MSE}_{\text{human}}(\rho_h, T) \nonumber \\
+    &+ E_{\text{AI}}^{\text{stat}}(\alpha, \rho, T)
+    \label{eq:static_error}
+    \end{align}
+    where:
+    \begin{equation}
+    E_{\text{AI}}^{\text{stat}}(\alpha, \rho, T) = b_T^2 \left( \mu_{AI}^2 + \rho \sigma_{AI}^2 \right) + (1 - \rho)\sigma_{AI}^2 \|\mathbf{v}_T\|_2^2
+    \end{equation}
+    with $\mathbf{v}_T^\top \equiv \sum_{k=0}^{T-1} \alpha (1 - \alpha)^k \mathbf{q}_k^\top$. As $T \to \infty$, with $\mathbf{v}_\infty^\top \equiv \sum_{k=0}^\infty \alpha(1-\alpha)^k \mathbf{q}_k^\top$, exact static error is $E_{\text{static}}^\infty = \mu_{AI}^2 + \rho \sigma_{AI}^2 + (1 - \rho)\sigma_{AI}^2 \|\mathbf{v}_\infty\|_2^2$; neglecting the residual $(1-\rho)\sigma_{AI}^2 \|\mathbf{v}_\infty\|_2^2 \le 0.004$ across all topologies ($\le 0.002$ on WS/ER) yields the common-mode ceiling $\mu_{AI}^2 + \rho \sigma_{AI}^2 = 18.40$.
+\end{enumerate}
+
+\paragraph{Topology Invariance and Stationary Surrogation.}
+The common-mode AI error is exactly topology-invariant, while finite-time collective error exhibits only small topology-dependent residuals. As $k \to \infty$, $\|\mathbf{q}_k\|_2^2 \to \sum_i \pi_i^2$. At $T = 30$, $\|\mathbf{q}_k\|_2^2$ converges rapidly toward this limit: on Watts-Strogatz ($\lambda_2 \approx 0.984$, $\tau_{\text{rel}} \approx 62$ rounds), $\|\mathbf{q}_{30}\|_2^2 \approx 0.001015$ (within $10^{-6}$ of $\sum \pi_i^2 = 0.001016$); on Erd\H{o}s-R\'enyi ($\lambda_2 \approx 0.64$, $\tau_{\text{rel}} \approx 2.8$, seed 43) $\|\mathbf{q}_{30}\|_2^2 \approx 0.001019$; and on Barab\'asi-Albert ($\lambda_2 \approx 0.86$, $\tau_{\text{rel}} \approx 7.1$) $\|\mathbf{q}_{30}\|_2^2 \approx 0.002474$ (representative seed 42 $\sum \pi_i^2 \approx 0.00248$; across 100 independent BA graphs, ensemble $\sum \pi_i^2 = 0.00238 \pm 0.00013$).
+
+Formally, discrepancy $|\Delta E| = |E_c(T) - E_\pi(T)| \le \sigma_{\text{human}}^2 (1 - \rho_h)(1 - \alpha)^{2T} \delta_T + \alpha^2 (1 - \rho)\sigma_{AI}^2 \sum_{k=0}^{T-1}(1 - \alpha)^{2k} \delta_k$ with $\delta_k \equiv |\|\mathbf{q}_k\|_2^2 - \|\boldsymbol{\pi}\|_2^2|$. On WS and ER graphs, $\max_k \delta_k \le 1.94 \times 10^{-5}$ bounds $|\Delta E| < 0.00031$ across all $\rho \in [0, 1]$ and $\alpha \ge 0.01$ ($< 3.1 \times 10^{-5}$ at $\rho = 0.90$). On BA graphs, $\sum_{k=0}^{T-1}(1-\alpha)^{2k}\delta_k \approx 3.01 \times 10^{-3}$ at $\alpha = 0.10$ bounds $|\Delta E| < 0.00005$ at $\alpha = 0.10, \rho = 0.90$ ($< 0.00049$ across all $\rho$), and at $\alpha = 1.0$, $|\Delta E| \le 0.0024$ ($\rho = 0.90$), $\le 0.012$ ($\rho = 0.50$), and $\le 0.024$ ($\rho = 0.00$). Hence, finite-time differences are negligible across all practical regimes (e.g., at $\alpha = 0.10, \rho = 0.90$, $E_c^{\text{dyn}} = 4.425$ vs.\ stationary $4.425$). In Table~\ref{tab:macro_results}, empirical error ($4.569 \pm 0.064$) tracks theory within $2.25\sigma$; across all 18 displayed non-zero cells, an omnibus goodness-of-fit test across standardized cell residuals ($\chi^2 = 19.2, \text{df} = 18, p = 0.38$) fails to reject analytical predictions at conventional significance levels.
+
+\subsection{Human Error Correlation and Crossover Boundaries}
+\label{sec:human_correlation_crossover}
+In empirical human groups, individual judgments are subject to correlated estimation errors, common heuristic shortcuts, and shared information sources \citep{lorenz2011social, soll2009strategies, becker2017network}. We parameterize global pairwise equicorrelation in initial human priors $x_i(0)$ with $\rho_h \in [0, 1]$:
+\begin{equation}
+x_i(0) = \theta + \sqrt{\rho_h} \, \eta_{h, \text{shared}} + \sqrt{1 - \rho_h} \, \eta_{h, i}
+\end{equation}
+where $\eta_{h, \text{shared}}, \eta_{h, i} \sim \mathcal{N}(0, \sigma_{\text{human}}^2)$ with $\sigma_{\text{human}} = 15.0$ ($\sigma_{\text{human}}^2 = 225.0$). Crucially, because $\mathbb{E}[\eta_{h, \text{shared}}] = 0$, $\rho_h$ parameterizes zero-mean correlated estimation error, reserving systematic directional bias for $\mu_{AI}$. The network subsequently aggregates these initial priors; human agents receive no new independent estimation signals during deliberation rounds.
+
+The expected squared error of the unassisted human crowd mean ($\alpha = 0$) at finite horizon $T$ evaluates to:
+\begin{align}
+\text{MSE}_{\text{human}}(\rho_h, T) &= \sigma_{\text{human}}^2 \left[\rho_h + (1 - \rho_h) \|\mathbf{q}_T\|_2^2\right] \nonumber \\
+&= A_T + B_T \rho_h
+\label{eq:human_correlated_mse}
+\end{align}
+where $A_T \equiv \sigma_{\text{human}}^2 \|\mathbf{q}_T\|_2^2 = 225 \|\mathbf{q}_T\|_2^2$ and $B_T \equiv \sigma_{\text{human}}^2 (1 - \|\mathbf{q}_T\|_2^2) = 225 (1 - \|\mathbf{q}_T\|_2^2)$. On Watts-Strogatz small-world graphs at $T = 30$, $\|\mathbf{q}_{30}\|_2^2 \approx 0.001015$, yielding $A_{30} \approx 0.228$ and $B_{30} \approx 224.772$. This evaluates to baseline unassisted errors of $0.229$ ($\rho_h = 0.00$), $4.72$ ($\rho_h = 0.02$), $11.47$ ($\rho_h = 0.05$), and $22.71$ ($\rho_h = 0.10$).
+
+Equating the AI-mediated collective error $E(\alpha, \rho, \rho_h, T)$ in Equations~\ref{eq:dynamic_error}--\ref{eq:static_error} with the unassisted baseline $\text{MSE}_{\text{human}}(\rho_h, T)$ yields the exact finite-time \textbf{crossover correlation threshold} $\rho_h^*(\alpha)$ for any $\alpha > 0$ (the denominator vanishes at $\alpha = 0$) above which adopting algorithmic reliance $\alpha$ achieves strictly lower collective error than the unassisted human crowd:
+\begin{equation}
+\rho_h^*(\alpha) = \frac{E_{\text{AI}}(\alpha, \rho, T) - A_T \left(1 - (1 - \alpha)^{2T}\right)}{B_T \left(1 - (1 - \alpha)^{2T}\right)}
+\label{eq:crossover_threshold}
+\end{equation}
+where $E_{\text{AI}}(\alpha, \rho, T)$ denotes $E_{\text{AI}}^{\text{dyn}}$ or $E_{\text{AI}}^{\text{stat}}$, respectively. Evaluating Equation~\ref{eq:crossover_threshold} under monopoly monoculture ($\rho = 0.90, T = 30$) on Watts-Strogatz networks reveals:
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Dynamic Noise Model:} At per-step reliance $\alpha = 0.10$ ($w_{\text{cum}} = 95.8\%$), $\rho_h^* \approx 1.87\%$. At moderate per-step reliance $\alpha = 0.40$, $\rho_h^* \approx 3.28\%$. At complete reliance ($\alpha = 1.00$), evaluating Equation~\ref{eq:crossover_threshold} with unrounded quantities ($E_{\text{AI}}(1) = 18.4016, A_{30} \approx 0.22846, B_{30} \approx 224.77154$) yields $\rho_h^*(1) = (18.4016 - 0.22846)/224.77154 \approx 8.085\% \approx 8.1\%$ (with rounded inputs $(18.40 - 0.228)/224.772 \approx 8.085\%$).
+    \item \textbf{Static Noise Model:} At per-step reliance $\alpha = 0.10$ ($w_{\text{cum}} = 95.8\%$), $\rho_h^* \approx 7.42\%$. At moderate per-step reliance $\alpha = 0.40$, rapid saturation to the ceiling ($(1-0.4)^{30} \approx 10^{-7}$) yields $\rho_h^* \approx 8.1\%$ (exact $8.085\%$). At complete reliance ($\alpha = 1.00$), $\rho_h^* \approx 8.1\%$ (exact $8.085\%$).
+\end{itemize}
+
+This threshold clarifies a central tension in algorithmic monoculture: the dramatic collective degradation observed under pure monoculture ($\alpha = 1.0$) arises when benchmarking against an idealized, orthogonal human crowd ($\rho_h = 0$). Differentiating Equations~\ref{eq:dynamic_error} and~\ref{eq:static_error} at $\alpha = 0$ yields $\left.\frac{\partial E}{\partial \alpha}\right|_{\alpha=0} = -2T \, \text{MSE}_{\text{human}}(\rho_h) < 0$ for all $\rho_h \ge 0$, establishing that the marginal addition of AI initially decreases collective error even in orthogonal crowds (where a shallow dip exists: dynamic $\alpha^* \approx 0.0017$, error $0.218$ vs.\ $0.229$; static $\alpha^* \approx 0.0004$, a $-1.2\%$ reduction). When human crowds exhibit correlated heuristics ($\rho_h > 0$), this negative initial gradient is amplified by orders of magnitude (e.g., $-2(30)(22.71) \approx -1362.6$ at $\rho_h = 0.10$), dramatically deepening and widening the U-shaped reliance profile (Figure~\ref{fig:optimal_tradeoff}). Combined with the boundary condition $E(1) = 18.40 \gg \min_{\alpha \in [0,1]} E(\alpha)$ (e.g., $18.40$ vs.\ optimal $3.82$ at $\rho_h = 0.10$), this negative gradient guarantees that the social optimum $\alpha^*$ lies strictly in the interior $(0, 1)$. Under dynamic noise at per-step $\alpha = 0.10$, AI improves collective accuracy whenever $\rho_h > 1.87\%$, whereas under static task persistence, the AI repeats deterministic errors and improves collective accuracy at per-step $\alpha = 0.10$ only when human correlation exceeds $7.42\%$. Nevertheless, if reliance is calibrated to the static social optimum (per-step $\alpha^* \approx 0.008$, cumulative reliance $w_{\text{cum}} \approx 20\%$), AI anchors the crowd even at modest correlated human error ($\rho_h = 0.02$), reducing collective error by $20\%$.
+
+\subsection{Unassisted Consensus Across Social Topologies}
+At $\alpha = 0$, beliefs evolve via pure DeGroot consensus $\mathbf{x}(t) = \mathbf{W}^t \mathbf{x}(0)$, converging asymptotically to $m(0) = \boldsymbol{\pi}^\top \mathbf{x}(0)$ where $\pi_i = \frac{d_i}{\sum_k d_k}$ for the lazy random-walk trust matrix $W_{ii} = 0.5, W_{ij} = 0.5/d_i$. At finite horizon $T$, the exact unweighted consensus variance is $\sigma_{\text{human}}^2 \|\mathbf{q}_T\|_2^2 = \sigma_{\text{human}}^2 \|\frac{1}{N}\mathbf{1}^\top \mathbf{W}^T\|_2^2$, which expands from the minimal uniform variance $\sigma_{\text{human}}^2/N = 0.225$ at $T=0$ toward the asymptotic stationary bound $\sigma_{\text{human}}^2 \sum_{i=1}^N \pi_i^2$ ($0.229$ for WS/ER, $0.557$ for representative BA, ensemble expectation $0.536 \pm 0.029$) as $T$ exceeds the spectral relaxation time $\tau_{\text{rel}} = \frac{1}{1 - \lambda_2(\mathbf{W})}$.
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Watts-Strogatz Small-World Graphs:} Regular ring lattice with random rewiring ($k=6, p=0.1$). Realized degrees yield $\sum \pi_i^2 \approx 0.001016$, predicting an asymptotic baseline error of $225 \times 0.001016 \approx 0.229$ (empirical at $T=30$: $0.233 \pm 0.010$). Because high spatial clustering ($C \approx 0.44$; analytic $C(p) = C(0)(1-p)^3 \approx 0.437$) and moderately longer characteristic path lengths ($6.1$ vs.\ $2.0$ on ER) yield a second eigenvalue of $\lambda_2(\mathbf{W}) \approx 0.984$ (spectral relaxation time $\tau_{\text{rel}} = \frac{1}{1 - \lambda_2} \approx 62$ rounds), spectral mixing remains incomplete at finite horizon $T=30$, explaining why Watts-Strogatz graphs retain non-zero local diversity ($1.454 \pm 0.011$).
+    \item \textbf{Erd\H{o}s-R\'enyi Random Graphs:} Uniform connection probability ($p=0.05$, $\bar{d} \approx 50$, seed 43). Realized degrees yield $\sum \pi_i^2 = \frac{1}{N}(1 + \text{Var}(d)/\bar{d}^2) \approx 0.001019$ and $\|\mathbf{q}_{30}\|_2^2 \approx 0.001019$ (maximum discrepancy $\max_k \delta_k \le 1.94 \times 10^{-5}$), predicting $225 \times 0.001019 \approx 0.229$ (empirical: $0.231 \pm 0.010$). Rapid spectral expansion drives diversity to $0.000$ well before $T=30$.
+    \item \textbf{Barab\'asi-Albert Scale-Free Graphs:} Preferential attachment ($m=3$). Hubs concentrate stationary weight: for the representative realized graph held fixed in the simulation sweep (seed 42), $\sum \pi_i^2 = 0.002475 \approx 0.00248$ and $\|\mathbf{q}_{30}\|_2^2 \approx 0.002474$ predict baseline error $225 \times 0.002474 \approx 0.557$ (seed 44 yields $0.002499 \implies 0.562$). Across an ensemble of 100 independently generated BA graphs (seeds $0, \dots, 99$), ensemble stationary weight is $\sum \pi_i^2 = 0.00238 \pm 0.00013$ (std dev), predicting ensemble baseline $0.536 \pm 0.029$. In simulation, holding network structure fixed while resampling initial errors across $1,000$ trials yields $0.517 \pm 0.023$, matching representative theory within $1.74\text{ SEM}$ ($1.97\text{ SEM}$ against $0.562$; within $0.8\text{ SEM}$ of ensemble mean) \citep{golub2010naive}.
+\end{enumerate}
+The pooled theoretical baseline across representative graphs is $(0.229 + 0.229 + 0.557)/3 \approx 0.338$ (and $(0.229 + 0.229 + 0.536)/3 \approx 0.331$ for graph ensembles), tracking the simulated pooled baseline of $0.327 \pm 0.009$ within $1.2\text{ SEM}$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_collective_error_phase_transition.png}
+\caption{\textbf{Collective Error vs.\ Algorithmic Reliance ($N = 1,000, T = 30, K = 1,000$ Trials per Condition, 99,000 Runs).} Collective Squared Error $(c(T) - \theta)^2$ as a function of reliance $\alpha$ across independent trials for Watts-Strogatz (blue circles), Erd\H{o}s-R\'enyi (green squares), and Barab\'asi-Albert (red triangles) networks at $\rho_h = 0$. Dashed curves overlay the closed-form analytical prediction (Equation~\ref{eq:dynamic_error}). Left (Panel A): Polyculture ($\rho = 0.00$), stabilizing at the directional bias floor ($\mu_{AI}^2 = 4.00$). Center (Panel B): Correlated Advice ($\rho = 0.50$), escalating to $11.644 \pm 0.293$. Right (Panel C): Monopoly Monoculture ($\rho = 0.90$), escalating to $18.648 \pm 0.468$.}
+\label{fig:phase_transition}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{High-Sample Simulation Results ($N = 1,000$ Agents, $T = 30$ Timesteps, $K = 1,000$ Independent Trials per Condition, 99,000 Total Runs at $\rho_h = 0$).} Values denote Mean $\pm$ Standard Error of the Mean (SEM) across pooled runs ($3,000$ trials per reliance level across WS, ER, and BA topologies) alongside finite-time closed-form theory ($E_c^{\text{dyn}}$, Equation~\ref{eq:dynamic_error}). Baseline $\alpha=0.0$ rows present $K=1,000$ trials for each individual topology and $3,000$ pooled cross-topology baseline runs (BA theory reports $0.557$ for representative realized graph; ensemble expectation is $0.536$; pooled theory reports $0.338$ representative, $0.331$ ensemble). Theoretical columns report the pooled finite-time prediction $E_c^{\text{dyn}}$, calculated as the equal-weight average across the three representative realized graphs from their respective finite-time projection sequences $\mathbf{q}_k$.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Reliance} & \multicolumn{2}{c}{\textbf{Polyculture ($\rho = 0.00$)}} & \multicolumn{2}{c}{\textbf{Multi-Model ($\rho = 0.50$)}} & \multicolumn{2}{c}{\textbf{Monoculture ($\rho = 0.90$)}} & \multicolumn{3}{c}{\textbf{Analytical Theory ($T=30$)}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-10}
+$\alpha$ & \textbf{Coll.\ Error} & \textbf{Diversity} & \textbf{Coll.\ Error} & \textbf{Diversity} & \textbf{Coll.\ Error} & \textbf{Diversity} & \textbf{Theory ($\rho=0$)} & \textbf{Theory ($\rho=0.5$)} & \textbf{Theory ($\rho=0.9$)} \\
+\midrule
+$0.0$ (WS Small-World) & \multicolumn{6}{c}{Collective Error: $0.233 \pm 0.010$ \quad \vline \quad Diversity: $1.454 \pm 0.011$} & $0.229$ & $0.229$ & $0.229$ \\
+$0.0$ (ER Random)      & \multicolumn{6}{c}{Collective Error: $0.231 \pm 0.010$ \quad \vline \quad Diversity: $0.000 \pm 0.000$} & $0.229$ & $0.229$ & $0.229$ \\
+$0.0$ (BA Scale-Free)  & \multicolumn{6}{c}{Collective Error: $0.517 \pm 0.023$ \quad \vline \quad Diversity: $0.000 \pm 0.000$} & $0.557$ & $0.557$ & $0.557$ \\
+$0.0$ (Pooled Baseline)& \multicolumn{6}{c}{\textbf{Collective Error: $0.327 \pm 0.009$} \quad \vline \quad \textbf{Diversity: $0.485 \pm 0.013$}} & $0.338$ & $0.338$ & $0.338$ \\
+\midrule
+$0.1$ & $3.666 \pm 0.003$ & $0.224 \pm 0.000$ & $4.147 \pm 0.048$ & $0.112 \pm 0.000$ & $4.569 \pm 0.064$ & $0.023 \pm 0.000$ & $3.669$ & $4.09$ & $4.425$ \\
+$0.2$ & $3.992 \pm 0.003$ & $0.808 \pm 0.001$ & $4.908 \pm 0.071$ & $0.403 \pm 0.000$ & $5.636 \pm 0.102$ & $0.081 \pm 0.000$ & $3.992$ & $4.88$ & $5.59$ \\
+$0.4$ & $3.997 \pm 0.005$ & $2.872 \pm 0.002$ & $5.990 \pm 0.113$ & $1.436 \pm 0.001$ & $7.714 \pm 0.171$ & $0.287 \pm 0.000$ & $4.004$ & $6.00$ & $7.60$ \\
+$0.6$ & $4.005 \pm 0.006$ & $6.037 \pm 0.005$ & $7.450 \pm 0.163$ & $3.020 \pm 0.002$ & $9.915 \pm 0.248$ & $0.603 \pm 0.000$ & $4.007$ & $7.43$ & $10.17$ \\
+$0.8$ & $4.016 \pm 0.008$ & $10.347 \pm 0.009$ & $9.420 \pm 0.218$ & $5.174 \pm 0.004$ & $13.298 \pm 0.323$ & $1.035 \pm 0.001$ & $4.011$ & $9.34$ & $13.60$ \\
+$1.0$ (Pure AI) & $\mathbf{3.997 \pm 0.009}$ & $\mathbf{15.980 \pm 0.013}$ & $\mathbf{11.644 \pm 0.293}$ & $\mathbf{7.995 \pm 0.007}$ & $\mathbf{18.648 \pm 0.468}$ & $\mathbf{1.599 \pm 0.001}$ & $\mathbf{4.016}$ & $\mathbf{12.01}$ & $\mathbf{18.40}$ \\
+\bottomrule
+\end{tabular}%
+}
+\label{tab:macro_results}
+\end{table*}
+
+\section{Model and Simulation Methodology}
+
+\subsection{Simulation Framework}
+We simulate networked deliberation across $N = 1,000$ agents structured on graphs $G = (V, E)$ generated via NetworkX in Python (tested under Python 3.14.7, NetworkX 3.7, NumPy 2.5.4, and SciPy 1.18.1; requiring Python 3.12+ for NetworkX 3.7) \citep{hagberg2008exploring}. Parameter sweeps are evaluated over $T = 30$ timesteps across 199,000 independent Monte Carlo trials to validate analytical derivations:\footnote{Replication code, simulation manifests, and analysis scripts are available at \url{https://anonymous.4open.science/r/algorithmic-monoculture-sim-ANON}.}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Experiment 1 (Core Reliance Sweep):} 10 non-zero reliance levels ($\alpha \in \{0.1, 0.2, \dots, 1.0\}$) $\times$ 3 correlation regimes ($\rho \in \{0.00, 0.50, 0.90\}$) $\times$ 3 topologies (Watts-Strogatz, Erd\H{o}s-R\'enyi, Barab\'asi-Albert) $\times$ 1,000 independent trials = 90,000 runs, plus 3 topologies $\times$ 3 correlation arms $\times$ 1,000 baseline trials ($\alpha = 0$) = 9,000 baseline trials, yielding 99,000 independent executions (with $3,000$ pooled runs per $(\alpha, \rho)$ cell for $\alpha > 0$).
+    \item \textbf{Experiment 2 (Human Correlation Sweep):} Evaluated on Watts-Strogatz small-world networks across 20 fine reliance levels (11 fine increments in $[0.0, 0.1]$ and 9 coarse increments in $[0.2, 1.0]$, generated via NumPy's \texttt{linspace} and \texttt{unique}) $\times$ 4 human correlation levels ($\rho_h \in \{0.00, 0.02, 0.05, 0.10\}$) under monopoly monoculture ($\rho = 0.90$) $\times$ 1,000 independent trials = 80,000 independent executions.
+    \item \textbf{Experiment 3 (Static vs.\ Dynamic Persistence Sweep):} Evaluated on Watts-Strogatz small-world networks across the same 20 fine reliance levels ($\rho = 0.90, \rho_h = 0.00$) using a paired Monte Carlo design across 20,000 independent iterations. Each iteration draws a dedicated initial human belief vector and simulates both the dynamic-noise and static-noise trajectories simultaneously under identical initial priors, evaluating 40,000 trajectory arms to eliminate Monte Carlo prior sampling variance between persistence regimes.
+\end{itemize}
+Network structures are held fixed using representative graph seeds (WS 42, ER 43, BA 42; with BA seed 44 evaluated as an additional sensitivity comparison) while agent priors and advice vectors are independently resampled across trials; SEMs capture Monte Carlo resampling uncertainty conditional on these fixed graph realizations. Optimal reliance levels $\alpha^*$ are computed via bounded minimization (\texttt{scipy.optimize.minimize\_scalar}, \texttt{method="bounded"} on $[0, 1]$, tolerance $10^{-6}$), verified against dense grid evaluation to confirm global optimality.
+
+\subsubsection{Agent Prior Initialization}
+At $t = 0$, human agents are initialized with prior beliefs centered around true state $\theta = 100.0$:
+\begin{equation}
+x_i(0) = \theta + \sqrt{\rho_h} \, \eta_{h, \text{shared}} + \sqrt{1 - \rho_h} \, \eta_{h, i}
+\end{equation}
+with $\eta_{h, \text{shared}}, \eta_{h, i} \sim \mathcal{N}(0, \sigma_{\text{human}}^2)$ and $\sigma_{\text{human}} = 15.0$ ($\sigma_{\text{human}}^2 = 225.0$). 
+
+\subsubsection{Algorithmic Advice Parameterization}
+We emphasize that chosen parameter values ($\mu_{AI} = 2.0, \sigma_{AI} = 4.0, \sigma_{\text{human}} = 15.0, \rho = 0.90, T = 30, N = 1,000$) serve as stylized order-of-magnitude benchmarks to illustrate qualitative mechanics rather than empirical constants; specific numerical thresholds and optima are parametric functions of this setup, and per-step reliance $\alpha^*$ is defined relative to the $T=30$ horizon. In our experiments, we evaluate three correlation regimes in Equation~\ref{eq:ai_advice} ($\mu_{AI} = 2.0$, $\sigma_{AI} = 4.0$, total single-query MSE $= \mu_{AI}^2 + \sigma_{AI}^2 = 20.0$):
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item $\rho = 0.90$: \textbf{Monopoly Monoculture} (single centralized model queried across the network; 10\% residual variance captures prompt/temperature noise).
+    \item $\rho = 0.50$: \textbf{Correlated Multi-Model} (competing frontier models sharing pre-training corpora and alignment pipelines).
+    \item $\rho = 0.00$: \textbf{Polyculture Control} (independent, variance-decorrelated models sharing only baseline mean offset $\mu_{AI}$).
+\end{itemize}
+
+\subsubsection{DeGroot Trust Matrix}
+The row-stochastic trust matrix $\mathbf{W} \in \mathbb{R}^{N \times N}$ is constructed from graph adjacency matrix $\mathbf{A}$ by assigning self-weight $W_{ii} = 0.5$ and uniform neighbor weights $W_{ij} = 0.5 / d_i$ for $j \in \mathcal{N}(i)$.
+
+\section{Experimental Results}
+
+\subsection{Collective Error Escalation and Network Invariance}
+Figure~\ref{fig:phase_transition} and Table~\ref{tab:macro_results} present the empirical simulation results across 99,000 Monte Carlo runs alongside closed-form analytical predictions. 
+
+At $\alpha = 0.0$ with orthogonal priors ($\rho_h = 0$), unassisted human deliberation achieves high collective accuracy ($0.327 \pm 0.009$) through idiosyncratic error cancellation. Disaggregating baseline performance by topology confirms our spectral derivation: Barab\'asi-Albert scale-free networks exhibit higher consensus error ($0.517 \pm 0.023$, predicted $0.557$ for the representative fixed graph; ensemble expectation $0.536 \pm 0.029$) than Watts-Strogatz ($0.233 \pm 0.010$, predicted $0.229$) and Erd\H{o}s-R\'enyi ($0.231 \pm 0.010$, predicted $0.229$).
+
+Under \textbf{Monopoly Monoculture} ($\rho = 0.90$, Figure~\ref{fig:phase_transition}C), collective error escalates from baseline to $18.648 \pm 0.468$ at $\alpha = 1.0$. This represents a 36- to 81-fold increase depending on network topology, with an average 57-fold escalation relative to the pooled baseline (while crowd error of $18.6$ is $12.2\times$ lower than unassisted individual human error of $225.0$, it is only $1.09\times$ better than an AI-assisted individual's error of $20.0$; because shared machine error survives aggregation, collective error does not scale to zero as $\mathcal{O}(1/N)$ but is bounded by the common-mode floor $18.4016$). 
+
+Crucially, this error surge is not caused by post-deliberation ``diversity loss'' per se: unassisted human consensus on connected Erd\H{o}s-R\'enyi and Barab\'asi-Albert graphs also converges to zero belief variance ($\text{Diversity}(T) = 0.000$) as agents agree, yet achieves minimal error because initial human errors cancel out during aggregation (Figure~\ref{fig:belief_variance}). Rather, collective error escalates under monoculture because external AI advice continuously injects \textbf{non-canceling directional bias ($\mu_{AI}$)} and \textbf{shared systemic error ($\sqrt{\rho}\eta_{\text{shared}}$)} that shift the crowd mean trajectory $c(t)$ itself (and stationary surrogate $m(t) \equiv \boldsymbol{\pi}^\top \mathbf{x}(t)$). As shown in Figure~\ref{fig:belief_variance}, terminal belief variance is bounded asymptotically by $(1 - \rho)\sigma_{AI}^2$ as $\alpha \to 1$, collapsing from $8.00$ under multi-model advice ($\rho = 0.50$, Figure~\ref{fig:belief_variance}B) to $1.60$ under monopoly monoculture ($\rho = 0.90$, Figure~\ref{fig:belief_variance}A).
+
+Across all reliance levels $\alpha \ge 0.1$, the three network topologies collapse onto the identical analytical error trajectory (Figure~\ref{fig:phase_transition}), empirically confirming our proof that row-stochastic networks are transparent to uniform external signals. With $3,000$ pooled trials per cell, empirical averages match Equation~\ref{eq:dynamic_error} across the full parameter space: at $\alpha = 0.1$, empirical error ($4.569 \pm 0.064$) tracks theory within $2.3$ standard errors ($4.42$); at $\alpha = 0.6$, empirical error ($9.915 \pm 0.248$) matches theory ($10.17$); and at $\alpha = 1.0$, empirical error ($18.648 \pm 0.468$) aligns with the theoretical ceiling ($18.40$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_belief_variance_dispersion.png}
+\caption{\textbf{Belief Variance and Residual Dispersion under Algorithmic Mediation ($N = 1,000, T = 30$).} Empirical crowd diversity $\frac{1}{N}\sum_i (x_i(T) - c(T))^2$ under dynamic noise as a function of reliance $\alpha$ across topologies (Equation~\ref{eq:finite_diversity}). Left (Panel A): Monopoly Monoculture ($\rho = 0.90$), where terminal belief diversity is bounded by idiosyncratic residual variance $(1 - 0.90)\sigma_{AI}^2 = 1.60$. Right (Panel B): Correlated Multi-Model ($\rho = 0.50$), bounding terminal diversity at $(1 - 0.50)\sigma_{AI}^2 = 8.00$. Dashed horizontal lines denote theoretical asymptotic limits.}
+\label{fig:belief_variance}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_optimal_reliance_tradeoff.png}
+\caption{\textbf{The Optimal Reliance Trade-Off ($N = 1,000, T = 30, K = 1,000$).} Collective Squared Error vs.\ per-step reliance $\alpha$ across four human correlation regimes ($\rho_h \in \{0.00, 0.02, 0.05, 0.10\}$) on Watts-Strogatz graphs under dynamic noise ($\rho = 0.90$). Curves denote analytical theory (Equation~\ref{eq:dynamic_error}); markers denote Monte Carlo trials ($\pm$ SEM). Under correlated human error ($\rho_h > 0$), collective error follows a U-shaped profile: calibrated reliance ($\alpha^* \in [0.024, 0.056]$, $w_{\text{cum}} \in [51\%, 82\%]$) substantially lowers error by anchoring correlated human estimation errors, whereas excessive reliance ($\alpha \to 1.0$) escalates error toward the monoculture ceiling ($18.40$).}
+\label{fig:optimal_tradeoff}
+\end{figure}
+
+\subsection{Correlated Multi-Model Competition}
+A common intuition in technological policy is that market competition among multiple foundation model providers will naturally prevent algorithmic monoculture. The $\rho=0.50$ experimental condition represents an idealized exchangeable, large-provider-pool limit; finite-provider assignments are evaluated separately through the analytical $p_{\text{same}}$ formulation. Our results (Figure~\ref{fig:phase_transition}B, Table~\ref{tab:macro_results}) demonstrate that when competing models share overlapping web pre-training corpora and alignment protocols such that between-model error correlation remains $\rho = 0.50$, collective error still escalates to $11.644 \pm 0.293$ at $\alpha = 1.0$ (analytical prediction: $12.01$, via finite-$N$ ceiling $\mu_{AI}^2 + \sigma_{AI}^2[\rho + \frac{1-\rho}{N}] = 4 + 16[0.50 + 0.50/1000] = 12.008$). In an oligopolistic market where $n_m$ agents consult provider $m \in \{1,\dots,M\}$, the exact finite-population probability that two distinct agents consult the same provider is $p_{\text{same}} = \frac{\sum_m n_m(n_m - 1)}{N(N - 1)} = \frac{N^2 \sum_m s_m^2 - N}{N(N - 1)} \approx \text{HHI}$, where $s_m \equiv n_m/N$ is provider $m$'s market share and $\text{HHI} \equiv \sum_m s_m^2 \in [1/M, 1]$ is the normalized Herfindahl-Hirschman Index standard in antitrust economics. This yields effective pairwise correlation $\rho_{\text{eff}} = \rho_{\text{between}} + (\rho_{\text{within}} - \rho_{\text{between}}) p_{\text{same}} \approx \rho_{\text{between}} + (\rho_{\text{within}} - \rho_{\text{between}})\text{HHI}$ and finite-$N$ collective MSE $E_{\text{coll}} = \mu_{AI}^2 + \sigma_{AI}^2 [\frac{1}{N} + \frac{N-1}{N}\rho_{\text{eff}}]$. For balanced market shares ($s_m = 1/M$), $p_{\text{same}} \to 1/M$ in large populations, yielding $\rho_{\text{eff}} \approx 0.50 + \frac{0.40}{M}$ for $\rho_{\text{within}} = 0.90$ and $\rho_{\text{between}} = 0.50$. Evaluating this approximation at $\alpha = 1.0$ yields $15.20$ for a duopoly ($M=2$), $14.13$ for $M=3$, and $13.28$ for $M=5$, interpolating smoothly toward the asymptotic floor of $12.01$ as $M \to \infty$. This exposes the \textbf{Oligopoly Trap}: conventional antitrust remedies focused purely on market de-concentration (reducing HHI) provide limited epistemic protection if cross-provider correlation $\rho_{\text{between}}$ remains elevated due to shared pre-training data and alignment protocols.
+
+\subsection{The Polyculture Control: Independent Advice}
+Under the polyculture control ($\rho = 0.00$, Figure~\ref{fig:phase_transition}A), idiosyncratic machine variance cancels across the crowd and collective error stabilizes at the squared directional bias floor ($\mu_{AI}^2 = 4.00$), reaching $3.997 \pm 0.009$ at $\alpha = 1.0$. While variance decorrelation eliminates the $\rho\sigma_{AI}^2$ penalty, any shared directional alignment offset $\mu_{AI} \neq 0$ persists unattenuated in the crowd consensus.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_static_vs_dynamic_persistence.png}
+\caption{\textbf{Temporal Model Persistence: Dynamic vs.\ Static Machine Advice ($N = 1,000, T = 30, K = 1,000$).} Collective error under dynamic temporal stochasticity (blue circles, Equation~\ref{eq:dynamic_error}) vs.\ persistent task-level error (red squares, Equation~\ref{eq:static_error}) on Watts-Strogatz graphs ($\rho = 0.90, \rho_h = 0$). Repeating deterministic mistakes eliminates multi-round variance dampening, rapidly saturating at the monoculture ceiling ($18.40$).}
+\label{fig:static_vs_dynamic}
+\end{figure}
+
+\subsection{Dynamic vs.\ Static AI Noise: Quantitative Regimes}
+As demonstrated in Figure~\ref{fig:optimal_tradeoff} and Figure~\ref{fig:static_vs_dynamic}, the interaction between human error correlation $\rho_h$ and the temporal persistence of machine errors governs the quantitative geometry of the reliance trade-off. Table~\ref{tab:dynamic_vs_static} compares the optimal social reliance $\alpha^*$, percentage error reduction relative to unassisted deliberation, and stylized Epistemic Reliance Overshoot Ratio ($\mathcal{R}_{\text{overshoot}}$) across realistic human correlation levels ($\rho_h \in \{0.02, 0.05, 0.10\}$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Optimal Social Reliance ($\alpha^*$), Error Reduction vs.\ Unassisted Deliberation, and Stylized Epistemic Reliance Overshoot Ratio ($\mathcal{R}_{\text{overshoot}}$) Under Dynamic vs.\ Static AI Noise ($\rho = 0.90, T = 30$).} Cumulative reliance $w_{\text{cum}} \in [51\%, 82\%]$ (dynamic) and $[20\%, 55\%]$ (static). $\mathcal{R}_{\text{overshoot}}$ evaluates collective error under isolated benchmarks ($\alpha_{\text{isolated}}^{\text{dyn}} = 0.106$ dynamic; $\alpha_{\text{step}} = 0.080$ static) relative to $\alpha^*$; parenthetical values report complete reliance ($\alpha_{\text{step}} = 1.0$, MSE $= 18.40$).}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Human Corr. ($\rho_h$)} & \textbf{Unassisted MSE} & \textbf{Dynamic Noise (Opt $\alpha^*$ / Cut / Ratio)} & \textbf{Static Noise (Opt $\alpha^*$ / Cut / Ratio)} \\
+\midrule
+$\rho_h = 0.02$ & $4.72$  & $0.024$ / $51\%$ / $2.0$ ($8.0$) & $0.008$ / $20\%$ / $4.1$ ($4.9$) \\
+$\rho_h = 0.05$ & $11.47$ & $0.041$ / $72\%$ / $1.4$ ($5.7$) & $0.016$ / $38\%$ / $2.2$ ($2.6$) \\
+$\rho_h = 0.10$ & $22.71$ & $0.056$ / $83\%$ / $1.2$ ($4.8$) & $0.026$ / $55\%$ / $1.5$ ($1.8$) \\
+\bottomrule
+\end{tabular}%
+}
+\label{tab:dynamic_vs_static}
+\end{table}
+
+Crucially, under dynamic noise, iterated DeGroot averaging applies an exponential moving average filter that dampens shared sampling variance by $\frac{\alpha(1 - (1-\alpha)^{2T})}{2-\alpha} \approx \frac{\alpha}{2-\alpha}$. At $\alpha = 0.10$, this temporal averaging dampens shared variance by 19-fold ($\frac{0.10}{1.90} \approx 0.0526$), yielding an optimistic optimal per-step reliance $\alpha^* \in [0.024, 0.056]$ ($w_{\text{cum}} \in [51\%, 82\%]$) and $51\%\text{--}83\%$ error reductions. In contrast, under realistic static task persistence, where machine errors repeat deterministically across queries on the same problem, this temporal dampening vanishes entirely. The social optimum shifts downward to per-step $\alpha^* \in [0.008, 0.026]$ ($w_{\text{cum}} \in [20\%, 55\%]$), and even slight over-reliance ($\alpha = 0.10$) saturates collective error to $15.35$, capturing over $83\%$ of the maximum monoculture damage. Dynamic noise thus represents an optimistic lower bound, whereas static persistence captures the operational reality of task-level deliberation. This difference also highlights a structural information asymmetry: dynamic queries provide an ongoing stream of temporally refreshed signals that the network filters as a moving average, whereas human agents aggregate static initial priors without incoming evidence.
+
+\subsection{Private Benchmarks vs.\ Epistemic Overshoot}
+To understand why decentralized agents over-rely on foundation models, consider an isolated individual choosing reliance without social interaction:
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Static Task-Persistent Environment:} For deterministic AI advice on a fixed factual query, an isolated agent minimizes $\min_{\alpha} \mathbb{E}[(x_i - \theta)^2] = 225 (1 - \alpha)^2 + 20 \alpha^2$, yielding private optimum $\alpha_{\text{isolated}}^* = \frac{225}{245} \approx 0.918$ and dropping individual error from $225.0$ to $18.37$ ($12.25\times$ reduction). Over $T=30$ rounds, retaining weight $(1 - 0.918) = 0.082$ corresponds to per-step reliance $\alpha_{\text{step}} = 1 - (1 - 0.918)^{1/30} \approx 0.080$.
+    \item \textbf{Dynamic Temporal Stochasticity:} When an isolated agent queries the model with independent stochastic draws across rounds, temporal averaging minimizes $\min_\alpha [(1 - \alpha)^{2T}\sigma_h^2 + \mu_{AI}^2(1 - (1-\alpha)^T)^2 + \sigma_{AI}^2 \frac{\alpha(1 - (1-\alpha)^{2T})}{2-\alpha}]$. For $T=30$, numerical optimization yields $\alpha_{\text{isolated}}^{\text{dyn}} \approx 0.106$, driving isolated error to $4.89$ ($46.0\times$ reduction over unassisted heuristics of $225.0$).
+\end{itemize}
+
+\textbf{Macro-Level Overshoot Under Dual Correlation Neglect:} When decentralized agents deliberate in a connected network under \textit{dual correlation neglect}—simultaneously neglecting structural social influence redundancy \citep{demarzo2003persuasion} and common-mode algorithmic error correlation \citep{enke2019correlation}—they treat both peer opinions and AI recommendations as conditionally independent signals. Consequently, agents adopt isolated private benchmarks ($\alpha_{\text{step}} \approx 0.080$ static, $\alpha_{\text{isolated}}^{\text{dyn}} \approx 0.106$ dynamic) rather than internalizing the collective value of preserving independent human information.
+
+We formalize this market failure via the stylized \textbf{Epistemic Reliance Overshoot Ratio ($\mathcal{R}_{\text{overshoot}}$)}, defined as the ratio of collective error under homogeneous adoption of the isolated benchmark to minimum collective error at the social optimum $\alpha^*$: $\mathcal{R}_{\text{overshoot}} \equiv \frac{E(\alpha_{\text{isolated}}^{\text{bench}}, \rho, \rho_h, T)}{\min_{\alpha} E(\alpha, \rho, \rho_h, T)}$. We explicitly distinguish $\mathcal{R}_{\text{overshoot}}$ from the game-theoretic Price of Anarchy (PoA) \citep{koutsoupias1999worst, roughgarden2002bad}: whereas PoA evaluates welfare loss across strategic Nash equilibria, $\mathcal{R}_{\text{overshoot}}$ measures the epistemic externality wedge arising when boundedly rational agents transfer isolated optimization rules into deliberative networks under dual correlation neglect. While \citet{kleinberg2026price} establish a tight PoA bound of $2.0$ in matching markets under algorithmic monoculture—where capacity constraints buffer extreme welfare loss—our non-strategic consensus ratio spans $[1.5, 4.1]$ under static persistence and $[1.2, 2.0]$ under dynamic noise (Table~\ref{tab:dynamic_vs_static}), reaching $[4.8, 8.0]$ at complete per-step reliance ($\alpha_{\text{step}} = 1.0$) because linear consensus dynamics provide zero network attenuation for uniform common-mode noise.
+
+Crucially, when human error correlation exceeds $\rho_h^* \approx 8.1\%$ (exact $8.085\%$), unassisted crowd error exceeds the pure monoculture ceiling ($\text{MSE}_{\text{human}} > 18.40$). In this regime, complete reliance ($\alpha_{\text{step}} = 1.0$, MSE $= 18.40$) does not degrade accuracy below unassisted baseline ($22.71$ at $\rho_h = 0.10$), but represents an \textbf{epistemic overshoot}: complete reliance forfeits about $64$ percentage points of error reduction ($77\%$ of achievable gains) relative to the dynamic social optimum at $\rho_h = 0.10$, rising to about $80$ points ($\approx 100\%$) just above the $8.085\%$ threshold. Decentralized adoption of the dynamic isolated benchmark ($\alpha_{\text{isolated}}^{\text{dyn}} = 0.106$, error $4.56$, $79.9\%$ reduction) forfeits $3.3$ points relative to the social optimum ($83.2\%$, Table~\ref{tab:dynamic_vs_static}).
+
+\section{Discussion and Sociotechnical Governance}
+
+\subsection{Individual Auditing vs.\ Collective Integrity}
+Foundation model evaluations focus primarily on isolated single-user benchmarks. Our findings show that micro-level auditing cannot guarantee macro-level epistemic safety: a model reducing individual error by over 12-fold in static tasks ($18.37$ vs.\ $225.0$) or 46-fold under dynamic sampling ($4.89$ vs.\ $225.0$) simultaneously degrades collective accuracy by 57-fold in orthogonal crowds (though absolute error of $18.6$ remains below unassisted individual human error of $225.0$, it is bounded by the common-mode floor $18.40$ and provides only modest $1.09\times$ reduction relative to an AI-assisted individual at $20.0$) or induces epistemic overshoot up to $4.1\times$ at the private benchmark and $8.0\times$ at complete reliance ($\alpha_{\text{step}} = 1.0$) in correlated crowds.
+
+\subsection{Algorithmic Diversity and Governance Mechanisms}
+Preserving distributed collective intelligence requires treating cross-agent statistical diversity as a public good subject to negative epistemic externalities:
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Actionable Epistemic Pluralism:} Because web-scale training data overlap renders completely disjoint pre-training infeasible for frontier models, policy should foster architectural and contextual decorrelation: deploying mixtures of dense and state-space architectures, enforcing heterogeneous Retrieval-Augmented Generation (RAG) knowledge indices across departments, and encouraging distinct test-time reasoning search procedures.
+    \item \textbf{Two-Stage Deliberation Protocols:} Rather than treating reliance $\alpha$ as an unmonitored continuous cognitive parameter, institutional workflows (e.g., medical consensus panels, intelligence forecasting) should mandate \textit{blind prior elicitation}: requiring human experts to document and pre-register unassisted priors $x_i(0)$ before exposing them to foundation-model advice.
+    \item \textbf{Incentivizing Epistemic Anchors Against Public Goods Failure:} In irreducible networks with non-zero AI adoption ($\mathbf{D}_\alpha = \text{diag}(\boldsymbol{\alpha}) \neq \mathbf{0}$), passive unassisted nodes ($\alpha_i = 0, W_{ii} < 1$) inevitably succumb to complete bias absorption over timescale $\tau_{\text{abs}} = -1 / \ln(\rho_{\text{sp}}((\mathbf{I} - \mathbf{D}_\alpha)\mathbf{W}))$. Permanent bias attenuation requires epistemically stubborn anchors ($W_{ii} = 1, \alpha_i = 0$ or Friedkin-Johnsen persistence with $\gamma_i > 0, \alpha_i = 0$). However, because stubborn anchors forfeit individual AI variance reduction (incurring $\text{MSE} \approx 225.0$ vs.\ $18.37$ for AI-assisted peers), adopting stubbornness is a strictly dominated private strategy under standard individual performance evaluations. Sustaining epistemic anchors requires explicit mechanism design: establishing subsidized ``epistemic red teams'' or independent audit roles whose compensation is decoupled from single-user benchmark KPIs and incentivized on collective counter-factual error reduction.
+\end{enumerate}
+
+\section{Limitations and Future Work}
+While this work formalizes the fundamental tension between individual accuracy and collective monoculture, several critical structural limitations highlight vital frontiers for future research:
+
+\paragraph{Gaussian vs.\ Fat-Tailed and Categorical Errors.}
+Our analytical tractability relies on parameterized Gaussian error distributions. However, empirical LLM failures and hallucinations frequently exhibit fat-tailed, multimodal, or discrete categorical error distributions \citep{kim2025correlated}. In fat-tailed settings, sample means do not converge at the standard $\mathcal{O}(1/\sqrt{N})$ rate, and extreme confabulations can disproportionately shift linear consensus dynamics. Extending ensemble decompositions to heavy-tailed and discrete classification spaces is an essential next step.
+
+\paragraph{High-Dimensional Semantic Embeddings vs.\ Scalar Opinions.}
+We model deliberative beliefs as one-dimensional continuous scalars ($x_i \in \mathbb{R}$). In real-world social discourse, deliberation occurs through complex natural language arguments and multi-dimensional semantic spaces. Algorithmic monoculture in language manifests as rhetorical framing homogenization, lexical compression, and syntactic flattening \citep{doshi2024generative, wu2025generative}. Generalizing DeGroot consensus to Riemannian manifolds or high-dimensional semantic embedding spaces represents a crucial research direction.
+
+\paragraph{Bounded Confidence, Echo Chambers, and Dynamic Rewiring.}
+The classical DeGroot model assumes linear, unconditional trust pooling. Human deliberators, however, exhibit bounded confidence (e.g., Hegselmann-Krause dynamics), disregarding opinions that fall outside an acceptance threshold $\epsilon$. Furthermore, real-world communication topologies are dynamic: agents selectively sever ties with discordant peers (unfollowing) and rewire connections homophilously. Centralized algorithmic advice could either bridge ideological factions or accelerate network fragmentation, dynamics not captured by static row-stochastic graphs.
+
+\paragraph{Pre-Training Human-AI Error Correlation ($\boldsymbol{\eta}_h \not\perp \boldsymbol{\eta}_{AI}$).}
+Our baseline framework assumes statistical independence between initial human heuristics and machine errors ($\boldsymbol{\eta}_h \perp \boldsymbol{\eta}_{AI}$). In reality, foundation models are trained on massive corpora of human-generated web text, inevitably internalizing widespread human cognitive biases, stereotypes, and heuristic shortcuts. If $\text{Cov}(\eta_{h, \text{shared}}, \eta_{\text{shared}}) > 0$, the epistemic diversity injected by external advice is further compromised, shifting the crossover correlation threshold $\rho_h^*$ substantially higher.
+
+\paragraph{Heterogeneous Reliance and Structural Topology Invariance.}
+Our proof of network topology invariance holds strictly under homogeneous algorithmic reliance ($\alpha_i \equiv \alpha$). If reliance is heterogeneous ($\mathbf{D}_\alpha = \text{diag}(\boldsymbol{\alpha})$)—for example, if high-degree network hubs adopt higher reliance ($\alpha_i \propto d_i$) while peripheral nodes remain unassisted—the effective transition operator $(\mathbf{I} - \mathbf{D}_\alpha)\mathbf{W}$ becomes degree-dependent and substochastic. In such asymmetric regimes, central hubs act as rapid conduits of monoculture, destroying topology invariance and accelerating collective error propagation.
+
+\section{Conclusion}
+This study formalizes the \textbf{Algorithmic Monoculture Paradox}: while foundation models yield substantial accuracy gains for isolated decision-makers, uncoordinated reliance in connected networks accumulates common-mode machine errors and directional AI mean bias, eroding crowd wisdom. Under correlated human errors ($\rho_h > 0$), collective error follows a U-shaped trajectory where calibrated per-step reliance ($\alpha^* \in [0.008, 0.056]$, cumulative weight $w_{\text{cum}} \in [20\%, 82\%]$ over $T=30$ rounds) improves collective judgment, whereas individually rational reliance overshoots the social optimum.
+
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\fontsize{8.0pt}{9.0pt}\selectfont
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem[{Acemoglu et~al.(2013)}]{acemoglu2013opinion}
+Acemoglu, D.; Como, G.; Fagnani, F.; and Ozdaglar, A. 2013.
+\newblock Opinion Fluctuations and Disagreement in Social Networks.
+\newblock \emph{Mathematics of Operations Research}, 38(1): 1--27.
+
+\bibitem[{Barab{\'a}si and Albert(1999)}]{barabasi1999emergence}
+Barab{\'a}si, A.-L.; and Albert, R. 1999.
+\newblock Emergence of Scaling in Random Networks.
+\newblock \emph{Science}, 286(5439): 509--512.
+
+\bibitem[{Becker, Brackbill, and Centola(2017)}]{becker2017network}
+Becker, J.; Brackbill, D.; and Centola, D. 2017.
+\newblock Network Dynamics of Social Influence in the Wisdom of Crowds.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 114(26): E5070--E5076.
+
+\bibitem[{Bommasani et~al.(2022)}]{bommasani2022opportunities}
+Bommasani, R.; et~al. 2022.
+\newblock On the Opportunities and Risks of Foundation Models.
+\newblock \emph{arXiv preprint arXiv:2108.07258} (version 3, revised 2022).
+
+\bibitem[{DeGroot(1974)}]{degroot1974reaching}
+DeGroot, M.~H. 1974.
+\newblock Reaching a Consensus.
+\newblock \emph{Journal of the American Statistical Association}, 69(345): 118--121.
+
+\bibitem[{DeMarzo, Vayanos, and Zwiebel(2003)}]{demarzo2003persuasion}
+DeMarzo, P.~M.; Vayanos, D.; and Zwiebel, J. 2003.
+\newblock Persuasion Bias, Social Influence, and Unidimensional Opinions.
+\newblock \emph{The Quarterly Journal of Economics}, 118(3): 909--968.
+
+\bibitem[{Doshi and Hauser(2024)}]{doshi2024generative}
+Doshi, A.~R.; and Hauser, O.~P. 2024.
+\newblock Generative AI Enhances Individual Creativity but Reduces the Collective Diversity of Novel Content.
+\newblock \emph{Science Advances}, 10(28): eadn5290.
+
+\bibitem[{Enke and Zimmermann(2019)}]{enke2019correlation}
+Enke, B.; and Zimmermann, F. 2019.
+\newblock Correlation Neglect in Belief Formation.
+\newblock \emph{The Review of Economic Studies}, 86(1): 313--332.
+
+\bibitem[{Friedkin and Johnsen(1990)}]{friedkin1990social}
+Friedkin, N.~E.; and Johnsen, E.~C. 1990.
+\newblock Social Influence and Opinions.
+\newblock \emph{Journal of Mathematical Sociology}, 15(3-4): 193--206.
+
+\bibitem[{Galton(1907)}]{galton1907vox}
+Galton, F. 1907.
+\newblock Vox Populi.
+\newblock \emph{Nature}, 75(1949): 450--451.
+
+\bibitem[{Golub and Jackson(2010)}]{golub2010naive}
+Golub, B.; and Jackson, M.~O. 2010.
+\newblock Na{\"\i}ve Learning in Social Networks and the Wisdom of Crowds.
+\newblock \emph{American Economic Journal: Microeconomics}, 2(1): 112--149.
+
+\bibitem[{Hagberg, Schult, and Swart(2008)}]{hagberg2008exploring}
+Hagberg, A.; Schult, D.~A.; and Swart, P.~J. 2008.
+\newblock Exploring Network Structure, Dynamics, and Function using NetworkX.
+\newblock In \emph{Proceedings of the 7th Python in Science Conference (SciPy)}, 11--15.
+
+\bibitem[{Kim et~al.(2025)}]{kim2025correlated}
+Kim, E.~M.; Garg, A.; Peng, K.; and Garg, N. 2025.
+\newblock Correlated Errors in Large Language Models.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine Learning (ICML)}, volume 267 of \emph{Proceedings of Machine Learning Research}, 30038--30066. PMLR.
+
+\bibitem[{Kleinberg and Raghavan(2021)}]{kleinberg2021algorithmic}
+Kleinberg, J.; and Raghavan, M. 2021.
+\newblock Algorithmic Monoculture and Social Welfare.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 118(22): e2018340118.
+
+\bibitem[{Kleinberg, Sinanaj, and Tardos(2026)}]{kleinberg2026price}
+Kleinberg, R.; Sinanaj, E.; and Tardos, {\'E}. 2026.
+\newblock Price of Anarchy of Algorithmic Monoculture.
+\newblock \emph{arXiv preprint arXiv:2604.00444}.
+
+\bibitem[{Koutsoupias and Papadimitriou(1999)}]{koutsoupias1999worst}
+Koutsoupias, E.; and Papadimitriou, C. 1999.
+\newblock Worst-Case Equilibria.
+\newblock In \emph{Proceedings of the 16th Annual Conference on Theoretical Aspects of Computer Science (STACS)}, 404--413.
+
+\bibitem[{Krogh and Vedelsby(1995)}]{krogh1995neural}
+Krogh, A.; and Vedelsby, J. 1995.
+\newblock Neural Network Ensembles, Cross Validation, and Active Learning.
+\newblock \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 7: 231--238.
+
+\bibitem[{Lorenz et~al.(2011)}]{lorenz2011social}
+Lorenz, J.; Rauhut, H.; Schweitzer, F.; and Helbing, D. 2011.
+\newblock How Social Influence Can Undermine the Wisdom of Crowd Effect.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 108(22): 9020--9025.
+
+\bibitem[{Page(2007)}]{page2007difference}
+Page, S.~E. 2007.
+\newblock \emph{The Difference: How the Power of Diversity Creates Better Groups, Firms, Schools, and Societies}.
+\newblock Princeton University Press.
+
+\bibitem[{Roughgarden and Tardos(2002)}]{roughgarden2002bad}
+Roughgarden, T.; and Tardos, {\'E}. 2002.
+\newblock How Bad Is Selfish Routing?
+\newblock \emph{Journal of the ACM}, 49(2): 236--259.
+
+\bibitem[{Soll and Larrick(2009)}]{soll2009strategies}
+Soll, J.~B.; and Larrick, R.~P. 2009.
+\newblock Strategies for Revising Judgment: How (and How Well) People Use Others' Opinions.
+\newblock \emph{Journal of Experimental Psychology: Learning, Memory, and Cognition}, 35(3): 780--805.
+
+\bibitem[{Watts and Strogatz(1998)}]{watts1998collective}
+Watts, D.~J.; and Strogatz, S.~H. 1998.
+\newblock Collective Dynamics of `Small-World' Networks.
+\newblock \emph{Nature}, 393(6684): 440--442.
+
+\bibitem[{Wu, Black, and Chandrasekaran(2025)}]{wu2025generative}
+Wu, F.; Black, E.; and Chandrasekaran, V. 2025.
+\newblock Generative Monoculture in Large Language Models.
+\newblock In \emph{Proceedings of the 13th International Conference on Learning Representations (ICLR)}.
+\newblock arXiv:2407.02209.
+
+\bibitem[{Zollman(2007)}]{zollman2007communication}
+Zollman, K.~J. 2007.
+\newblock The Communication Structure of Epistemic Communities.
+\newblock \emph{Philosophy of Science}, 74(5): 574--587.
+
+\end{thebibliography}
+
+\end{document}

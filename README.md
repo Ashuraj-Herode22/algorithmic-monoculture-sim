@@ -1,7 +1,7 @@
 # The Algorithmic Monoculture Paradox: Balancing Individual Benefit and Collective Error in Foundation-Model-Mediated Networks
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python: 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![Python: 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![Target Venue: IEEE Access](https://img.shields.io/badge/Manuscript-IEEE%20Access%20(2026)-00629B.svg)](paper/main.tex)
 
 **Author:** [Ashuraj Herode](mailto:herodeashuraj@gmail.com)  
@@ -17,11 +17,11 @@ Centralized foundation models sharply reduce isolated estimation errors, yet can
 Key findings in the revised *IEEE Access* manuscript ([`paper/main.tex`](paper/main.tex)):
 
 1. **Human-Correlation Sign Flip ($\rho_h^* \approx 8.1\%$):** Outcomes flip across a critical human-error correlation threshold ($\rho_h^* \approx 8.085\%$). Under uncorrelated human priors ($\rho_h = 0$), adopting a single strongly correlated model ($\rho_{\mathrm{AI}} = 0.90$) at full reliance amplifies pooled collective squared error by **$54.5\times$** ($0.345 \to 18.816$, matching analytical $54.4\times$) and up to **$79.9\times$** on Watts-Strogatz small-world graphs ($0.236 \to 18.827$). Conversely, across an illustrative positively correlated band ($\rho_h \in [0.10, 0.50]$), optimal reliance pairs a small per-step weight ($\alpha^* = 0.03\text{--}0.09$) with a large cumulative weight (**$55.2\%\text{--}86.0\%$** static; **$82.3\%\text{--}94.6\%$** dynamic), cutting MSE by **$55.2\%\text{--}86.0\%$** under static persistence and **$83.2\%\text{--}95.9\%$** under dynamic updates (where isolated individual error drops $46\times$ to $4.89$). Notably, once $\rho_h \ge 0.20$, pure static AI sits within $1.2\times\text{--}1.4\times$ of the static optimum.
-2. **Inside-the-Network Individual vs. Collective Accuracy:** Evaluating AI only against an isolated human ($225.0$ MSE) overlooks peer aggregation. Inside an uncorrelated deliberating group ($\rho_h = 0$), peer pooling already cuts average individual MSE from $225.0$ to **$1.69 \pm 0.01$** ($1.70$ analytical) on Watts-Strogatz, so pure AI reliance raises both individual ($19.37 \pm 0.80$, $20.00$ analytical) and collective ($17.77 \pm 0.80$ in Exp. 2's independent draw, $18.40$ analytical) error by more than $10\times$; under positive correlation ($\rho_h = 0.20$), pairing $\alpha = 0.07$ ($w_{\mathrm{cum}} \approx 89\%$) improves both individual ($4.43 \pm 0.13$, $4.27$ analytical) and collective ($4.40 \pm 0.13$, $4.24$ analytical) error before over-reliance inflates both back toward $18.4$.
+2. **Inside-the-Network Individual vs. Collective Accuracy:** Evaluating AI only against an isolated human ($225.0$ MSE) overlooks peer aggregation. Inside an uncorrelated deliberating group ($\rho_h = 0$), peer pooling already cuts average individual MSE from $225.0$ to **$1.69 \pm 0.01$** ($1.70$ analytical) on Watts-Strogatz, so pure AI reliance raises both individual ($19.37 \pm 0.80$, $20.00$ analytical) and collective ($17.77 \pm 0.80$ in Exp. 2's independent draw, $18.40$ analytical) error by more than $10\times$; under positive correlation ($\rho_h = 0.20$), pairing $\alpha = 0.07$ (nearest grid point to $\alpha^* = 0.072$, $w_{\mathrm{cum}} \approx 89\%$) improves both individual ($4.43 \pm 0.13$, $4.27$ analytical) and collective ($4.40 \pm 0.13$, $4.24$ analytical) error before over-reliance inflates both back toward $18.4$.
 3. **Finite-Time Topology Invariance:** Because row-stochastic trust matrices satisfy $\mathbf{W}\mathbf{1} = \mathbf{1}$, homogeneous reliance decouples uniform common-mode advice and systematic bias ($\mu_{\mathrm{AI}}$) identically from topology at every finite round $T$ (30-cell Experiment 1 omnibus goodness-of-fit $\chi^2 = 29.94, \mathrm{df} = 30, p = 0.47$).
 4. **Asymptotic Horizon Invariance:** Under task-persistent errors, socially optimal cumulative reliance $w_{\mathrm{cum}}^*$ is asymptotically invariant to deliberation horizon $T$ (varying by $<0.02\%$ across $T \in \{10, 30, 60\}$ at $\rho_h = 0.05$, while per-step $\alpha^*$ scales inversely as $4.73\% \to 1.60\% \to 0.80\%$).
 5. **Private-Benchmark Adoption & Epistemic Overshoot ($\mathcal{R}_{\mathrm{overshoot}}$):** Agents importing privately optimal single-user weights overshoot the collective optimum, inflating crowd error by up to **$4.1\times$** at $\rho_h = 0.02$, falling to $1.54\times$ at $\rho_h = 0.10$ and **$1.21\times$** by $\rho_h = 0.20$.
-6. **Conditional Oligopoly Trap ($\mathrm{HHI}$ Bound):** When competing AI vendors retain correlated pre-training errors ($\rho_{\mathrm{within}} = 0.90, \rho_{\mathrm{between}} = 0.50$), effective correlation follows $\rho_{\mathrm{eff}} = \rho_{\mathrm{between}} + (\rho_{\mathrm{within}} - \rho_{\mathrm{between}}) p_{\mathrm{same}}$ where $p_{\mathrm{same}} = \frac{N^2 \mathrm{HHI} - N}{N(N-1)} \approx \mathrm{HHI} \equiv \sum_m s_m^2$, yielding bounded error reductions ($15.20$ for $M=2$, $14.14$ for $M=3$, $13.29$ for $M=5$, bounded below by $12.01$).
+6. **Conditional Oligopoly Trap ($\mathrm{HHI}$ Bound):** When competing AI vendors retain correlated pre-training errors ($\rho_{\mathrm{within}} = 0.90, \rho_{\mathrm{between}} = 0.50$), effective correlation follows $\rho_{\mathrm{eff}} = \rho_{\mathrm{between}} + (\rho_{\mathrm{within}} - \rho_{\mathrm{between}}) p_{\mathrm{same}}$ where $p_{\mathrm{same}} = \frac{N^2 \mathrm{HHI} - N}{N(N-1)} \approx \mathrm{HHI} \equiv \sum_m s_m^2$, yielding bounded error reductions in the large-$N$ limit ($15.20$ for $M=2$, $14.13$ for $M=3$, $13.28$ for $M=5$, bounded below by $12.00$ asymptotically and $12.01$ at $N=1,000$).
 
 ---
 
@@ -54,7 +54,7 @@ Key findings in the revised *IEEE Access* manuscript ([`paper/main.tex`](paper/m
 | **0.50** | 112.61 | `0.093` / `94.6%` / `95.9%` / `1.01x` (`4.00x`) | `0.063` / `86.0%` / `86.0%` / `1.03x` (`1.16x`) |
 
 ### 3. Robustness & Structural Extensions
-- **Fresh Random Graph Resampling ($K=300$ distinct graphs per cell):** WS (`0.254 ± 0.020` at $\alpha=0.0$; `7.584 ± 0.569` at $\alpha=0.4$), ER (`0.265 ± 0.022`; `7.786 ± 0.577`), BA (`0.585 ± 0.056` vs. `0.561` Exp. 1 control; `7.350 ± 0.509`) closely track fixed-seed analytical predictions.
+- **Fresh Random Graph Resampling ($K=300$ distinct graphs per cell):** WS (`0.254 ± 0.020` at $\alpha=0.0$; `7.584 ± 0.569` at $\alpha=0.4$; `18.169 ± 1.463` at $\alpha=1.0$), ER (`0.265 ± 0.022`; `7.786 ± 0.577`; `16.872 ± 1.321`), BA (`0.585 ± 0.056` vs. `0.561` Exp. 1 control; `7.350 ± 0.509`; `15.711 ± 1.240` vs. `19.601`) closely track fixed-seed analytical predictions.
 - **Multinomial Vendor Assignment MC ($K=1,000$):** Equal Duopoly (`15.44 ± 0.66` vs. `15.20`), Equal Triopoly (`14.21 ± 0.60` vs. `14.14`), Asymmetric Triopoly 60/25/15 (`14.64 ± 0.65` vs. `14.85`), Equal 5-Vendor (`12.98 ± 0.57` vs. `13.29`).
 - **AR(1) Temporal Persistence ($\alpha=0.10, \rho_h=0, K=500$):** Bridges cleanly between dynamic ($\phi=0$: `4.39 ± 0.17`) and static ($\phi=1$: `16.85 ± 1.00`), passing `5.80 ± 0.30` ($\phi=0.50$), `7.94 ± 0.49` ($\phi=0.80$), and `12.56 ± 0.71` ($\phi=0.95$).
 - **Heavy-Tailed Noise & Across-Agent Median Aggregation ($K=2,000$):** Taking the median across $N=1,000$ agents per trial and then finite-variance Median Squared Error (`MedSE`) across $K=2,000$ trials at $\alpha=1.0, \rho_{\mathrm{AI}}=0.90$ confirms common-mode shocks pass straight through medians (`8.02 ± 0.45` Gaussian MedSE vs. `6.28 ± 0.28` Student-$t_4$ MedSE, vs. only `~0.104` analytically for an unassisted Gaussian WS crowd).
@@ -65,6 +65,7 @@ Key findings in the revised *IEEE Access* manuscript ([`paper/main.tex`](paper/m
 
 ```text
 ├── reproduce_all.py                  # Full 297,700-run simulation & 6-figure generator (--figs-only supported)
+├── verify_analytical_claims.py       # Verifies ~35 closed-form analytical thresholds, bounds, and HHI/isolated optima
 ├── IEEE_Access_Submission_Package.zip# Clean 55-file upload bundle for Overleaf / IEEE PDF eXpress
 ├── data/
 │   └── master_simulation_summary.json# Complete Monte Carlo + closed-form numerical summary
@@ -73,11 +74,10 @@ Key findings in the revised *IEEE Access* manuscript ([`paper/main.tex`](paper/m
 ├── src/
 │   ├── agents.py                     # Agent advice generation and belief state
 │   ├── metrics.py                    # Krogh-Vedelsby / Page decomposition metrics
-│   ├── networks.py                   # WS, ER, BA graphs and lazy random-walk DeGroot W
-│   └── simulation.py                 # Iterated DeGroot simulation engine
+│   └── networks.py                   # WS, ER, BA graphs and lazy random-walk DeGroot W
 ├── tests/
 │   └── test_math.py                  # Exact analytical identities, AR(1) bounds, and HHI unit tests
-├── requirements.txt                  # Pinned environment dependencies (Python 3.14.7, NumPy 2.5.4, SciPy 1.18.1, NetworkX 3.7)
+├── requirements.txt                  # Pinned environment dependencies (Python 3.12+, tested on 3.14.7, NumPy 2.5.4, SciPy 1.18.1, NetworkX 3.7)
 └── LICENSE                           # MIT License
 ```
 
@@ -85,7 +85,7 @@ Key findings in the revised *IEEE Access* manuscript ([`paper/main.tex`](paper/m
 
 ## Reproduction & Verification
 
-1. **Install exact dependencies:**
+1. **Install exact dependencies (Python 3.12+):**
    ```bash
    python -m venv venv && source venv/bin/activate
    pip install -r requirements.txt
@@ -94,15 +94,19 @@ Key findings in the revised *IEEE Access* manuscript ([`paper/main.tex`](paper/m
    ```bash
    python tests/test_math.py
    ```
-3. **Run full 297,700-run Monte Carlo suite and regenerate Figures 1–6:**
+3. **Verify closed-form analytical claims (~15 seconds):**
+   ```bash
+   python verify_analytical_claims.py
+   ```
+4. **Run full 297,700-run Monte Carlo suite (~4–15 minutes depending on hardware) and regenerate Figures 1–6:**
    ```bash
    python reproduce_all.py
    ```
-   To regenerate only the 6 manuscript figures from `data/master_simulation_summary.json`:
+   To regenerate only the 6 manuscript figures from `data/master_simulation_summary.json` (~10 seconds):
    ```bash
    python reproduce_all.py --figs-only
    ```
-4. **Compile the *IEEE Access* manuscript:**
+5. **Compile the *IEEE Access* manuscript:**
    Upload [`IEEE_Access_Submission_Package.zip`](IEEE_Access_Submission_Package.zip) to Overleaf (with `main.tex` as main document, compiler `pdfLaTeX`), or compile locally inside `paper/` via:
    ```bash
    cd paper && pdflatex main.tex && pdflatex main.tex

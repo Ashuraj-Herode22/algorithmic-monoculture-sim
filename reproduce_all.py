@@ -7,7 +7,7 @@ random-vendor HHI oligopoly validation, and AR(1)/heavy-tail/median checks.
 Exports unified JSON data and generates all 6 column-legible, grayscale-safe
 figures (300 DPI).
 
-Run using: ./venv/bin/python reproduce_all.py
+Run using: python reproduce_all.py
 """
 
 import json
@@ -33,25 +33,9 @@ ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
 DATA_DIR.mkdir(exist_ok=True)
 
-FIG_DIRS = [
-    ROOT / "figures",
-    ROOT / "paper" / "figures",
-    Path("/Users/ashurajherode/PhD Applications/IEEE_Access_Submission/figures"),
-    Path("/Users/ashurajherode/PhD Applications/IEEE_Access_Submission/images"),
-]
-
-# Remove old obsolete PNG names cleanly before regenerating
-OLD_PNGS = [
-    "fig3_optimal_reliance_tradeoff.png",
-    "fig4_static_vs_dynamic_persistence.png",
-    "fig5_sensitivity_horizon_invariance.png",
-]
+FIG_DIRS = [ROOT / "figures", ROOT / "paper" / "figures"]
 for d in FIG_DIRS:
     d.mkdir(parents=True, exist_ok=True)
-    for old_name in OLD_PNGS:
-        p = d / old_name
-        if p.exists():
-            p.unlink()
 
 # ---------------------------------------------------------------------------
 # Baseline Parameterization

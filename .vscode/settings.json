@@ -1,7 +1,0 @@
-{
-  "python.defaultInterpreterPath": "/Users/ashurajherode/.gemini/antigravity/scratch/algorithmic-monoculture-sim/venv/bin/python",
-  "python.analysis.extraPaths": [
-    "/Users/ashurajherode/.gemini/antigravity/scratch/algorithmic-monoculture-sim",
-    "/Users/ashurajherode/.gemini/antigravity/scratch/algorithmic-monoculture-sim/src"
-  ]
-}
